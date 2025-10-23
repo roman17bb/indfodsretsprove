@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Indfødsretsprøven - Maj 2024</title>
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body>
+    <div id="root"></div>
+
+    <script type="text/babel">
+        const { useState } = React;
+
+        const questions = [
+            {
+                id: 1,
+                question: "Hvornår trådte Danmarks Riges Grundlov i kraft?",
+                options: ["1849", "1864", "1899"],
+                correct: 0,
+                category: "læremateriale",
+                background: "Danmarks Riges Grundlov trådte i kraft den 5. juni 1849 og er Danmarks første demokratiske forfatning. Grundloven erstattede enevælden og indførte folkestyre med en folkevalgt rigsdag. Dagen markeres i dag som grundlovsdag og er en mærkedag i dansk demokrati.",
+                extraInfo: "Grundloven af 1849 blev til efter flere års politisk pres og i kølvandet på revolutionerne i Europa i 1848. Kong Frederik 7. gav afkald på enevælden, og Danmark fik sin første forfatning med magtdeling mellem lovgivende, udøvende og dømmende magt. Grundloven sikrede borgernes rettigheder, herunder ytringsfrihed, forsamlingsfrihed og religionsfrihed. Den indførte også en tokkammersystem med Folketing og Landsting. Selvom grundloven er blevet revideret flere gange (1866, 1915, 1920, 1953), er kerneprincipperne om folkestyre og grundlæggende rettigheder bevaret. Den nuværende grundlov er fra 1953."
+            },
+            {
+                id: 2,
+                question: "Hvorfor kaldes folketingsvalget i 1973 for Jordskredsvalget?",
+                options: ["Fordi der blev valgt flere kvinder end mænd til Folketinget", "Fordi der var mange vælgere, der stemte på nye partier", "Fordi Socialdemokratiet opnåede absolut flertal"],
+                correct: 1,
+                category: "læremateriale",
+                background: "Jordskredsvalget i 1973 markerede en dramatisk ændring i det danske partisystem. Fem nye partier kom ind i Folketinget, og de etablerede partier mistede mange mandater. Valget blev kaldt et 'jordskred' fordi vælgerne i massivt omfang vendte sig mod de traditionelle partier.",
+                extraInfo: "Ved folketingsvalget den 4. december 1973 gik antallet af partier i Folketinget fra 5 til 10, hvilket var hidtil uset i dansk politik. Fremskridtspartiet, Centrumdemokraterne, Kristeligt Folkeparti, Retsforbundet og Slesvigsk Parti kom alle ind for første gang eller kom tilbage efter mange år. De fire gamle partier (Socialdemokratiet, Venstre, Det Konservative Folkeparti og Det Radikale Venstre) mistede tilsammen 46 mandater. Fremskridtspartiet under Mogens Glistrup blev valgets store sensation med 28 mandater. Valget afspejlede en dyb utilfredshed med de etablerede partier og førte til langvarig politisk ustabilitet. Resultatet ændrede dansk politik permanent og førte til et mere fragmenteret partisystem."
+            },
+            {
+                id: 3,
+                question: "Hvornår fandt den danske regerings samarbejdspolitik med Tyskland under 2. Verdenskrig sted?",
+                options: ["1940-43", "1943-45"],
+                correct: 0,
+                category: "læremateriale",
+                background: "Samarbejdspolitikken var den danske regerings strategi fra den tyske besættelse i april 1940 til august 1943. Målet var at bevare Danmarks selvstyre og beskytte befolkningen ved at samarbejde med de tyske besættelsesmagt. Politikken endte, da folkestemningen vendte sig, og tyskerne stillede ultimative krav.",
+                extraInfo: "Da Tyskland besatte Danmark den 9. april 1940, valgte den danske regering en samarbejdspolitik frem for væbnet modstand. Regeringen fortsatte som før krigen, og Danmark blev kaldt 'mønsterprotektoratet' fordi samarbejdet fungerede så godt set fra tysk side. Politikken var kontroversiel og blev stadig mere upopulær, især da modstandsbevægelsen voksede. I august 1943 stillede tyskerne ultimative krav til den danske regering om at indføre dødsdom og forbud mod strejker. Regeringen afviste kravene og gik af den 29. august 1943, hvilket markerede samarbejdspolitikkens ende. Herefter overtog de tyske myndigheder den direkte kontrol, danske jøder blev forfulgt (men hovedparten blev reddet til Sverige), og modstandsbevægelsen intensiverede sin kamp. Perioden efter 1943 kaldes 'den kolde tid'."
+            },
+            {
+                id: 4,
+                question: "I hvilken sektor arbejdede der flest mennesker omkring 1850?",
+                options: ["Industri", "Fiskeri", "Landbrug"],
+                correct: 2,
+                category: "læremateriale",
+                background: "I midten af 1800-tallet var Danmark stadig et udpræget landbrugssamfund. Omkring 70-80% af befolkningen levede af landbrug og relaterede erhverv. Industrialiseringen kom senere til Danmark end til lande som England og Tyskland.",
+                extraInfo: "Omkring 1850 var landbrug den helt dominerende erhvervssektor i Danmark. Det store flertal af danskerne boede på landet og levede af at dyrke jorden eller arbejde for godsejere og proprietærer. Landbruget producerede primært korn, især hvede og rug, som blev eksporteret til udlandet. Bondebefolkningen havde fået bedre kår efter stavnsbåndets ophævelse i 1788 og landboreformerne, men livet var stadig hårdt med primitivt udstyr og lave udbytter. Først fra 1860'erne begyndte industrialiseringen for alvor at tage fart i Danmark med fremkomsten af andelsbevægelsen, mejerier og slagterier. Urbaniseringen skød også fart, og stadig flere flyttede fra land til by for at arbejde i industrien. I dag arbejder kun omkring 2-3% af danskerne i landbruget, men sektoren er stadig vigtig for eksporten."
+            },
+            {
+                id: 5,
+                question: "Hvem er den lovgivende, den udøvende og den dømmende magt fordelt mellem?",
+                options: ["Folketinget, regeringen og domstolene", "Folketinget, kommunerne og domstolene", "Regeringen, regionerne og kommunerne"],
+                correct: 0,
+                category: "læremateriale",
+                background: "Magtens tredeling er et grundlæggende princip i dansk demokrati, som sikrer, at ingen enkelt institution får for meget magt. Folketinget vedtager love (lovgivende), regeringen udfører lovene (udøvende), og domstolene dømmer i retssager (dømmende). Dette system kaldes også for magtadskillelse.",
+                extraInfo: "Magtens tredeling er et centralt princip i Danmarks Riges Grundlov og stammer fra den franske filosof Montesquieu. Princippet sikrer checks and balances, så ingen enkelt magt kan blive for dominerende. Folketinget (den lovgivende magt) består af 179 medlemmer og vedtager love og budgetter. Regeringen (den udøvende magt) ledes af statsministeren og består af ministre, der skal gennemføre de love, Folketinget vedtager. Domstolene (den dømmende magt) er uafhængige af både Folketing og regering og afgør retssager samt fortolker lovene. Dommere kan ikke afsættes af politikere, hvilket sikrer deres uafhængighed. I praksis er grænserne mellem især lovgivende og udøvende magt ikke helt skarpe, da regeringen også foreslår de fleste love, men systemet sikrer alligevel vigtige kontroller og balancer i det danske demokrati."
+            },
+            {
+                id: 6,
+                question: "Hvilke partier indgår i den nuværende regering?",
+                options: ["Socialdemokratiet, SF og Radikale Venstre", "Socialdemokratiet, Liberal Alliance og Det Konservative Folkeparti", "Socialdemokratiet, Venstre og Moderaterne"],
+                correct: 2,
+                category: "læremateriale",
+                background: "Efter folketingsvalget i november 2022 dannede Mette Frederiksen en bredt sammensat regering bestående af Socialdemokratiet, Venstre og det nydannede parti Moderaterne. Det er første gang, at Socialdemokratiet og Venstre – traditionelt politiske modstandere – sidder i regering sammen. Regeringen kaldes en SVM-regering.",
+                extraInfo: "SVM-regeringen blev dannet i december 2022 som en historisk konstruktion, der samler partierne fra venstre, midten og højre side af dansk politik. Moderaterne blev grundlagt af Lars Løkke Rasmussen, tidligere statsminister og Venstre-formand, og blev nøglepartiet i regeringsdannelsen. Regeringen bygger på et ønske om bred politisk samling og pragmatiske løsninger på tværs af traditionelle skel. Mette Frederiksen fortsatte som statsminister, mens Sophie Løhde (V) og Lars Løkke Rasmussen (M) blev vicestatsministre. Regeringen har bred opbakning i Folketinget, hvilket gør den mere stabil end mange tidligere mindretalsregeringer. Konstruktionen var kontroversiel, da mange så den som et brud med den traditionelle blokpolitik mellem rød og blå blok. Regeringen har fokus på grøn omstilling, velfærd og økonomisk ansvarlighed."
+            },
+            {
+                id: 7,
+                question: "Hvilken type regering har været mest almindelig i Danmark siden 2. Verdenskrig?",
+                options: ["Mindretalsregering", "Flertalsregering"],
+                correct: 0,
+                category: "læremateriale",
+                background: "Mindretalsregeringer har været normen i dansk politik siden 1945. En mindretalsregering har ikke flertal i Folketinget og skal derfor finde støtte fra andre partier for at få vedtaget love og budgetter. Dette kendetegner den danske forhandlingskultur og konsensusorienterede politik.",
+                extraInfo: "Danmark er internationalt kendt for sin tradition for mindretalsregeringer, hvilket adskiller landet fra mange andre demokratier. Siden 1945 har kun få regeringer haft absolut flertal i Folketinget. Mindretalsregeringer er nødt til at forhandle med oppositionspartier for at sikre flertal for deres lovforslag, hvilket skaber en kultur af kompromis og bred politisk opbakning. Dette system kaldes ofte for 'den danske forhandlingsmodel'. Fordelene er, at det sikrer bred politisk konsensus og stabilitet på trods af skiftende regeringer. Ulempen kan være langsommere politiske processer og mindre gennemgribende reformer. Selv når regeringer ikke har flertal, kan de være stabile i mange år gennem forlig og aftaler med støttepartier. Tradionen afspejler det danske politiske systems fragmentering med mange partier i Folketinget og et proportionalt valgsystem."
+            },
+            {
+                id: 8,
+                question: "Kan statsministeren udpege en minister, der ikke er medlem af Folketinget?",
+                options: ["Ja", "Nej"],
+                correct: 0,
+                category: "læremateriale",
+                background: "Grundloven kræver ikke, at ministre skal være medlemmer af Folketinget. Statsministeren kan derfor udpege personer udefra til ministerposter. Dog er langt de fleste ministre i praksis folketingsmedlemmer, da det letter det parlamentariske samarbejde.",
+                extraInfo: "Ifølge Danmarks Riges Grundlov § 14 udnævner kongen (i praksis statsministeren) ministrene, og der er ingen krav om, at de skal være medlemmer af Folketinget. Dette giver fleksibilitet til at hente eksperter og kompetente personer udefra ind i regeringen. Eksempler på ministre uden for Folketinget inkluderer økonomiprofessorer, erhvervsledere og eksperter på særlige områder. Selvom det er lovligt, er det relativt sjældent, da der er klare fordele ved at have ministre i Folketinget: de kender det parlamentariske system, har erfaring med politisk arbejde og kan lettere forsvare regeringens politik i debatter. Ministre uden for Folketinget kan møde i Folketinget og deltage i debatter, men de har ikke stemmeret. Når en minister udpeges fra Folketinget, afgiver vedkommende normalt sin plads til en stedfortræder for at undgå dobbeltroller."
+            },
+            {
+                id: 9,
+                question: "Hvad er Inger Christensen (1935-2009) særlig kendt for?",
+                options: ["Hun var kunstmaler", "Hun var digter", "Hun var skuespiller"],
+                correct: 1,
+                category: "læremateriale",
+                background: "Inger Christensen var en af Danmarks mest betydningsfulde digtere i det 20. århundrede. Hun er især kendt for sine eksperimenterende og systembaserede værker som 'Alfabet' og 'Det'. Hendes poesi kombinerede matematiske mønstre med dyb menneskelig indsigt og blev oversat til mange sprog.",
+                extraInfo: "Inger Christensen (1935-2009) regnes for en af de allerstørste danske digtere og var flere gange nævnt som mulig modtager af Nobelprisen i litteratur. Hun debuterede i 1962 med digtsamlingen 'Lys', men det var værker som 'Det' (1969) og især 'Alfabet' (1981) der cementerede hendes internationale ry. 'Alfabet' er bygget op efter Fibonaccis talrække og alfabetet og er blevet et hovedværk i nordisk litteratur. Hendes poesi er kendt for sin formbevidsthed, eksperimenteren med sprog og struktur samt sin evne til at forene det matematiske/systematiske med det poetiske og eksistentielle. Hun modtog talrige priser, herunder Nordisk Råds Litteraturpris i 1994 og Det Østrigske Statspris for Europæisk Litteratur i 1994. Hendes værker er oversat til over 30 sprog og studeres på universiteter verden over. Hun boede det meste af sit liv i København."
+            },
+            {
+                id: 10,
+                question: "Hvilken dansk tv-serie beskriver blandt andet dagligliv og historiske begivenheder i perioden 1929-47?",
+                options: ["Krøniken", "Borgen", "Matador"],
+                correct: 2,
+                category: "læremateriale",
+                background: "Matador er en af Danmarks mest elskede tv-serier, der blev sendt på DR fra 1978 til 1982. Serien følger livet i den fiktive provinsby Korsbæk gennem næsten 20 år med fokus på strømpefabrikant Mads Skjern og hans familie. Den skildrer dagligdagen, klasseforskelle og store historiske begivenheder som den økonomiske krise og besættelsen.",
+                extraInfo: "Matador regnes for et af de vigtigste værker i dansk tv-historie og har haft enorm kulturel betydning. Serien består af 24 afsnit og blev skabt af Lise Nørgaard og Erik Balling. Den følger købmand Mads Skjern (spillet af Jørgen Buckhøj), der vender hjem til Korsbæk i 1929 og opbygger en strømpefabrik på trods af modstand fra byens finere borgere. Gennem Mads Skjern og de mange andre karakterer – bankdirektør Hans Christian Varnæs, læge Louis Hansen, frue Iben Skjøtt Hansen og mange flere – skildres det danske samfund gennem økonomisk krise, politiske omvæltninger og besættelsestiden. Serien viser klassekampe mellem gammelt og nyt borgerskab, mellemmenneskelige relationer og hvordan historiske begivenheder påvirker almindelige menneskers liv. Matador er blevet genudsandt mange gange og betragtes som et kulturelt referencepunkt i Danmark. Mange replikker og situationer fra serien er blevet en del af dansk kulturarv."
+            },
+            {
+                id: 11,
+                question: "Hvilken popgruppe udgav nummeret 'Barbie Girl' i 1990'erne?",
+                options: ["Whigfield", "Me & My", "Aqua"],
+                correct: 2,
+                category: "læremateriale",
+                background: "Aqua var en dansk-norsk popgruppe, der havde kæmpe international succes i slutningen af 1990'erne. 'Barbie Girl' fra 1997 blev et verdensomspændende hit og nåede førstepladsen i mange lande. Sangen er stadig en af de mest genkendelige danske musikekspor­ter nogensinde.",
+                extraInfo: "Aqua blev dannet i 1994 og bestod af Lene Nystrøm (vokal, Norge), René Dif (vokal, Danmark), Søren Rasted (keyboard, Danmark) og Claus Norreen (keyboard/guitar, Danmark). 'Barbie Girl' blev udgivet i maj 1997 og blev et massivt globalt hit med sin catchy melodi og kontroversielle tekst om Barbie-dukken. Sangen nåede nummer 1 i over 15 lande og solgte millioner af eksemplarer. Den førte til en retssag fra Mattel (Barbies producent), som Aqua vandt. Gruppens debutalbum 'Aquarium' fra 1997 solgte over 14 millioner eksemplarer verden over. Andre hits inkluderer 'Doctor Jones', 'My Oh My' og 'Turn Back Time'. Aqua blev opløst i 2001, men genforenede sig i 2007 og har siden optrådt ved forskellige lejligheder. 'Barbie Girl' er blevet en kulturel klassiker og bruges stadig i reklamer, film og events. Sangen repræsenterer 1990'ernes eurodance-æra og dansk pops internationale gennembrud."
+            },
+            {
+                id: 12,
+                question: "Hvilken type vedvarende energi producerer den største andel af Danmarks el-forbrug?",
+                options: ["Solenergi", "Vindenergi", "Bølgeenergi"],
+                correct: 1,
+                category: "læremateriale",
+                background: "Vindenergi er den dominerende vedvarende energikilde i Danmark og udgør over 50% af det samlede elforbrug. Danmark var pioner i vindmølleteknologi fra 1970'erne og er i dag verdensførende på området. Både landvindmøller og offshore havvindmølleparker bidrager til elproduktionen.",
+                extraInfo: "Danmark er internationalt kendt for sin vindenergiproduktion og har været førende siden oliekrisen i 1970'erne, der ansporede udviklingen af alternative energikilder. I 2023 kom over halvdelen af Danmarks elektricitet fra vindmøller, både på land og til havs. Danmark har massive offshore vindmølleparker som Horns Rev, Anholt og Kriegers Flak, der producerer store mængder strøm. Vindmølleproducenter som Vestas og Ørsted (tidligere DONG Energy) er globale ledere inden for branchen. Den danske regering har ambitiøse mål om at være uafhængig af fossile brændstoffer inden 2050. Udfordringen ved vindenergi er, at produktionen varierer med vejrforholdene, hvilket kræver energilagring og smart grid-løsninger. Solenergi spiller en stadig større rolle, men bidrager stadig langt mindre end vind. Bølgeenergi er stadig i udviklingsfasen og bidrager ikke væsentligt til produktionen. Danmarks vindekspertise eksporteres til hele verden og er en vigtig del af den grønne omstilling."
+            },
+            {
+                id: 13,
+                question: "Hvilket af følgende lande har Danmark størst samhandel (import og eksport) med?",
+                options: ["Kina", "Storbritannien", "Tyskland"],
+                correct: 2,
+                category: "læremateriale",
+                background: "Tyskland er Danmarks største handelspartner målt på total samhandel (import og eksport). De to lande har tætte økonomiske bånd både historisk og geografisk. Tyskland er Danmarks nabo mod syd og Danmarks vigtigste marked for eksport, især inden for fødevarer, medicin og maskiner.",
+                extraInfo: "Tysklands position som Danmarks største handelspartner skyldes geografisk nærhed, store markedsstørrelse og stærke økonomiske forbindelser. Danmark eksporterer årligt varer for over 100 milliarder kroner til Tyskland, især medicin (fra virksomheder som Novo Nordisk og Lundbeck), fødevarer (kød, mejeriprodukter, fisk), maskiner og vindmøller. Danmark importerer også meget fra Tyskland, herunder maskiner, køretøjer, kemiske produkter og forbrugsvarer. Tyskland udgør omkring 15-20% af Danmarks samlede udenrigshandel. De to lande har også tæt infrastrukturel forbindelse gennem E45 motorvejen og jernbaneforbindelser, samt den kommende Femern Bælt-forbindelse, der vil forkorte rejsetiden betydeligt. Andre vigtige handelspartnere er Sverige, Norge, USA, Storbritannien og Kina, men ingen når Tysklands niveau. EU's indre marked har gjort handelen med Tyskland endnu vigtigere, da der ikke er told eller handelshindringer. Den tætte handel gør Danmark sårbar over for økonomiske svingninger i Tyskland."
+            },
+            {
+                id: 14,
+                question: "Hvilket af følgende områder har staten ansvaret for driften af?",
+                options: ["Domstole", "Folkeskoler", "Sygehuse"],
+                correct: 0,
+                category: "læremateriale",
+                background: "Domstolene er et statsligt ansvarsområde, der finansieres og drives af staten gennem Domstolsstyrelsen. Dette sikrer domstolenes uafhængighed og ensartet retspleje i hele landet. Folkeskoler er kommunale, og sygehuse er regionale (med regioner som formelt er nedlagt pr. 2024, hvor staten overtager).",
+                extraInfo: "I Danmark er det offentlige ansvar fordelt mellem staten, regioner (afskaffet 2024) og kommuner. Staten har ansvaret for domstolene for at sikre uafhængig retspleje i hele landet. Der er byretter, landsretter (Østre og Vestre), og Højesteret, samt specialdomstole som Sø- og Handelsretten. Domstolsstyrelsen administrerer det økonomiske og organisatoriske, mens dommerne er uafhængige i deres dommeransvar. Folkeskoler er kommunalt ansvar, og de 98 kommuner driver og finansierer folkeskolen (dog med statstilskud). Kommunerne bestemmer lokalt om skolestrukturer, men skal følge nationale mål og faghæfter. Sygehusene var regionernes ansvar fra 2007 til 2024, men med sundhedsreformen overtager staten sygehusdriften fra 2024, da regionerne nedlægges. Fordelingen af opgaver mellem stat, regioner og kommuner kaldes den offentlige opgavefordeling og sikrer nærhed til borgerne i nogle opgaver (kommuner) og ensartet høj kvalitet i andre (stat)."
+            },
+            {
+                id: 15,
+                question: "Hvilket år blev Margrethe den 2. dronning af Danmark?",
+                options: ["1962", "1972", "1982"],
+                correct: 1,
+                category: "læremateriale",
+                background: "Margrethe 2. blev dronning af Danmark den 14. januar 1972 efter sin far, kong Frederik 9.s død. Hun var Danmarks første kvindelige regent siden Margrete 1. i middelalderen. Dronning Margrethe regerede i 52 år indtil sin abdikation den 14. januar 2024.",
+                extraInfo: "Margrethe Alexandrine Þórhildur Ingrid blev født den 16. april 1940 som ældste datter af kronprins Frederik (senere Frederik 9.) og kronprinsesse Ingrid. Da hun blev født, kunne kvinder ikke arve tronen, men en grundlovsændring i 1953 indførte kvindelig arveret, hvilket gjorde hende til tronfølger. Hun studerede statsvidenskab, arkæologi og kunsthistorie i København, Cambridge, Aarhus, Paris og London. Da hendes far døde i januar 1972, blev hun udråbt som Danmarks dronning – den første regerende dronning i moderne tid. Under sin regeringstid var hun meget aktiv kulturelt og kunstnerisk, blandt andet som maler, scenograf og oversætter. Hun illustrerede blandt andet Tolkiens bøger og var scenograf på flere balletter og film. Hendes nytårstaler blev en årlig tradition, der blev fulgt af millioner af danskere. Den 31. december 2023 meddelte hun sin abdikation, og den 14. januar 2024, præcis 52 år efter hun blev dronning, abdicerede hun til fordel for sin søn, Kronprins Frederik, der blev Frederik 10."
+            },
+            {
+                id: 16,
+                question: "Hvad er Knud Rasmussen (1879-1933) særlig kendt for?",
+                options: ["Han var polarforsker", "Han var atomfysiker", "Han var billedhugger"],
+                correct: 0,
+                category: "læremateriale",
+                background: "Knud Rasmussen var en grønlandsk-dansk polarforsker og antropolog, der regnes for en af de største polarforskere nogensinde. Han er særligt kendt for sine ekspeditioner til Grønland og Arktis samt for at have krydset Nordvestpassagen med hundeslæde. Han dokumenterede inuitkulturen og talte grønlandsk fra barnsben.",
+                extraInfo: "Knud Johan Victor Rasmussen blev født i 1879 i Jakobshavn (Ilulissat) i Grønland som søn af en dansk præst og en del-grønlandsk mor. Han voksede op med grønlandsk sprog og kultur og blev en fremragende hundeslædefører. Hans berømteste bedrift var den 5. Thule-ekspedition (1921-24), hvor han med hundeslæde krydsede Arktis fra Grønland til Alaska – en rejse på over 18.000 km. Undervejs dokumenterede han inuitternes kultur, myter, sprog og levevis. Han etablerede handelsstationen Thule (Qaanaaq) i Nordvestgrønland i 1910 sammen med Peter Freuchen. Rasmussen gennemførte i alt syv store ekspeditioner og skrev talrige bøger om sine oplevelser og om inuitkulturen. Hans arbejde var banebrydende inden for polarforskning og antropologi. Han modtog mange hædersbevisninger internationalt. Rasmussen døde i 1933 af fødevergiftning efter en ekspedition. Han huskes som brobygger mellem dansk og grønlandsk kultur og som en af historiens største opdagelsesrejsende."
+            },
+            {
+                id: 17,
+                question: "Hvad er P.S. Krøyer (1851-1909) særlig kendt for?",
+                options: ["Han var forfatter", "Han var komponist", "Han var kunstmaler"],
+                correct: 2,
+                category: "læremateriale",
+                background: "Peder Severin Krøyer var en af Danmarks mest berømte malere og en central figur i Skagensmalerne. Han er kendt for sine lysende billeder af livet i Skagen, portrætter og strand­scener med det særlige skagenske lys. Hans mest kendte værker inkluderer 'Hip hip hurra!' og 'Sommeraften på Skagen Sønderstrand'.",
+                extraInfo: "P.S. Krøyer blev født i Stavanger, Norge i 1851, men voksede op i København. Han studerede på Det Kongelige Danske Kunstakademi og blev hurtigt anerkendt for sit talent. Fra 1870'erne besøgte han regelmæssigt Skagen, hvor kunstnere som Michael og Anna Ancher, Holger Drachmann og andre samledes. Krøyer fangede som ingen anden det unikke nordiske sommerlys i sine malerier. Hans maleri 'Hip, hip, hurra! Kunstnerfest i Skagen' (1888) viser en festlig sammenkomst af kunstnerne og er et hovedværk i dansk kunst. 'Sommeraften på Skagen Sønderstrand' fra 1893 viser hans kone Marie og digteren Holger Drachmann på stranden i det blå tusmørke og er et ikonisk billede i dansk kulturarv. Krøyer led af psykiske problemer senere i livet og måtte periodevis indlægges. Han døde i 1909, kun 57 år gammel. Hans værker hænger i dag på Skagens Museum, Statens Museum for Kunst og museer verden over. Han regnes for en af de absolutte mestre i dansk guldaldermaleri."
+            },
+            {
+                id: 18,
+                question: "I hvilken dansk by kan man besøge H.C. Andersens Hus?",
+                options: ["Aarhus", "Odense", "København"],
+                correct: 1,
+                category: "læremateriale",
+                background: "H.C. Andersens Hus ligger i Odense, hvor eventyrdigteren blev født den 2. april 1805. Museet blev åbnet i ny form i 2021 og fortæller historien om H.C. Andersens liv og værker. Odense er stolt af sin berømte søn og markerer hans fødselsdag hvert år.",
+                extraInfo: "Hans Christian Andersen blev født i Odense i 1805 i fattige kår og blev en af verdens mest berømte forfattere. H.C. Andersens Hus blev genåbnet i 2021 efter en større ombygning designet af den japanske arkitekt Kengo Kuma. Museet er et moderne oplevelsesbaseret museum, der gennem installation, kunst og arkitektur fører besøgende ind i Andersens eventyrverden. Museet ligger på det sted, hvor Andersen voksede op i Odenses fattige kvarter. I Odense kan man også besøge hans barndomshjem og følge i hans fodspor gennem byen. H.C. Andersen skrev over 150 eventyr, herunder 'Den lille Havfrue', 'Den grimme Ælling', 'Den standhaftige Tinsoldat' og 'Nattergalen'. Hans eventyr er oversat til over 150 sprog og har inspireret utallige film, balletter og teateropsætninger. Odense fejrer hvert år H.C. Andersen Festival med events, forestillinger og aktiviteter. H.C. Andersens Hus er en af Danmarks største turistattraktioner."
+            },
+            {
+                id: 19,
+                question: "Langs hvilken kyst i Danmark ligger der særligt mange bunkere, som tyskerne fik bygget under 2. Verdenskrig?",
+                options: ["Lollands sydkyst", "Sjællands østkyst", "Jyllands vestkyst"],
+                correct: 2,
+                category: "læremateriale",
+                background: "Langs Jyllands vestkyst ligger tusindvis af tyske bunkere fra 2. Verdenskrig som en del af Atlantvolden. Atlantvolden var Hitlers massive forsvarssystem langs Europas vestkyst fra Norge til Frankrig. Mange af bunkerne kan stadig ses i dag og er blevet kulturminder.",
+                extraInfo: "Under 2. Verdenskrig byggede Tyskland det massive forsvarssystem Atlantvolden (Atlantikwall) langs kysterne af det besatte Europa for at forsvare sig mod en allieret invasion. I Danmark blev der bygget over 7.000 bunkere, primært langs Jyllands vestkyst fra Skagen til den tyske grænse. Tyskerne frygtede, at de allierede ville invadere via Danmark, og derfor blev vestkysten stærkt befæstet med kanonbatterier, observationsbunkere, ammunitionsdepoter og mandskabsbunkere. Mange af bunkerne er i dag halvt begravet i sand eller står i vandet på grund af kysterosion. De udgør en særlig del af den danske vestkysts landskab og historie. Nogle bunkere er omdannet til museer, som for eksempel Tirpitz-museet ved Blåvand, der fortæller historien om Atlantvolden. Bunkerne er beskyttede kulturminder og må ikke fjernes eller ødelægges. De minder os om besættelsestiden og krigen der formede Europa. Mange turister og historieinteresserede besøger bunkerne hvert år."
+            },
+            {
+                id: 20,
+                question: "Hvornår blev Nordslesvig, i dag kaldet Sønderjylland, genforenet med Danmark?",
+                options: ["1864", "1901", "1920"],
+                correct: 2,
+                category: "læremateriale",
+                background: "Sønderjylland (Nordslesvig) blev genforenet med Danmark i 1920 efter en folkeafstemning. Danmark havde mistet området til Preussen/Tyskland i 1864 efter den Anden Slesvigske Krig. Genforeningen den 10. juli 1920 blev en stor national glædesdag.",
+                extraInfo: "Danmark mistede hertugdømmerne Slesvig og Holsten til Preussen og Østrig i 1864 efter nederlaget i den Anden Slesvigske Krig. Dette var et nationalt traume, og søngen om 'Hvad blev der af de marker, så grønne før' udtrykker sorgen over tabet. Efter Tysklands nederlag i 1. Verdenskrig bestemte fredsaftalen i Versailles, at befolkningen i Slesvig skulle stemme om deres nationale tilhørsforhold. Der blev afholdt to folkeafstemninger i 1920: I zone I (Nordslesvig) stemte 75% for genforening med Danmark, mens zone II (mellem- og Sydslesvig) stemte for at forblive tysk. Den 10. juli 1920 red kong Christian 10. over den gamle grænse ved Christiansfeld, og Nordslesvig blev atter en del af Danmark – en begivenhed der kaldes Genforeningen. Dagen fejres stadig hvert år som Genforeningsdag i Sønderjylland. Genforeningen bragte det dansk-tyske mindretal tilbage til Danmark, og i dag er der i Sønderjylland både et dansk flertal og et tysk mindretal, der lever side om side med gensidig respekt."
+            },
+            {
+                id: 21,
+                question: "Hvad kendetegnede Danmark i middelalderen (1050-1500)?",
+                options: ["Danmark fik kolonier i Afrika og Caribien", "Der blev bygget tusindvis af kirker", "Danmark fik en demokratisk grundlov"],
+                correct: 1,
+                category: "læremateriale",
+                background: "I middelalderen blev der bygget tusindvis af kirker over hele Danmark, hvilket afspejler den katolske kirkes dominerende rolle. Næsten hver landsby fik sin egen kirke, og mange af dem står stadig i dag. Kirkerne var centrum for både religiøst og socialt liv.",
+                extraInfo: "Den danske middelalder (ca. 1050-1536) var kendetegnet ved kristendommens fuldstændige gennemslag og den katolske kirkes enorme indflydelse. Fra 1100-tallet og frem blev der bygget tusindvis af kirker – både små landsbykirker af granit og kridtsten samt store domkirker som Ribe, Viborg og Roskilde. Kirkebyggeriet var en gevaldig indsats, der krævede enorme ressourcer og mange års arbejde. Kirkerne blev ikke kun brugt til gudstjenester, men også som forsamlingshuse, forsvarsbygninger og sociale centre. Tienden (10% af høsten) skulle betales til kirken, hvilket gjorde den til en meget magtfuld institution. Katolske biskopper havde stor politisk og økonomisk magt ved siden af kongen og adelen. Klostre spredte sig over landet, og munke og nonner spillede vigtige roller inden for uddannelse, syge pleje og landbrug. Danmark havde endnu ikke kolonier (de kom først i 1600-1700-tallet), og demokrati var et ukendt begreb – landet var et kongevælde og feudalsamfund med adelsvælde. Middelalderens kirker er i dag værdifulde kulturminder og vidnesbyrd om tidens arkitektur og tro."
+            },
+            {
+                id: 22,
+                question: "Hvilke af følgende er navne på guder i vikingetidens religion 'asatroen'?",
+                options: ["Thyra og Gorm", "Ingrid og Saxo", "Freja og Thor"],
+                correct: 2,
+                category: "læremateriale",
+                background: "Freja og Thor var to af de vigtigste guder i den nordiske mytologi, som vikingerne troede på. Thor var tordenguden med sin hammer Mjølner, mens Freja var kærlighedens og frugtbarhedens gudinde. Asatroen var den førkriste­lige religion i Skandinavien.",
+                extraInfo: "Før kristendommen blev indført i Danmark omkring år 965 af Harald Blåtand, troede danskerne på de nordiske guder – asatroen eller den norrøne religion. Pantheonet omfattede mange guder og gudinder, hvoraf Thor og Freja var blandt de mest dyrkede. Thor (Tor) var tordenguden, en kraftfuld kriger med hammeren Mjølner, som beskyttede både guder og mennesker mod jætter og kaos. Han var særligt populær blandt bønder og krigere. Freja (Frøja) var frugtbarhedens, kærlighedens og krigens gudinde, søster til Frej. Hun red på en vogn trukket af katte og ejede det magiske halssmykke Brisingamen. Andre vigtige guder var Odin (højguden, visdom og krig), Frej (frugtbarhed og velstand), Balder (lysets gud) og Loke (den snu bedragende gud). Vikingerne dyrkede guderne ved ofringer (blot) og havde ingen kirker, men hellige lunde og høje. Thyra og Gorm var faktisk historiske personer – kong Gorm den Gamle og dronning Thyra, forældre til Harald Blåtand. Saxo var historikeren Saxo Grammaticus fra middelalderen, og Ingrid er et almindeligt navn."
+            },
+            {
+                id: 23,
+                question: "I hvilket årti åbnede Danmarks første jernbane?",
+                options: ["1740'erne", "1790'erne", "1840'erne"],
+                correct: 2,
+                category: "læremateriale",
+                background: "Danmarks første jernbane åbnede i 1847 mellem København og Roskilde. Jernbanen revolutionerede transporten og var et vigtigt skridt i Danmarks industrialisering og modernisering. Senere blev netværket udbygget til hele landet.",
+                extraInfo: "Den 27. juni 1847 åbnede Danmarks første jernbane mellem København og Roskilde, en strækning på cirka 30 kilometer. Dette var et milepælspunkt i dansk historie og markerede begyndelsen på den industrielle revolution i Danmark. Jernbanen blev modtaget med stor begejstring, og tusindvis af mennesker mødte op til åbningen for at se det nye transportmiddel. Før jernbanen tog rejser mellem byer mange timer eller dage med hestevogn; nu kunne man komme fra København til Roskilde på under en time. I de følgende årtier blev jernbanenettet udbygget til alle dele af landet. I 1850'erne kom strækningerne til Korsør og over Fyn, og i 1860-70'erne nåede jernbanen Jylland og videre nordpå. Jernbanerne gjorde det muligt at transportere varer og mennesker hurtigere og billigere, hvilket var afgørende for industrialiseringen, urbaniseringen og udviklingen af andelsbevægelsen med mejerier og slagterier. I dag er jernbanenettet en integreret del af den danske infrastruktur med både fjerntog (DSB) og S-tog i hovedstadsområdet."
+            },
+            {
+                id: 24,
+                question: "Gælder grundloven på Færøerne og i Grønland?",
+                options: ["Ja", "Nej"],
+                correct: 0,
+                category: "læremateriale",
+                background: "Danmarks Riges Grundlov gælder formelt i hele Rigsfællesskabet, hvilket inkluderer Danmark, Færøerne og Grønland. Dog har Færøerne og Grønland omfattende selvstyre med egne parlamenter (Lagtinget og Inatsisartut) og har overtaget mange områder fra den danske stat.",
+                extraInfo: "Rigsfællesskabet består af Danmark, Grønland og Færøerne, og grundloven gælder formelt i alle tre dele. Dog har både Færøerne og Grønland opnået vidtgående selvstyre gennem henholdsvis Hjemmestyreloven (Færøerne 1948, udvidet 2005) og Selvstyreloven (Grønland 2009). Færøerne har eget parlament (Lagtinget) og regering (Landsstyret) og har overtaget de fleste sagsområder undtagen udenrigspolitik, forsvar, valuta og statsborgerskab, som stadig varetages af den danske stat. Færøerne er ikke med i EU. Grønland har eget parlament (Inatsisartut) og regering (Naalakkersuisut) og har ligeledes selvstyre på de fleste områder. Grønland meldte sig ud af EF (nu EU) i 1985. Både Færøerne og Grønland sender medlemmer til det danske Folketing (hhv. 2 og 2 medlemmer). Der er løbende politiske diskussioner om mere selvstyre og evt. uafhængighed, særligt i Grønland. Grundlovens § 19 og rigslovene regulerer forholdet mellem de tre dele af riget."
+            },
+            {
+                id: 25,
+                question: "Hvilket symbol indgår i Grønlands flag?",
+                options: ["Et kors", "En trekant", "En cirkel"],
+                correct: 2,
+                category: "læremateriale",
+                background: "Grønlands flag, kaldet Erfalasorput, består af en cirkel i rødt og hvidt på en baggrund, der er hvid i toppen og rød i bunden. Cirklen symboliserer solen, der går op og ned over det arktiske hav. Flaget blev officielt i 1985.",
+                extraInfo: "Grønlands flag blev designet af kunstneren Thue Christiansen og blev officielt den 21. juni 1985 efter en folkeafstemning. Flaget hedder Erfalasorput på grønlandsk, hvilket betyder 'vores flag'. Det består af en cirkel, hvor den øverste halvdel er rød og den nederste hvid, placeret på en baggrund der er hvid i toppen og rød i bunden – altså en spejlvendt cirkel i forhold til baggrunden. Farverne rød og hvidt er de samme som i det danske Dannebrog og symboliserer forbindelsen til Danmark. Cirklen repræsenterer solen, der står op over det isfyldte hav eller havet over isen – en central del af grønlandsk natur og liv. Den røde farve symboliserer også oceanet og den hvide farve isen. Før Erfalasorput blev vedtaget, blev Dannebrog brugt i Grønland. Det grønlandske flag er nu et nationalt symbol, der bruges ved alle officielle lejligheder og internationale begivenheder. Flaget afspejler grønlandsk identitet og selvstyre."
+            },
+            {
+                id: 26,
+                question: "Hvad er Danmark og en række andre lande forpligtet til ifølge Paris-aftalen fra 2015?",
+                options: ["At reducere udslippet af drivhusgasser i atmosfæren", "At bruge flere penge på forsvaret", "At samarbejde om forebyggelse af grænseoverskridende kriminalitet"],
+                correct: 0,
+                category: "læremateriale",
+                background: "Paris-aftalen fra 2015 er en international klimaaftale, hvor verdens lande forpligter sig til at reducere udslippet af drivhusgasser for at begrænse den globale opvarmning. Målet er at holde temperaturstigningen under 2 grader, helst 1,5 grader. Danmark har forpligtet sig til ambitiøse reduktionsmål.",
+                extraInfo: "Paris-aftalen blev vedtaget i december 2015 på FN's klimakonference COP21 i Paris og er den mest omfattende internationale klimaaftale nogensinde. 196 lande har tilsluttet sig aftalen. Det centrale mål er at begrænse den globale temperaturstigningen til godt under 2 grader celsius i forhold til førindustrielt niveau, med ambition om at begrænse stigningen til 1,5 grad. For at nå dette skal landene drastisk reducere deres udslip af drivhusgasser som CO2, metan og lattergas. Hvert land skal opstille nationale klimamål (NDCs – Nationally Determined Contributions) og regelmæssigt rapportere deres fremskridt. Danmark har sat sig særligt ambitiøse mål: En reduktion på 70% i 2030 i forhold til 1990-niveauet og klimaneutralitet senest i 2050. Dette kræver omfattende omstillinger inden for energi, transport, landbrug og industri. Paris-aftalen erstattede Kyoto-protokollen og er juridisk bindende. Aftalen er blevet centralt i den globale kamp mod klimaforandringer."
+            },
+            {
+                id: 27,
+                question: "Hvilket af de danske EU-forbehold var der folkeafstemning om i 2022?",
+                options: ["EU's fælles valuta (euroen)", "EU's fælles rets- og udlændingepolitik", "EU's forsvars- og sikkerhedspolitik"],
+                correct: 2,
+                category: "læremateriale",
+                background: "Den 1. juni 2022 stemte et flertal af danskerne for at afskaffe forsvarsforbeholdet. Danmark havde siden 1993 haft fire forbehold over for EU, herunder forsvarsforbeholdet. Afskaffelsen betyder, at Danmark nu kan deltage i EU's fælles forsvars- og sikkerhedspolitik.",
+                extraInfo: "Ved folkeafstemningen den 1. juni 2022 stemte 66,9% af danskerne ja til at afskaffe forsvarsforbeholdet. Dette skete i kølvandet på Ruslands invasion af Ukraine i februar 2022, som ændrede den sikkerhedspolitiske situation i Europa markant. Forsvarsforbeholdet havde siden Edinburgh-aftalen i 1992 (efter det første nej til Maastricht-traktaten) betydet, at Danmark ikke kunne deltage i EU's fælles forsvars- og sikkerhedspolitik. Med afskaffelsen kan Danmark nu deltage fuldt ud i EU's militære missioner og forsvarssamarbejde. Danmark har stadig tre andre EU-forbehold: retsforbeholdet (nu delvist afskaffet gennem opt-in ordning), euroforbeholdet (Danmark bruger danske kroner, ikke euro) og unionsborgerskabsforbeholdet. Der har tidligere været folkeafstemninger om at afskaffe euroforbeholdet (2000, forkastet) og retsforbeholdet (2015, forkastet). Forsvarsforbeholdets afskaffelse markerer en historisk ændring i Danmarks EU-politik og afspejler et ønske om tættere europæisk samarbejde om sikkerhed."
+            },
+            {
+                id: 28,
+                question: "Hvilken international organisation har vedtaget 17 såkaldte verdensmål om for eksempel ligestilling, klima og fattigdom?",
+                options: ["NATO", "EU", "FN"],
+                correct: 2,
+                category: "læremateriale",
+                background: "FN's 17 verdensmål (Sustainable Development Goals) blev vedtaget i 2015 af alle FN's medlemslande. Målene skal bekæmpe fattigdom, beskytte planeten og sikre fred og velstand for alle inden 2030. Danmark arbejder aktivt for at opfylde verdensmålene.",
+                extraInfo: "De 17 verdensmål for bæredygtig udvikling blev vedtaget på FN's generalforsamling i september 2015 som en del af 2030-dagsordenen. Målene erstattede de tidligere Millenniumsmål og er mere ambitiøse og omfattende. De 17 mål dækker sociale, økonomiske og miljømæssige dimensioner: 1) Ingen fattigdom, 2) Stop sult, 3) Sundhed og trivsel, 4) Kvalitetsuddannelse, 5) Ligestilling mellem kønnene, 6) Rent vand og sanitet, 7) Bæredygtig energi, 8) Anstændige jobs og økonomisk vækst, 9) Industri, innovation og infrastruktur, 10) Mindre ulighed, 11) Bæredygtige byer og lokalsamfund, 12) Ansvarligt forbrug og produktion, 13) Klimaindsats, 14) Livet i havet, 15) Livet på land, 16) Fred, retfærdighed og stærke institutioner, 17) Partnerskaber for handling. Alle 193 FN-medlemslande har forpligtet sig til at arbejde for målene. Danmark har integreret verdensmålene i udviklingspolitik, klimapolitik og nationale strategier. Verdensmålene er universelle og gælder for alle lande, ikke kun udviklingslande. De skal opfyldes inden 2030."
+            },
+            {
+                id: 29,
+                question: "Hvilket land sendte Danmark soldater til i 2003 på baggrund af en amerikansk ledet invasion?",
+                options: ["Syrien", "Irak", "Libyen"],
+                correct: 1,
+                category: "læremateriale",
+                background: "I 2003 sendte Danmark soldater til Irak som del af den amerikansk ledede koalition, der invaderede landet. Invasionen var kontroversiel og havde ikke FN-godkendelse. Danmarks deltagelse blev vedtaget af et flertal i Folketinget men var politisk omstridt.",
+                extraInfo: "I marts 2003 invaderede USA sammen med Storbritannien og andre allierede (inkl. Danmark) Irak med det formål at fjerne diktator Saddam Hussein. USA hævdede, at Irak havde masseødelæggelsesvåben, hvilket senere viste sig at være forkert. Danmark sendte omkring 500 soldater til Irak – primært til Basra-området i det sydlige Irak. Den danske deltagelse blev vedtaget af Folketinget den 21. marts 2003 med et snævert flertal (Venstre, Konservative og Dansk Folkeparti stemte for, mens Socialdemokratiet, SF og Radikale stemte imod). Invasionen og besættelsen af Irak blev starten på en lang og blodig konflikt med oprør, terrorangreb og borgerkrigslignende tilstande. Danske styrker var i Irak indtil 2007, og flere danske soldater mistede livet. Danmarks deltagelse i Irak-krigen blev stærkt kritiseret, også efter Irak-Kommissionen i 2016 konkluderede, at grundlaget for Danmarks krigsdeltagelse var kritisabelt, da efterretningerne om masseødelæggelsesvåben var tvivlsomme. Krigen og besættelsen destabiliserede Mellemøsten og bidrog til fremkomsten af terrorgrupper som ISIS."
+            },
+            {
+                id: 30,
+                question: "Hvor stor en andel af Danmarks befolkning er medlem af folkekirken?",
+                options: ["Cirka 40 procent", "Cirka 55 procent", "Cirka 70 procent"],
+                correct: 2,
+                category: "læremateriale",
+                background: "Omkring 70% af den danske befolkning er medlemmer af Den Danske Folkekirke, selvom kun en mindre del er aktive kirke­gængere. Folkekirken er en evangelisk-luthersk statskirke, og medlemskab er frivilligt. Mange danskere bruger kirken til dåb, konfirmation, vielser og begravelser.",
+                extraInfo: "Den Danske Folkekirke er Danmarks største trossamfund og har en særlig status som statskirke, dog med udstrakt selvstyre. Omkring 70-72% af befolkningen er medlemmer (tallet falder langsomt), men kun en lille andel (3-5%) går regelmæssigt i kirke til gudstjeneste. Medlemskabet er frivilligt, og man melder sig ind ved dåb eller ved selv at tilmelde sig som voksen. Man betaler kirkeskat (ca. 0,5-1,5% af indkomsten afhængigt af kommune), som finansierer kirkens drift. Selvom få går til gudstjeneste, bruger mange danskere folkekirken til højtider og rituelle begivenheder: omkring 60% af børn bliver døbt, mange konfirmeres, og langt de fleste bliver begravet fra kirken. Folkekirken er evangelisk-luthersk og bygger på Martin Luthers reformation fra 1500-tallet. Kongen eller dronningen skal ifølge grundloven være medlem af folkekirken. Der er over 2.000 kirker i Danmark, og hver kirke har en menighed med menighedsråd. Præster ansættes af biskoppen, og der er 10 stifter (bispedømmer) i Danmark. Religionsfrihed betyder, at man frit kan vælge trosretning eller være uden religion."
+            },
+            {
+                id: 31,
+                question: "Hvad er den kriminelle lavalder i Danmark?",
+                options: ["15 år", "16 år", "18 år"],
+                correct: 0,
+                category: "læremateriale",
+                background: "Den kriminelle lavalder i Danmark er 15 år, hvilket betyder, at børn under 15 år ikke kan straffes efter straffeloven. Hvis børn under 15 begår kriminalitet, håndteres det af de sociale myndigheder. Fra 15 år kan unge idømmes straf, dog ofte mildere straffe end voksne.",
+                extraInfo: "Den kriminelle lavalder på 15 år har været gældende i Danmark siden 1930'erne. Baggrunden for lavaalderen er tanken om, at børn under 15 år ikke har tilstrækkelig modenhed til at forstå konsekvenserne af deres handlinger og derfor ikke bør straffes retligt. Hvis børn under 15 begår kriminalitet, gribes der ind med sociale foranstaltninger gennem kommunen og børn-ungesystemet, f.eks. anbringelse, familiestøtte eller andre tiltag. Fra 15 til 17 år kan unge straffes, men de får typisk mildere straffe end voksne, og der tages særlige hensyn – f.eks. kan de idømmes ungdomssanktioner eller få betingede domme. Fra 18 år regnes man som voksen og får almindelige voksne straffe. Der har været politisk debat om at sænke den kriminelle lavalder, især i forbindelse med ungdomskriminalitet og banderelateret kriminalitet. Nogle mener, at 15 år er for højt, mens andre advarer om, at en lavere grænse vil kriminalisere børn i stedet for at hjælpe dem. Danmark ligger i den høje ende internationalt – mange lande har lavere kriminelle lavealder (f.eks. 12-14 år)."
+            },
+            {
+                id: 32,
+                question: "Hvilken dag markeres kvindernes internationale kampdag?",
+                options: ["8. marts", "9. april", "5. juni"],
+                correct: 0,
+                category: "læremateriale",
+                background: "Den 8. marts fejres Kvindernes Internationale Kampdag verden over. Dagen markerer kampen for kvinders rettigheder, ligestilling og lige muligheder. I mange lande er det en officiel helligdag, og i Danmark markeres dagen med arrangementer, debatter og opmærksomhed på kvindesager.",
+                extraInfo: "Kvindernes Internationale Kampdag (også kaldet International Women's Day) blev første gang markeret i begyndelsen af 1900-tallet som en del af kvindefrigørelsesbevægelsen og kampen for valgret, bedre arbejdsforhold og ligestilling. FN vedtog 8. marts som den officielle dato i 1975. Dagen markerer kvinders kamp for rettigheder og lige behandling i samfundet – herunder lige løn, uddannelsesmuligheder, politisk repræsentation, ret til abort og beskyttelse mod vold. I Danmark markeres dagen med debatter, foredrag, demonstrationer og opmærksomhed i medierne om kvindesager og ligestilling. Selvom Danmark ofte regnes for et foregangsland inden for ligestilling, er der stadig udfordringer: lønforskel mellem kønnene, færre kvinder i topledelse, skæv fordeling af barsel og omsorgsarbejde, samt vold mod kvinder. Den 8. marts er en påmindelse om, at kampen for ligestilling ikke er slut, og at fremskridt kræver konstant opmærksomhed og indsats. Dagen fejres også i mange lande som en fejring af kvinder generelt."
+            },
+            {
+                id: 33,
+                question: "Hvor gammel skal man mindst være for at købe cigaretter i Danmark?",
+                options: ["16 år", "18 år", "20 år"],
+                correct: 1,
+                category: "læremateriale",
+                background: "I Danmark skal man være fyldt 18 år for at købe tobak, herunder cigaretter, cigarer og rulletobak. Aldersgrænsen blev hævet fra 16 til 18 år i 2016 for at beskytte unge mod tobaksrygning. Det er ulovligt at sælge tobak til personer under 18 år.",
+                extraInfo: "Før 2016 var aldersgrænsen for køb af tobak 16 år i Danmark, men den blev hævet til 18 år som led i tobaksforebyggelse og beskyttelse af unges sundhed. Formålet er at gøre det sværere for unge at få adgang til tobak og dermed reducere antallet af unge rygere. Det er forbudt for butikker, kiosker og tankstationer at sælge tobak til personer under 18 år, og de kan få bøder for det. Politiet og tobakskontrol laver jævnligt kontrolkøb for at sikre, at loven overholdes. Derudover er der indført andre tiltag for at begrænse rygning: forbud mod rygning i offentlige bygninger, restauranter og arbejdspladser, neutrale cigaretpakker uden logoer, advarsler på pakker, høje afgifter, og forbud mod salg af tobak i automater. Danmark har også forbud mod snus (med nikotinpuder tilladt). Andelen af rygere i Danmark er faldet markant over de sidste årtier fra over 50% i 1960'erne til omkring 15-20% i dag. E-cigaretter og vapes følger de samme aldersregler som tobak."
+            },
+            {
+                id: 34,
+                question: "Hvornår blev det forbudt for lærerne at slå eleverne i folkeskolen?",
+                options: ["1967", "1987", "2007"],
+                correct: 0,
+                category: "læremateriale",
+                background: "I 1967 blev fysisk afstraffelse i den danske folkeskole forbudt ved lov. Før da var det lovligt for lærere at slå elever som disciplineringsmiddel. Forbuddet var en del af den progressive pædagogiske udvikling og børns rettigheder.",
+                extraInfo: "Før 1967 var det lovligt for lærere at bruge fysisk afstraffelse – typisk slag med en lineal eller pind på hånden, bag eller andet – som disciplineringsmiddel i folkeskolen. Denne praksis var normal gennem århundreder og blev set som en nødvendig del af opdragelsen. Men i 1960'erne ændredes holdningen til børn og opdragelse markant i takt med den progressive pædagogiske udvikling, hvor man fokuserede på barnets trivsel, udvikling og værdighed frem for autoritet og disciplin. I 1967 blev fysisk afstraffelse forbudt i folkeskolen, hvilket var et stort fremskridt for børns rettigheder. Senere blev det også forbudt for forældre at bruge fysisk afstraffelse af deres børn (afskaffet formelt i 1997, selvom det tidligere var begrænset). Danmark var blandt de første lande i verden til at forbyde fysisk afstraffelse af børn helt. I dag er det et grundlæggende princip, at børn har ret til beskyttelse mod vold og nedværdigende behandling, hvilket også er fastlagt i FN's Børnekonvention."
+            },
+            {
+                id: 35,
+                question: "Hvilket parti stemte landmænd typisk på i midten af 1900-tallet?",
+                options: ["Dansk Folkeparti", "Det Konservative Folkeparti", "Venstre"],
+                correct: 2,
+                category: "læremateriale",
+                background: "Venstre var traditionelt landbrugets parti og havde stærk opbakning blandt landmænd gennem hele 1900-tallet. Partiet blev grundlagt som Bondevennernes Selskab i 1870 og har altid haft tætte bånd til landbrugserhvervet. Venstre kæmpede for landmændenes interesser, fri handel og liberale værdier.",
+                extraInfo: "Venstre blev grundlagt som Danmarks Venstre (oprindeligt Bondevennernes Selskab) i 1870 som en liberal bondebevægelse i opposition til det konservative Højre (senere Det Konservative Folkeparti), som repræsenterede godsejere, embedsmænd og borgerskabet. I midten af 1900-tallet var Venstre landbrugets naturlige parti, og langt de fleste landmænd stemte Venstre. Partiet kæmpede for landbrugets interesser, fri handel, lave skatter og liberal økonomisk politik. Landbruget var en central del af dansk økonomi, og Venstre var et magtfuldt parti, der ofte sad i regering. Socialdemokratiet repræsenterede arbejdere og bybefolkningen, mens Radikale Venstre appellerede til mindre landbrug og husmænd. I 1970'erne begyndte Venstres dominans i landbruget at svække, da landbruget blev mindre og samfundet mere urbaniseret. I dag er landbruget en lille del af befolkningen, men Venstre har stadig stærk opbakning i landområder. Dansk Folkeparti blev først grundlagt i 1995 og er derfor ikke relevant for midten af 1900-tallet."
+            },
+            {
+                id: 36,
+                question: "Hvilken historisk bygning i København brændte den 16. april 2024?",
+                options: ["Holmens Kirke", "Børsen", "Rosenborg Slot"],
+                correct: 1,
+                category: "aktuel",
+                background: "Den 16. april 2024 blev Børsen i København ramt af en omfattende brand. Børsens ikoniske spir styrtede ned under branden, og store dele af bygningen blev ødelagt. Børsen er en af Københavns ældste bygninger fra 1600-tallet og en vigtig del af dansk kulturarv.",
+                extraInfo: "Branden på Børsen den 16. april 2024 var en national tragedie og chokerede hele Danmark. Børsen blev opført 1619-1640 i renæssancestil under Christian 4.s regeringstid og er en af de ældste og mest markante bygninger i København. Det ikoniske drage-spir, bestående af fire sammenslyngede dragehaler, er 56 meter højt og et vartegn for København. Branden startede om morgenen under renoveringsarbejde, og flammerne spredte sig hurtigt i den gamle træstruktur. På trods af massiv brandbekæmpelse styrtede spiret ned i flammerne – et syn der blev set af chokerede vidner og sendt live på tv. Dele af bygningen kollapsede, og uerstattelige kunstværker og historiske genstande var i fare. Frivillige, ansatte og brandfolk formåede at redde mange værker, herunder store malerier, der blev båret ud i en menneskekæde. Børsen har gennem århundreder fungeret som handelscenter og er siden blevet brugt til forskellige formål, senest som Handelskammerets hovedsæde. Genopbygningen forventes at tage mange år."
+            },
+            {
+                id: 37,
+                question: "Hvem blev Danmarks nye konge i januar 2024?",
+                options: ["Frederik den 4.", "Frederik den 7.", "Frederik den 10."],
+                correct: 2,
+                category: "aktuel",
+                background: "Frederik den 10. blev Danmarks konge den 14. januar 2024, da Dronning Margrethe 2. abdicerede efter 52 år på tronen. Frederik var kronprins siden sin mors tronbestigelse i 1972 og blev den 10. danske konge med navnet Frederik.",
+                extraInfo: "Den 31. december 2023 overraskede Dronning Margrethe 2. Danmark med meddelelsen om, at hun ville abdicere den 14. januar 2024 – præcis 52 år efter hun blev dronning. Dette var første gang siden 1146, at en dansk monark frivilligt abdicerede. Den 14. januar 2024 underskrev dronningen sin abdikation ved et statsråd på Christiansborg, og umiddelbart efter blev hendes søn, Kronprins Frederik, proklameret som Frederik 10. fra Christiansborg Slots balkon af statsminister Mette Frederiksen. Tusindvis af danskere var samlet på Slotsplatsen for at hilse den nye konge. Frederik André Henrik Christian blev født 26. maj 1968 som ældste barn af Dronning Margrethe og Prins Henrik (død 2018). Han er gift med kronprinsesse Mary (født i Australien som Mary Donaldson), og de har fire børn: Christian, Isabella, Vincent og Josephine. Prins Christian er nu kronprins og arving til tronen. Frederik 10. blev den 10. danske konge med navnet Frederik – tidligere konger inkluderer Frederik 1.-9."
+            },
+            {
+                id: 38,
+                question: "Hvor har krigsskibet Ivar Huitfeldt patruljeret i foråret 2024?",
+                options: ["Ved den Arabiske Halvø", "Ved Cuba", "Ved Taiwan"],
+                correct: 0,
+                category: "aktuel",
+                background: "I foråret 2024 deltog det danske fregat Ivar Huitfeldt i en international operation ved den Arabiske Halvø og Det Røde Hav. Missionen var en del af indsatsen mod Houthi-oprørere fra Yemen, som angreb handelsskibe i området. Danmark bidrog med fregatten til beskyttelse af international skibsfart.",
+                extraInfo: "Den danske fregat Ivar Huitfeldt blev udsendt til Det Røde Hav og området ved den Arabiske Halvø i begyndelsen af 2024 som del af en international koalition. Baggrunden var Houthi-oprørernes angreb på kommercielle skibe i Det Røde Hav og strædet Bab el-Mandeb, som er en kritisk rute for global skibsfart mellem Europa og Asien. Houthi-bevægelsen i Yemen angreb skibe med droner og missiler som reaktion på Israels militære operation i Gaza. Dette truede den internationale handel og søfartssikkerhed, da omkring 12% af verdens handel passerer gennem Det Røde Hav. USA ledede operation Prosperity Guardian, som skulle beskytte handelsskibene, og Danmark bidrog med Ivar Huitfeldt. Fregatten er en del af Iver Huitfeldt-klassen, Danmarks mest moderne krigsskibe, udrustet med avanceret radar og luftforsvar. Missionen var kontroversiel i Danmark, da den involverede et aktivt konfliktområde, og der var debat om Folketingets rolle i udsendelsen. Ivar Huitfeldt vendte hjem efter flere måneders mission."
+            },
+            {
+                id: 39,
+                question: "Mikkel Hansen (født 1987) har i 2024 meddelt, at han stopper som professionel sportsmand. I hvilken sport er han professionel?",
+                options: ["Fodbold", "Håndbold", "Badminton"],
+                correct: 1,
+                category: "aktuel",
+                background: "Mikkel Hansen er en af verdens bedste håndboldspillere nogensinde og har gennem karrieren vundet stort set alle titler. Han spillede i top-klubber i Tyskland, Frankrig og Spanien og var en central spiller på det danske landshold i over 15 år. I 2024 meddelte han sin afgang fra international håndbold.",
+                extraInfo: "Mikkel Hansen blev født 22. oktober 1987 og regnes for en af de største håndboldspillere i historien. Han spillede for klubber som GOG, FC Barcelona, Paris Saint-Germain og Aalborg Håndbold gennem sin karriere. Hansen var kendt for sin kreativitet, teknik, målscoring og evne til at levere i afgørende kampe. Han vandt OL-guld med Danmark i 2016 i Rio de Janeiro og VM-guld i 2019 og 2021. Derudover vandt han EM-guld i 2008 og 2012. På klubplan vandt han Champions League med FC Barcelona og Paris Saint-Germain. Han blev kåret som verdens bedste håndboldspiller tre gange (2011, 2015, 2018) og var topscorer ved flere mesterskaber. I 2024 meddelte han, at han ville stoppe på landsholdet efter OL i Paris, hvor Danmark dog ikke vandt medalje. Hansen er en legende i dansk håndbold og har inspireret en generation af unge spillere. Hans afgang markerer et generationsskifte i dansk håndbold."
+            },
+            {
+                id: 40,
+                question: "Hvilket parti var Søren Pape Poulsen formand for indtil sin død i marts 2024?",
+                options: ["Venstre", "Radikale Venstre", "Det Konservative Folkeparti"],
+                correct: 2,
+                category: "aktuel",
+                background: "Søren Pape Poulsen var formand for Det Konservative Folkeparti fra 2014 til sin død i marts 2024. Under hans ledelse fik partiet en markant fremgang og blev et stærkt parti igen efter år med tilbagegang. Hans død kom som et chok for dansk politik.",
+                extraInfo: "Søren Pape Poulsen blev født 20. december 1971 i Viborg og gjorde karriere som justitsminister (2016-2019) under Lars Løkke Rasmussens regering. Han blev formand for Det Konservative Folkeparti i 2014, da partiet var i krise efter store valgflop. Under hans ledelse fik partiet markant fremgang og gik fra 3,4% i 2011 til omkring 8-10% i meningsmålingerne. Pape var kendt for sin karisma, humor og evne til at formidle konservative værdier på en moderne måde. Han var især kendt for sin straffepolitik med slogans som 'Konsekvens' og krav om hårdere straffe. I 2023 led han et hjertestop og blev genoplivet, hvilket påvirkede hans helbred. Den 12. marts 2024 døde Søren Pape Poulsen, kun 52 år gammel, efter længere tids sygdom. Hans død udløste en stor bølge af sorg i Danmark, og politikere fra hele det politiske spektrum udtrykte deres respekt og medfølelse. Efter hans død blev Mona Juul valgt som ny formand for Det Konservative Folkeparti."
+            },
+            {
+                id: 41,
+                question: "Kan man komme i fængsel, hvis man ulovligt tvinger nogen til at indgå et ægteskab?",
+                options: ["Ja", "Nej"],
+                correct: 0,
+                category: "værdier",
+                background: "I Danmark er tvangsægteskaber ulovlige og kan straffes med fængsel. Det er en overtrædelse af menneskerettigheder at tvinge nogen til ægteskab mod deres vilje. Loven beskytter retten til frit at vælge sin ægtefælle og forbyder enhver form for tvang.",
+                extraInfo: "Tvangsægteskaber er forbudt ved lov i Danmark, og den som udsætter andre for tvang for at indgå ægteskab kan straffes med fængsel i op til 4 år. Hvis der er tale om grov tvang, kan straffen være endnu højere. Loven blev indført i 2008 som led i bekæmpelsen af æresrelaterede forbrydelser og beskyttelse af individets frihed og ret til selv at bestemme over eget liv. Tvangsægteskaber er især et problem i visse indvandrermiljøer, hvor familier presser unge – ofte piger – til at gifte sig med personer, de ikke selv har valgt. Dette kan ske gennem psykisk pres, fysisk vold, trusler eller ved at sende den unge til hjemlandet. Danmark har flere tiltag for at bekæmpe tvangsægteskaber: 24-årsreglen (som dog senere er ændret), beskyttelse og støtte til ofre, undervisning i folkeskolen om rettigheder, samt mulighed for at annullere ægteskaber indgået under tvang. Tvangsægteskaber strider mod grundlæggende danske værdier om individuel frihed, ligestilling og retten til at træffe egne valg i livet. Alle har ret til at vælge deres partner frit."
+            },
+            {
+                id: 42,
+                question: "Hvad er den seksuelle lavalder i Danmark?",
+                options: ["13 år", "15 år", "18 år"],
+                correct: 1,
+                category: "værdier",
+                background: "Den seksuelle lavalder i Danmark er 15 år. Det betyder, at det er ulovligt at have seksuelle forhold til børn under 15 år. Loven skal beskytte børn mod seksuelle overgreb og sikre, at de først har seksuelle relationer, når de er modne nok.",
+                extraInfo: "Den seksuelle lavalder på 15 år betyder, at enhver seksuel handling med et barn under 15 år er ulovlig og kan straffes med fængsel. Dette gælder uanset om barnet samtykker eller ej, da loven forudsætter, at børn under 15 ikke har tilstrækkelig modenhed til at give informeret samtykke til sex. Straffen for samleje med børn under 15 år kan være fængsel i op til 8 år, og ved særligt grove tilfælde (f.eks. med meget unge børn) kan straffen være endnu højere. Der er særlige skærpede regler, hvis der er tale om incest eller hvis gerningsmanden er i en tillidsposition (lærer, træner, osv.). Den seksuelle lavalder er 15 år i hele Norden. Der findes undtagelser hvis begge parter er tæt på samme alder (såkaldt 'jævnaldrende-relation'), men loven håndhæves strengt for at beskytte børn. Loven skal sikre, at børn beskyttes mod seksuelle overgreb og udnyttelse og afspejler en dansk kerneværdi om, at børn har ret til beskyttelse og sikkerhed."
+            },
+            {
+                id: 43,
+                question: "Kan en forælder ifølge dansk lov bestemme, at kød, der serveres i en børnehave, stammer fra dyr, der er rituelt slagtet?",
+                options: ["Ja", "Nej"],
+                correct: 1,
+                category: "værdier",
+                background: "I Danmark kan forældre ikke bestemme, at der skal serveres rituelt slagtet kød i offentlige institutioner som børnehaver. Børnehaver og institutioner træffer selv beslutning om deres madordninger baseret på sundhed, praktik og fælles hensyn. Individuelle religiøse ønsker kan ikke diktere fælles ordninger.",
+                extraInfo: "Spørgsmålet handler om forholdet mellem religionsfrihed og fælles institutioner. I Danmark har forældre religionsfrihed og kan opdrage deres børn efter deres tro, men de kan ikke kræve, at offentlige institutioner indretter sig efter specifikke religiøse krav. Børnehaver og daginstitutioner bestemmer selv deres madordninger ud fra faglige, sundhedsmæssige og praktiske hensyn. Hvis forældre ønsker særlig mad (f.eks. halal, kosher, vegetar), kan de i nogle tilfælde bede institutionen om at tage hensyn, men der er ingen ret til at kræve det, og institutionen kan sige nej. Forældre kan alternativt give deres barn madpakke med hjemmefra. Princippet afspejler en dansk kerneværdi om, at fælles institutioner skal fungere for alle og ikke indrettes efter individuelle religiøse krav. Samtidig respekteres religionsfriheden ved, at forældre frit kan praktisere deres tro i hjemmet og vælge private alternativer. Rituel slagtning (halal, kosher) er lovlig i Danmark, men der er debat om dyrevelfærd, da dyr ved rituel slagtning ikke altid bedøves først. Danske værdier balancerer religionsfrihed med fællesskab, dyrevelfærd og praktiske hensyn."
+            },
+            {
+                id: 44,
+                question: "Kan man komme i fængsel for at sende sit barn til udlandet til forhold, der bringer barnets sundhed eller udvikling i alvorlig fare (genopdragelsesrejse)?",
+                options: ["Ja", "Nej"],
+                correct: 0,
+                category: "værdier",
+                background: "Ja, det er ulovligt at sende sit barn på genopdragelsesrejse til udlandet, hvor barnet udsættes for forhold, der bringer dets sundhed eller udvikling i alvorlig fare. Straffen kan være fængsel i op til 4 år. Loven beskytter børn mod omsorgssvigt og misbrug.",
+                extraInfo: "Genopdragelsesrejser er en form for æresrelateret vold, hvor forældre sender deres børn til udlandet (ofte hjemlandet) for at 'genopdrage' dem, hvis de opfattes som for vestlige eller oprørske. Under disse rejser kan børnene blive udsat for isolation, tvang, vold, tvangsægteskab eller andre overgreb. Danmark indførte i 2019 et forbud mod genopdragelsesrejser gennem straffelovens § 213a. Loven gør det ulovligt at sende et barn til udlandet til forhold, der bringer barnets sundhed eller udvikling i alvorlig fare, og straffen kan være fængsel i op til 4 år. Loven er en del af den danske værdibaserede lovgivning, der beskytter børns rettigheder og sikrer, at alle børn – uanset kulturel baggrund – har ret til et trygt opvækst, uddannelse og frihed. Genopdragelsesrejser strider mod fundamentale danske værdier om børns rettigheder, individuel frihed og beskyttelse mod vold. Loven signalerer, at danske børn hører til i Danmark og skal beskyttes mod skadelige kulturelle praksisser, selv når de sker i udlandet. Skolen og myndighederne kan gribe ind, hvis der er mistanke om genopdragelsesrejser."
+            },
+            {
+                id: 45,
+                question: "Hvor stor en andel af borgerne i Danmark har tillid til, at politiet vil hjælpe dem, hvis de har brug for det (ifølge Justitsministeriets Tryghedsundersøgelse 2023)?",
+                options: ["Cirka 25 procent", "Cirka 55 procent", "Cirka 85 procent"],
+                correct: 2,
+                category: "værdier",
+                background: "Omkring 85% af danskerne har tillid til, at politiet vil hjælpe dem, hvis de har brug for det. Den høje tillid til politiet afspejler en generel høj tillid til offentlige institutioner i Danmark. Tillid er en kerneværdi i det danske samfund.",
+                extraInfo: "Danmark er internationalt kendt for at have meget høj tillid til offentlige institutioner, herunder politiet, retssystemet, sundhedsvæsenet og myndigheder. Omkring 85% af danskerne har tillid til politiet, hvilket er blandt de højeste tal i verden. Denne tillid bygger på flere faktorer: politiet opfattes som professionelt, ukorrupt og til for borgerne; retssystemet fungerer uafhængigt og retfærdigt; og der er gennemsigtighed og ansvarlighed i det offentlige system. Tillid er en fundamental dansk værdi og afgørende for, at samfundet fungerer. Høj tillid betyder, at folk betaler skat uden at snyde, følger regler, samarbejder med myndighederne og hjælper hinanden. Tillid skaber også økonomisk vækst, da virksomheder og borgere kan stole på hinanden og institutionerne. Danmark scorer konsekvent højt på internationale tillidsindeks. Andre lande med lav tillid oplever mere korruption, mindre skatteindtægter og svagere fællesskab. Den høje tillid er både en styrke og en sårbarhed – den skal vedligeholdes gennem åbenhed, retfærdighed og gode institutioner. Skandaler eller svigt kan hurtigt underminere tilliden, så det er vigtigt, at myndigheder og politikere handler ansvarligt."
+            }
+        ];
+
+        function App() {
+            const [answers, setAnswers] = useState({});
+            const [showResults, setShowResults] = useState(false);
+
+            const handleAnswer = (questionId, answerIndex) => {
+                setAnswers(prev => ({
+                    ...prev,
+                    [questionId]: answerIndex
+                }));
+            };
+
+            const handleSubmit = () => {
+                if (Object.keys(answers).length === 45) {
+                    setShowResults(true);
+                    window.scrollTo(0, 0);
+                }
+            };
+
+            const handleReset = () => {
+                setAnswers({});
+                setShowResults(false);
+                window.scrollTo(0, 0);
+            };
+
+            const calculateResults = () => {
+                let correct = 0;
+                let valuesCorrect = 0;
+
+                questions.forEach(q => {
+                    if (answers[q.id] === q.correct) {
+                        correct++;
+                        if (q.category === "værdier") {
+                            valuesCorrect++;
+                        }
+                    }
+                });
+
+                const passed = correct >= 36 && valuesCorrect >= 4;
+
+                return { correct, valuesCorrect, passed };
+            };
+
+            const answeredCount = Object.keys(answers).length;
+            const { correct, valuesCorrect, passed } = showResults ? calculateResults() : { correct: 0, valuesCorrect: 0, passed: false };
+
+            if (showResults) {
+                return (
+                    <div className="min-h-screen bg-gray-50 py-8 px-4">
+                        <div className="max-w-4xl mx-auto">
+                            <div className="bg-white rounded-lg shadow-lg p-8 mb-8">
+                                <h1 className="text-3xl font-bold text-center mb-6">Resultat - Indfødsretsprøven</h1>
+
+                                <div className={`p-6 rounded-lg mb-6 ${passed ? 'bg-green-100' : 'bg-red-100'}`}>
+                                    <h2 className="text-2xl font-bold text-center mb-4">
+                                        {passed ? '✓ Bestået!' : '✗ Ikke bestået'}
+                                    </h2>
+                                    <p className="text-xl text-center mb-2">
+                                        Du svarede rigtigt på {correct} ud af 45 spørgsmål
+                                    </p>
+                                    <p className="text-lg text-center">
+                                        Værdispørgsmål: {valuesCorrect} ud af 5 rigtige
+                                    </p>
+                                    <p className="text-sm text-center mt-4 text-gray-700">
+                                        (Der kræves mindst 36 rigtige i alt, heraf mindst 4 værdispørgsmål)
+                                    </p>
+                                </div>
+
+                                <button
+                                    onClick={handleReset}
+                                    className="w-full bg-blue-600 text-white py-3 px-6 rounded-lg font-semibold hover:bg-blue-700 transition mb-8"
+                                >
+                                    Tag testen igen
+                                </button>
+
+                                <h3 className="text-xl font-bold mb-4">Gennemgang af spørgsmål</h3>
+
+                                {questions.map((q, index) => {
+                                    const userAnswer = answers[q.id];
+                                    const isCorrect = userAnswer === q.correct;
+
+                                    return (
+                                        <div key={q.id} className={`mb-6 p-4 rounded-lg border-2 ${isCorrect ? 'border-green-500 bg-green-50' : 'border-red-500 bg-red-50'}`}>
+                                            <div className="flex items-start gap-2 mb-2">
+                                                <span className={`text-2xl ${isCorrect ? 'text-green-600' : 'text-red-600'}`}>
+                                                    {isCorrect ? '✓' : '✗'}
+                                                </span>
+                                                <div className="flex-1">
+                                                    <p className="font-bold text-lg mb-2">
+                                                        {index + 1}. {q.question}
+                                                    </p>
+
+                                                    <div className="mb-3">
+                                                        {q.options.map((option, i) => (
+                                                            <div key={i} className={`py-1 ${i === q.correct ? 'font-semibold text-green-700' : ''} ${i === userAnswer && !isCorrect ? 'font-semibold text-red-700' : ''}`}>
+                                                                {String.fromCharCode(65 + i)}: {option}
+                                                                {i === q.correct && ' ✓ (Rigtigt svar)'}
+                                                                {i === userAnswer && !isCorrect && ' (Dit svar)'}
+                                                            </div>
+                                                        ))}
+                                                    </div>
+
+                                                    <div className="bg-blue-50 border-l-4 border-blue-500 p-3 mb-2">
+                                                        <p className="text-sm text-gray-800">
+                                                            <strong>Baggrund:</strong> {q.background}
+                                                        </p>
+                                                    </div>
+
+                                                    {!isCorrect && (
+                                                        <div className="bg-yellow-50 border-l-4 border-yellow-500 p-3">
+                                                            <p className="text-sm text-gray-800 whitespace-pre-line">
+                                                                <strong>Læs mere:</strong> {q.extraInfo}
+                                                            </p>
+                                                        </div>
+                                                    )}
+
+                                                    <p className="text-xs text-gray-500 mt-2">
+                                                        Kategori: {q.category === 'læremateriale' ? 'Læremateriale' : q.category === 'aktuel' ? 'Aktuelle spørgsmål' : 'Værdier'}
+                                                    </p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    );
+                                })}
+
+                                <button
+                                    onClick={handleReset}
+                                    className="w-full bg-blue-600 text-white py-3 px-6 rounded-lg font-semibold hover:bg-blue-700 transition"
+                                >
+                                    Tag testen igen
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                );
+            }
+
+            return (
+                <div className="min-h-screen bg-gray-50 py-8 px-4">
+                    <div className="max-w-4xl mx-auto">
+                        <div className="bg-white rounded-lg shadow-lg p-8 mb-8">
+                            <h1 className="text-3xl font-bold text-center mb-2">Indfødsretsprøven</h1>
+                            <p className="text-center text-gray-600 mb-6">Maj 2024</p>
+
+                            <div className="bg-blue-50 border-l-4 border-blue-500 p-4 mb-6">
+                                <p className="text-sm text-gray-700">
+                                    Prøven består af 45 spørgsmål. For at bestå skal du svare rigtigt på mindst 36 spørgsmål,
+                                    herunder mindst 4 ud af 5 værdispørgsmål (spørgsmål 41-45).
+                                </p>
+                            </div>
+
+                            <div className="bg-gray-100 p-4 rounded-lg mb-6">
+                                <p className="text-lg font-semibold text-center">
+                                    Besvarede spørgsmål: {answeredCount} / 45
+                                </p>
+                                <div className="w-full bg-gray-300 rounded-full h-2 mt-2">
+                                    <div
+                                        className="bg-blue-600 h-2 rounded-full transition-all duration-300"
+                                        style={{ width: `${(answeredCount / 45) * 100}%` }}
+                                    ></div>
+                                </div>
+                            </div>
+
+                            {questions.map((q, index) => (
+                                <div key={q.id} className="mb-6 pb-6 border-b border-gray-200">
+                                    <p className="font-bold text-lg mb-3">
+                                        {index + 1}. {q.question}
+                                    </p>
+
+                                    <div className="space-y-2">
+                                        {q.options.map((option, i) => (
+                                            <label
+                                                key={i}
+                                                className={`flex items-center p-3 rounded-lg border-2 cursor-pointer transition ${
+                                                    answers[q.id] === i
+                                                        ? 'border-blue-500 bg-blue-50'
+                                                        : 'border-gray-200 hover:border-gray-300'
+                                                }`}
+                                            >
+                                                <input
+                                                    type="radio"
+                                                    name={`question-${q.id}`}
+                                                    checked={answers[q.id] === i}
+                                                    onChange={() => handleAnswer(q.id, i)}
+                                                    className="mr-3"
+                                                />
+                                                <span>{String.fromCharCode(65 + i)}: {option}</span>
+                                            </label>
+                                        ))}
+                                    </div>
+
+                                    <p className="text-xs text-gray-500 mt-2">
+                                        Kategori: {q.category === 'læremateriale' ? 'Læremateriale' : q.category === 'aktuel' ? 'Aktuelle spørgsmål' : 'Værdier'}
+                                    </p>
+                                </div>
+                            ))}
+
+                            <button
+                                onClick={handleSubmit}
+                                disabled={answeredCount < 45}
+                                className={`w-full py-4 px-6 rounded-lg font-bold text-lg transition ${
+                                    answeredCount === 45
+                                        ? 'bg-green-600 text-white hover:bg-green-700 cursor-pointer'
+                                        : 'bg-gray-300 text-gray-500 cursor-not-allowed'
+                                }`}
+                            >
+                                {answeredCount === 45 ? 'Indsend besvarelse' : `Besvar alle spørgsmål (${answeredCount}/45)`}
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            );
+        }
+
+        const root = ReactDOM.createRoot(document.getElementById('root'));
+        root.render(<App />);
+    </script>
+</body>
+</html>

@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Indfødsretsprøven - Maj 2023</title>
+    <script src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body>
+    <div id="root"></div>
+    <script type="text/babel">
+        const { useState } = React;
+
+        const questions = [
+            {
+                id: 1,
+                question: "Hvilket af følgende områder har kommunerne ansvaret for driften af?",
+                options: ["Domstole", "Vuggestuer", "Sygehuse"],
+                correct: 1,
+                category: "læremateriale",
+                background: "Kommunerne har ansvaret for driften af vuggestuer og andre børnepasningsinstitutioner. Dette er en del af kommunernes opgaver inden for dagtilbud og børnepasning.",
+                extraInfo: "I Danmark er ansvaret for offentlige opgaver fordelt mellem stat, regioner og kommuner. Kommunerne har ansvaret for en række borgerrettede opgaver, herunder dagtilbud (vuggestuer, børnehaver), folkeskoler, ældrepleje, sociale tilbud, biblioteker og den kommunale tandpleje. Domstolene er statens ansvar under Domstolsstyrelsen. Sygehusene er regionernes ansvar - Danmark har fem regioner, der driver sygehuse og praktiserende læger. Denne arbejdsdeling sikrer, at opgaverne løses tættest muligt på borgerne. Kommunalreformen i 2007 ændrede strukturen fra 14 amter til 5 regioner og reducerede antallet af kommuner fra 271 til 98."
+            },
+            {
+                id: 2,
+                question: "Hvilken filminstruktør vandt en Oscar for filmen Hævnen fra 2010?",
+                options: ["Erik Balling", "Carl Theodor Dreyer", "Susanne Bier"],
+                correct: 2,
+                category: "læremateriale",
+                background: "Susanne Bier vandt en Oscar i 2011 for filmen 'Hævnen' (internationalt kaldet 'In a Better World'). Hun er en af Danmarks mest anerkendte filminstruktører internationalt.",
+                extraInfo: "Susanne Bier født 1960 er en dansk filminstruktør, der har vundet talrige priser. 'Hævnen' fra 2010 vandt Oscar for bedste fremmedsprogede film i 2011. Filmen handler om mobning, hævn og moralske dilemmaer. Bier har også instrueret 'Efter brylluppet' (2006) som blev Oscar-nomineret, 'Brødre' (2004) og internationale produktioner som 'The Night Manager' (tv-serie). Hun er kendt for sin følelsesmæssige fortællestil og stærke karakterudvikling. Erik Balling (1924-2005) var instruktøren bag Olsen-banden-filmene. Carl Theodor Dreyer (1889-1968) var en legendarisk dansk filminstruktør kendt for 'Jeanne d'Arc' og 'Vredens dag'."
+            },
+            {
+                id: 3,
+                question: "Hvornår besluttede Island ved en folkeafstemning at oprette en republik, der var uafhængig af Danmark?",
+                options: ["1904", "1944", "1984"],
+                correct: 1,
+                category: "læremateriale",
+                background: "Island besluttede ved folkeafstemning i 1944 at oprette en republik og dermed bryde den personunion med Danmark, der havde eksisteret siden 1918.",
+                extraInfo: "Island var i union med Danmark fra 1380 som en del af de nordiske unioner. I 1918 blev Island en suveræn stat i personalunion med Danmark - det havde sin egen regering men delte monark med Danmark. Under Anden Verdenskrig, da Danmark var besat af Tyskland i 1940, blev Island besat af Storbritannien og senere USA. I 1944, mens Danmark stadig var besat, afholdt Island en folkeafstemning hvor 97% stemte for at oprette en selvstændig republik. Den 17. juni 1944 blev Republikken Island officielt proklameret. Danmark anerkendte Islands uafhængighed. I dag har de to lande tætte forbindelser og samarbejder i Nordisk Råd. Island er medlem af NATO men ikke EU."
+            },
+            {
+                id: 4,
+                question: "Hvilket parti tilhørte Lars Løkke Rasmussen, da han var statsminister i perioderne 2009-11 og 2015-19?",
+                options: ["Venstre", "Socialdemokratiet", "Det Konservative Folkeparti"],
+                correct: 0,
+                category: "læremateriale",
+                background: "Lars Løkke Rasmussen tilhørte partiet Venstre, da han var statsminister. Han var Danmarks statsminister i to perioder: 2009-2011 og 2015-2019.",
+                extraInfo: "Lars Løkke Rasmussen født 1964 var formand for Venstre 2009-2019 og statsminister i to omgange. I 2009 overtog han posten fra Anders Fogh Rasmussen, der blev NATO's generalsekretær. Hans første regering varede til 2011, hvor Socialdemokraterne vandt valget. Ved valget i 2015 vendte han tilbage som statsminister og sad frem til 2019. Hans regeringer var borgerlige med støtte fra Dansk Folkeparti og andre borgerlige partier. I 2021 forlod han Venstre og dannede partiet Moderaterne. I 2022 blev han udenrigsminister i Mette Frederiksens regering - en historisk bred koalitionsregering med Socialdemokratiet, Venstre og Moderaterne."
+            },
+            {
+                id: 5,
+                question: "Hvem består Rådet for Den Europæiske Union af?",
+                options: ["Politikere direkte valgt af EU's befolkninger", "Embedsmænd udpeget af EU-Kommissionen", "Ministre fra medlemsstaternes regeringer"],
+                correct: 2,
+                category: "læremateriale",
+                background: "Rådet for Den Europæiske Union (også kaldet Ministerrådet) består af ministre fra medlemsstaternes regeringer. Afhængigt af emnet mødes forskellige ministre.",
+                extraInfo: "Rådet for Den Europæiske Union er EU's vigtigste besluttende organ sammen med Europa-Parlamentet. Det består af ministre fra alle medlemslandenes regeringer. Sammensætningen skifter afhængigt af emnet - hvis man diskuterer landbrug, mødes landbrugsministrene, ved økonomi mødes finansministrene osv. Der er 10 forskellige rådsformationer. Rådet har lovgivende magt sammen med Europa-Parlamentet og koordinerer medlemslandenes politik. Formandskabet roterer mellem medlemslandene hver 6. måned. Dette skal ikke forveksles med Det Europæiske Råd, som består af stats- og regeringschefer og fastlægger EU's overordnede politiske retning. Systemet sikrer, at medlemslandenes demokratisk valgte regeringer har indflydelse på EU-lovgivning."
+            },
+            {
+                id: 6,
+                question: "Hvad hedder Grønlands største by?",
+                options: ["Nuuk", "Tórshavn", "Reykjavik"],
+                correct: 0,
+                category: "læremateriale",
+                background: "Nuuk er Grønlands hovedstad og største by med omkring 19.000 indbyggere. Byen ligger på Grønlands vestkyst.",
+                extraInfo: "Nuuk (grønlandsk for 'næs') er Grønlands hovedstad og klart største by. Omkring en tredjedel af Grønlands befolkning på cirka 56.000 bor i Nuuk. Byen blev grundlagt i 1728 som en handelspladsen af den norske præst Hans Egede, der missionerede blandt grønlænderne. Oprindeligt hed byen Godthåb på dansk. I Nuuk ligger Grønlands Selvstyre (regering og parlament), Grønlands Universitet, kulturinstitutioner og hovedparten af arbejdspladserne. Byen er Grønlands administrative, økonomiske og kulturelle centrum. Tórshavn er hovedstaden på Færøerne, ikke Grønland. Reykjavik er Islands hovedstad. Begge lande var tidligere under dansk overhøjhed men er nu selvstændige."
+            },
+            {
+                id: 7,
+                question: "Hvor gammel skal man mindst være for at købe stærk spiritus?",
+                options: ["15 år", "18 år", "21 år"],
+                correct: 1,
+                category: "læremateriale",
+                background: "Man skal være mindst 18 år for at købe stærk spiritus i Danmark. Dette gælder alkohol med en alkoholprocent over 16,5%.",
+                extraInfo: "Danmarks alkohollovgivning fastsætter forskellige aldersgrænser for køb af alkohol. For øl og vin (under 16,5% alkohol) er aldersgrænsen 16 år. For stærk spiritus (over 16,5% alkohol) er aldersgrænsen 18 år. Dette gælder køb i butikker, restauranter og barer. Lovgivningen har til formål at beskytte unge mod alkoholskader. Der er ingen strafbar besiddelse af alkohol for unge - kun salg til mindreårige er forbudt. På værtshuse og diskoteker kan udskænkning ske fra 18 år uanset alkoholprocent. Danmark har relativt liberale regler sammenlignet med lande som USA (21 år) eller Sverige med statsmonopol. Dog er der stigende fokus på alkoholproblemer blandt unge."
+            },
+            {
+                id: 8,
+                question: "Hvilket af følgende partier er ældst?",
+                options: ["Det Konservative Folkeparti", "Dansk Folkeparti", "Socialistisk Folkeparti"],
+                correct: 0,
+                category: "læremateriale",
+                background: "Det Konservative Folkeparti er det ældste af de tre partier og blev grundlagt i 1915. Det er et af Danmarks ældste politiske partier.",
+                extraInfo: "Det Konservative Folkeparti blev grundlagt i 1915 og er dermed over 100 år gammelt. Partiet opstod som en sammenslutning af højreorienterede grupper og var oprindeligt stærkt forankret i godsejere og embedsmænd. Gennem historien har partiet været i regering mange gange og har leveret flere statsministre, herunder Poul Schlüter (1982-1993). Socialistisk Folkeparti blev grundlagt i 1959 af tidligere kommunister. Dansk Folkeparti blev stiftet i 1995 som en udbryder fra Fremskridtspartiet. De Konservative står for liberalkonservative værdier, lavere skatter, stærk retspolitik og traditionelle værdier. I moderne tid har partiet haft vekslende vælgeropbakning og konkurrerer med andre borgerlige partier."
+            },
+            {
+                id: 9,
+                question: "Hvad hed forsangeren i bandet Gasolin?",
+                options: ["Kim Larsen", "Michael Bundesen", "Steffen Brandt"],
+                correct: 0,
+                category: "læremateriale",
+                background: "Kim Larsen var forsanger i det legendariske danske rockband Gasolin'. Bandet var aktivt fra 1969 til 1978 og er et af Danmarks mest elskede bands.",
+                extraInfo: "Kim Larsen (1945-2018) var en af Danmarks største rockmusikere. Som forsanger i Gasolin' i 1970'erne skrev han klassiske sange som 'Masser af succes', 'Rabalderstræde', 'Kvinde Min' og 'Referat'. Gasolin' var det første danske rockband, der opnåede massiv succes og skrev på dansk. Efter Gasolin' opløstes i 1978 fortsatte Kim Larsen en succesrig solokarriere med sange som 'Midt om natten', 'Om lidt blir der ballade' og 'Joanna'. Han var kendt for sin karakteristiske stemme og sit evige unge udtryk. Hans musik er blevet en del af den danske kulturarv. Michael Bundesen er bassist i TV-2. Steffen Brandt er forsanger i TV-2, et andet berømt dansk rockband."
+            },
+            {
+                id: 10,
+                question: "I hvilket af følgende århundreder fandt dansk slavehandel mellem Afrika og de danske kolonier i Caribien sted?",
+                options: ["1100-tallet", "1400-tallet", "1700-tallet"],
+                correct: 2,
+                category: "læremateriale",
+                background: "Dansk slavehandel fandt primært sted i 1700-tallet. Danmark-Norge deltog i den transatlantiske slavehandel mellem Afrika og de danske kolonier i Caribien, særligt De Dansk Vestindiske Øer.",
+                extraInfo: "Danmark-Norge deltog i den transatlantiske slavehandel fra omkring 1670 til 1803. Danske skibe transporterede afrikanere som slaver fra Vestafrika (især det nuværende Ghana, hvor Danmark havde fort som Fort Christiansborg) til de danske kolonier i Caribien - øerne St. Thomas, St. Jan og St. Croix. Det anslås, at danske handelsmænd transporterede omkring 85.000-100.000 afrikanere som slaver. Arbejdet på sukkerplantagerne var hårdt og dødeligheden høj. Danmark blev det første land, der officielt forbød slavehandel i 1792 (med ikrafttræden 1803), men slaveriet som institution fortsatte indtil 1848, hvor alle slaver i de danske kolonier blev frigjort. Øerne blev solgt til USA i 1917. Denne mørke del af dansk historie anerkendes nu åbent."
+            },
+            {
+                id: 11,
+                question: "Kan regionerne opkræve skatter?",
+                options: ["Ja", "Nej"],
+                correct: 1,
+                category: "læremateriale",
+                background: "Nej, regionerne kan ikke opkræve skatter. De finansieres gennem bloktilskud fra staten og aktivitetsbestemte tilskud baseret på deres sundhedsopgaver.",
+                extraInfo: "Da kommunalreformen trådte i kraft i 2007, blev de gamle amter afløst af fem regioner. I modsætning til de tidligere amter, som kunne opkræve amtsskat, har regionerne ikke beskatningsret. De finansieres i stedet gennem bloktilskud fra staten samt aktivitetsafhængige bidrag fra staten og kommunerne baseret på sygehusbehandling. Regionernes primære opgave er at drive sygehuse og praktiserende læger samt regional udvikling og kollektiv trafik. Fratagelsen af beskatningsretten var en politisk beslutning for at give staten mere kontrol over sundhedsudgifterne og skattebyrden. Til sammenligning kan kommunerne opkræve kommuneskat, som udgør en stor del af danskernes samlede skat."
+            },
+            {
+                id: 12,
+                question: "Hvilket af følgende steder i København blev der begået et terrorangreb i 2015?",
+                options: ["Ved den jødiske synagoge", "Ved Hovedbanegården", "I lufthavnen"],
+                correct: 0,
+                category: "læremateriale",
+                background: "I februar 2015 blev der begået terrorangreb ved den jødiske synagoge i København samt ved Krudttønden. Angrebet ved synagogen kostede en vagt livet.",
+                extraInfo: "Den 14.-15. februar 2015 blev Danmark ramt af terrorangreb i København. Først blev der affyret skud ved et kulturhus på Østerbro, Krudttønden, under et debatmøde om islam og ytringsfrihed med tegner Lars Vilks og den franske ambassadør. En person blev dræbt. Senere samme nat skød gerningsmanden ved den jødiske synagoge på Krystalgade i indre København, hvor en vagt blev dræbt. Gerningsmanden, en 22-årig dansk-palæstinenser, blev efterfølgende skudt og dræbt af politiet ved Nørrebro Station. Angrebet chokerede Danmark og førte til øget sikkerhed ved jødiske institutioner og debat om islamisk radikalisering. Mange danskere viste solidaritet ved at deltage i mindehøjtideligheder og lægge blomster ved gerningsstederne."
+            },
+            {
+                id: 13,
+                question: "Hvem fik især betydning for folkehøjskolerne i 1800-tallet?",
+                options: ["Steen Steensen Blicher", "Johannes V. Jensen", "N.F.S. Grundtvig"],
+                correct: 2,
+                category: "læremateriale",
+                background: "N.F.S. Grundtvig fik stor betydning for udviklingen af folkehøjskolerne i 1800-tallet. Han er grundlæggeren af den grundtvigske folkehøjskoletradition, der stadig eksisterer i Danmark.",
+                extraInfo: "Nicolai Frederik Severin Grundtvig (1783-1872) var præst, digter, historiker og politiker, men er især kendt for sit pædagogiske arbejde. Hans vision om 'skolen for livet' førte til etablering af den første folkehøjskole i Rødding i 1844. Grundtvig mente, at uddannelse skulle være for alle, ikke kun eliten, og baseres på det levende ord, dialog og folkelig oplysning snarere end lærebøger og eksaminer. Folkehøjskolerne blev vigtige for national bevidsthed, demokratisk dannelse og almen oplysning i 1800-tallets Danmark. I dag findes der omkring 70 folkehøjskoler i Danmark, der tilbyder kurser for voksne uden eksaminer. Grundtvigs tanker har også påvirket den danske folkekirke og demokratitradition. Steen Steensen Blicher var digter. Johannes V. Jensen var forfatter fra 1900-tallet."
+            },
+            {
+                id: 14,
+                question: "Hvilket emne har der været afholdt flest folkeafstemninger om i Danmark siden 1953?",
+                options: ["Grundloven", "Valgretsalderen", "Danmarks forhold til EU"],
+                correct: 2,
+                category: "læremateriale",
+                background: "Der har været afholdt flest folkeafstemninger om Danmarks forhold til EU. Siden 1972 har der været flere afstemninger om EF/EU-spørgsmål.",
+                extraInfo: "Danmark har en stærk tradition for at bruge folkeafstemninger ved vigtige beslutninger, især om EU. Siden Danmarks indtræden i EF (nu EU) i 1972 har der været disse folkeafstemninger om EU: 1972 (ja til EF-medlemskab), 1986 (ja til Fællesakten), 1992 (nej til Maastricht-traktaten), 1993 (ja til Edinburgh-aftalen om Maastricht med fire forbehold), 1998 (ja til Amsterdam-traktaten), 2000 (nej til euroen), 2014 (nej til at afskaffe retsforbeholdet), 2015 (ja til at erstatte retsforbeholdet med tilvalgsordning). Grundloven kræver folkeafstemning ved ændringer, men der har kun været få. Valgretsalderen har været ændret uden mange folkeafstemninger. EU-afstemningerne afspejler danskernes ønske om demokratisk indflydelse på suverænitetsafgivelse."
+            },
+            {
+                id: 15,
+                question: "Hvordan har de politiske partiers samlede medlemstal overordnet udviklet sig siden 1950?",
+                options: ["Det er steget", "Det er faldet"],
+                correct: 1,
+                category: "læremateriale",
+                background: "De politiske partiers samlede medlemstal er faldet markant siden 1950. Færre danskere melder sig ind i politiske partier i dag sammenlignet med efterkrigstiden.",
+                extraInfo: "I 1950'erne og 1960'erne havde de politiske partier et meget højt medlemstal - op mod 25% af befolkningen var medlemmer af et politisk parti. Især Socialdemokratiet havde hundredtusindvis af medlemmer gennem fagbevægelsen. Siden er medlemstallet faldet støt. I dag er kun omkring 3-4% af befolkningen medlemmer af et politisk parti. Denne tendens kaldes 'partidød' og skyldes flere faktorer: lavere tillid til partipolitik, mindre klasseidentitet, individets frihed frem for kollektiv organisation, og nye former for politisk engagement gennem NGO'er og sociale medier. Lavere medlemstal betyder mindre økonomisk støtte til partierne og færre aktivister til valgkampe. Dog er der stadig omkring 150.000 partmedlemmer i Danmark, som er vigtigt for demokratiet."
+            },
+            {
+                id: 16,
+                question: "Hvem var Danmarks første socialdemokratiske statsminister?",
+                options: ["Thorvald Stauning", "Jens Otto Krag", "Anker Jørgensen"],
+                correct: 0,
+                category: "læremateriale",
+                background: "Thorvald Stauning var Danmarks første socialdemokratiske statsminister. Han dannede regering i 1924 og var senere statsminister igen i 1929-1942.",
+                extraInfo: "Thorvald Stauning (1873-1942) er en af Danmarks mest betydningsfulde politikere. Han blev Danmarks første socialdemokratiske statsminister i 1924-1926, og igen i 1929-1942. Hans regeringer gennemførte vigtige sociale reformer, der lagde grunden til den danske velfærdsstat: arbejdsløshedsforsikring, aldersrente, forbedringer i arbejdsvilkår og uddannelse. Under 1930'ernes økonomiske krise gennemførte Stauning-regeringen Kanslergadeforliget i 1933, et bredt forlig mellem arbejdere og landmænd. Under besættelsen 1940-1942 ledede han samarbejdspolitikken med Tyskland for at beskytte Danmark. Han døde i 1942 under besættelsen. Stauning er stadig betragtet som en af de vigtigste arkitekter bag det moderne Danmark. Jens Otto Krag og Anker Jørgensen var senere socialdemokratiske statsministre."
+            },
+            {
+                id: 17,
+                question: "I forbindelse med hvilken krig blev Danmark ramt af influenzaepidemien Den Spanske Syge?",
+                options: ["2. Slesvigske Krig", "1. Verdenskrig", "2. Verdenskrig"],
+                correct: 1,
+                category: "læremateriale",
+                background: "Danmark blev ramt af Den Spanske Syge under 1. Verdenskrig i 1918-1920. Selvom Danmark var neutralt i krigen, blev landet alligevel hårdt ramt af pandemien.",
+                extraInfo: "Den Spanske Syge var en global influenzapandemi, der rasede 1918-1920 ved afslutningen af 1. Verdenskrig. Pandemien dræbte mellem 50-100 millioner mennesker på verdensplan - flere end krigen selv. I Danmark, som var neutralt under krigen, døde omkring 15.000 mennesker af Den Spanske Syge. Sygdommen ramte især unge og raske mennesker hårdest, hvilket var usædvanligt for influenza. Der var mangel på læger og medicin, og hospitaler var overfyldte. Myndighederne indførte karantæne og forbud mod forsamlinger. Pandemien prægede samfundet dybt og havde økonomiske konsekvenser. Navnet 'Den Spanske Syge' kom ikke fordi den startede i Spanien, men fordi Spanien som neutralt land rapporterede frit om sygdommen, mens krigsførende lande censurerede nyhederne."
+            },
+            {
+                id: 18,
+                question: "Hvem skrev romanen Lykke-Per omkring år 1900?",
+                options: ["Amalie Skram", "Martin A. Hansen", "Henrik Pontoppidan"],
+                correct: 2,
+                category: "læremateriale",
+                background: "Henrik Pontoppidan skrev romanværket 'Lykke-Per' i perioden 1898-1904. Det er et af hovedværkerne i dansk litteratur og skildrer en ung mands kamp mellem idealer og virkelighed.",
+                extraInfo: "Henrik Pontoppidan (1857-1943) var en af Danmarks største forfattere og modtog Nobelprisen i litteratur i 1917 sammen med Karl Gjellerup. 'Lykke-Per' er hans hovedværk, en otte-binds romanrække om Per Sidenius, en præstesøn fra Vestjylland, der bryder med sin religiøse baggrund og søger at realisere et storslået ingeniørprojekt. Romanen skildrer individets kamp mellem idealer og virkelighed, samt danske mentaliteter og sociale forhold omkring år 1900. Værket er blevet filmatiseret og dramatiseret flere gange. Pontoppidan skrev også andre vigtige værker som 'Det forjættede Land' og 'De Dødes Rige'. Hans forfatterskab er realistisk og kritisk over for det danske samfund. Amalie Skram var norsk-dansk forfatter. Martin A. Hansen var forfatter fra 1900-tallet."
+            },
+            {
+                id: 19,
+                question: "Hvilket symbol indgår i Færøernes flag?",
+                options: ["En cirkel", "En stjerne", "Et kors"],
+                correct: 2,
+                category: "læremateriale",
+                background: "Færøernes flag indeholder et kors, ligesom de andre nordiske flag. Det er rødt og blåt kors på hvid bund og blev officielt anerkendt i 1948.",
+                extraInfo: "Færøernes flag kaldes Merkið og blev officielt anerkendt i 1948 samtidig med hjemmestyret. Flaget har et nordisk kors - et kors, der er forskudt mod stangsiden, som er typisk for nordiske flag. Korset er rødt med blå kant på hvid bund. Farverne symboliserer havet (blå), himlen (hvid) og de gamle nordiske forbindelser (rødt). Flaget blev første gang brugt uofficielt i 1919, men blev først officielt anerkendt i 1948. Før da brugte Færøerne Dannebrog. Dannebrog bruges stadig ved siden af Merkið på Færøerne ved officielle lejligheder. Det nordiske kors findes også på flagene for Danmark, Sverige, Norge, Island og Finland, hvilket symboliserer de historiske og kulturelle bånd mellem de nordiske lande."
+            },
+            {
+                id: 20,
+                question: "Hvordan ændrede forholdet mellem kongen og kirken sig som følge af reformationen i 1500-tallet?",
+                options: ["Kongen fik mindre magt over kirken", "Kongen fik mere magt over kirken"],
+                correct: 1,
+                category: "læremateriale",
+                background: "Som følge af reformationen i 1536 fik kongen mere magt over kirken. Den katolske kirke blev afløst af en evangelisk-luthersk kirke under kongens kontrol.",
+                extraInfo: "Reformationen blev gennemført i Danmark i 1536 af kong Christian 3. efter Grevens Fejde. Den katolske kirke blev afløst af en evangelisk-luthersk kirke. Før reformationen havde den katolske kirke stor magt med biskopper, der var underlagt paven i Rom. Efter reformationen blev kirken en statskirke underlagt kongen. Kongen blev kirkens overhoved, overtog kirkens ejendomme og udnævnte biskopper. Dette styrkede kongemagten betydeligt både politisk og økonomisk. Bibelen blev oversat til dansk, og gudstjenesten blev på dansk i stedet for latin. Klostre blev nedlagt, og munkene blev sendt væk. Den nye kirkeordning blev beskrevet i 'Den danske Kirkeordinants' fra 1537. Den danske folkekirke har siden været luthersk. Reformationen var en del af den større protestantiske reformation i Europa startet af Martin Luther i 1517."
+            },
+            {
+                id: 21,
+                question: "Hvem er aftaleparter, når der skal indgås overenskomster om fx løn, pension og arbejdsforhold på det private arbejdsmarked?",
+                options: ["Stat og kommuner", "Regering og embedsmænd", "Fagforeninger og arbejdsgiverorganisationer"],
+                correct: 2,
+                category: "læremateriale",
+                background: "På det private arbejdsmarked indgås overenskomster mellem fagforeninger og arbejdsgiverorganisationer. Dette system kaldes den danske model og bygger på, at arbejdsmarkedets parter selv aftaler løn og arbejdsvilkår.",
+                extraInfo: "Den danske model for arbejdsmarkedet bygger på, at løn og arbejdsvilkår aftales mellem arbejdsmarkedets parter uden indblanding fra staten. På den ene side står lønmodtagernes fagforeninger som LO (Landsorganisationen), FTF og AC. På den anden side står arbejdsgivernes organisationer som Dansk Arbejdsgiverforening (DA) og Dansk Industri (DI). Disse parter forhandler overenskomster typisk hvert 2.-3. år. Overenskomsterne fastsætter løn, pension, arbejdstid, ferie og andre arbejdsvilkår. Hvis forhandlingerne bryder sammen, kan der opstå konflikt med strejke eller lockout. Mæglingsmanden kan gribe ind og foreslå forlig. Danmark har ingen lovfastsat mindsteløn - lønnen fastlægges i overenskomsterne. Systemet sikrer fleksibilitet og fred på arbejdsmarkedet."
+            },
+            {
+                id: 22,
+                question: "Hvad er den kriminelle lavalder i Danmark?",
+                options: ["15 år", "18 år", "20 år"],
+                correct: 0,
+                category: "læremateriale",
+                background: "Den kriminelle lavalder i Danmark er 15 år. Det betyder, at børn under 15 år ikke kan straffes for kriminalitet, selvom de kan dømmes skyldige.",
+                extraInfo: "I Danmark kan børn under 15 år ikke straffes for kriminalitet, uanset hvor alvorlig forbrydelsen er. Dette kaldes den kriminelle lavalder. Hvis et barn under 15 begår kriminalitet, kan de sociale myndigheder gribe ind med foranstaltninger som samtaler, overvågning eller anbringelse, men ikke straf. Fra 15-års alderen kan man idømmes ungdomssanktioner og fra 18 år almindelig fængselsstraf. Den kriminelle lavalder på 15 år har været gældende siden 1930'erne. Der har været debat om at sænke den til 12 eller 13 år grundet ungdomskriminalitet, mens andre mener, at sociale indsatser er bedre end straf for børn. Den danske lavalder er relativt høj sammenlignet med mange andre lande. Systemet bygger på idéen om, at børn skal beskyttes og hjælpes frem for straffes."
+            },
+            {
+                id: 23,
+                question: "Hvilket land har været i union med Danmark i over 400 år (mellem 1380 og 1814)?",
+                options: ["Sverige", "Norge", "Finland"],
+                correct: 1,
+                category: "læremateriale",
+                background: "Norge var i union med Danmark fra 1380 til 1814, en periode på 434 år. Dette er en af de længste unioner i europæisk historie.",
+                extraInfo: "Norge og Danmark blev samlet i union i 1380, da den norske kong Haakon 6. døde, og hans søn Oluf, der allerede var dansk konge, også blev norsk konge. Unionen varede indtil 1814 - i alt 434 år. I denne periode var Norge og Danmark tæt forbundne under samme monark. Danmark var dog den dominerende partner. Norsk kultur og sprog blev påvirket af dansk, og norsk blev stærkt influeret af dansk skriftsprog. Unionen endte i 1814 efter Napoleonskrigene, hvor Danmark måtte afstå Norge til Sverige ved Freden i Kiel. Norge fik dog sin egen grundlov samme år (17. maj 1814) og kom i personalunion med Sverige indtil 1905, hvor Norge blev helt selvstændigt. Sverige var aldrig i langvarig union med Danmark, kun kortvarigt i Kalmarunionen. Finland var aldrig dansk."
+            },
+            {
+                id: 24,
+                question: "Støttede den daværende danske regering den amerikansk ledede invasion af Irak i 2003 (Irak-krigen)?",
+                options: ["Ja", "Nej"],
+                correct: 0,
+                category: "læremateriale",
+                background: "Ja, den danske regering under statsminister Anders Fogh Rasmussen støttede aktivt den amerikansk ledede invasion af Irak i 2003 og sendte danske soldater.",
+                extraInfo: "I 2003 besluttede den borgerlige regering under statsminister Anders Fogh Rasmussen (Venstre) at støtte USA's invasion af Irak. Danmark sendte omkring 500 soldater til Irak, herunder en ubådsjagerkampvogn og militærpolitier. Begrundelsen var, at Saddam Husseins regime havde masseødelæggelsesvåben og udgjorde en trussel. Det viste sig senere, at der ikke var sådanne våben. Den danske deltagelse var kontroversiel og delte befolkningen. Syv danske soldater mistede livet under Irak-krigen. Danmark bidrog også til genopbygning af Irak. Missionen varede officielt til 2007. I 2016 nedsatte Folketinget Irak-kommissionen for at undersøge grundlaget for Danmarks deltagelse. Konklusionen var, at beslutningsgrundlaget var mangelfuldt. Irak-krigen har haft stor indflydelse på dansk udenrigspolitik og debat om militære interventioner."
+            },
+            {
+                id: 25,
+                question: "Kan to personer af samme køn indgå et ægteskab?",
+                options: ["Ja", "Nej"],
+                correct: 0,
+                category: "læremateriale",
+                background: "Ja, i Danmark kan to personer af samme køn indgå ægteskab. Dette blev muligt i 2012, da Folketinget vedtog en lov om ægteskab for alle, uanset køn.",
+                extraInfo: "Danmark var et af de første lande i verden til at anerkende homofile parforhold. I 1989 indførte Danmark det registrerede partnerskab for homoseksuelle par som det første land i verden. Det gav næsten samme rettigheder som ægteskab, men var ikke et egentligt ægteskab. Den 7. juni 2012 vedtog Folketinget en ny lov, der gjorde det muligt for par af samme køn at blive gift på helt samme vilkår som heteroseksuelle par. Loven trådte i kraft den 15. juni 2012. Par af samme køn kan nu blive gift både borgerligt og i folkekirken, hvis præsten er indstillet på det (præster kan ikke tvinges). Lovændringen var udtryk for danske værdier om ligestilling og individuel frihed. I dag er homoægteskab lovligt i mange lande verden over."
+            },
+            {
+                id: 26,
+                question: "Hvilket EU-land har flest indvandrere og efterkommere i Danmark oprindelse i?",
+                options: ["Spanien", "Polen", "Frankrig"],
+                correct: 1,
+                category: "læremateriale",
+                background: "Polen er det EU-land, hvorfra flest indvandrere og efterkommere i Danmark har oprindelse. Der er omkring 40.000-50.000 personer med polsk baggrund i Danmark.",
+                extraInfo: "Efter EU's udvidelse østover i 2004, hvor Polen blev medlem, er mange polakker kommet til Danmark for at arbejde. Polen er det EU-land med flest statsborgere i Danmark. Omkring 40.000-50.000 personer med polsk baggrund bor i Danmark. Mange arbejder inden for byggeri, landbrug, industri og service. Den frie bevægelighed inden for EU gør det nemt for polske borgere at arbejde i Danmark. Polakker udgør en betydelig del af arbejdsstyrken i visse brancher. De fleste polakker i Danmark er arbejdsmigranter, der kommer for at tjene penge og ofte sender penge hjem til Polen. Nogle bosætter sig permanent. Polsk er efter dansk det mest talte sprog i Danmark. Udover Polen er der også mange indvandrere fra Rumænien, Tyskland og Litauen - alle EU-lande."
+            },
+            {
+                id: 27,
+                question: "Hvor højt over havets overflade ligger Danmarks højeste naturlige punkt?",
+                options: ["Cirka 170 meter", "Cirka 470 meter", "Cirka 770 meter"],
+                correct: 0,
+                category: "læremateriale",
+                background: "Danmarks højeste naturlige punkt ligger cirka 170 meter over havets overflade. Det præcise højeste punkt har skiftet mellem Møllehøj, Yding Skovhøj og Ejer Bavnehøj, alle omkring 170-173 meter.",
+                extraInfo: "Danmark er et af Europas fladeste lande. Det højeste punkt er længe blevet diskuteret, da flere bakker ligger omkring 170-173 meter. Traditionelt blev Yding Skovhøj i Jylland anset for at være Danmarks højeste punkt med 172,54 meter. Men en høj under bakken er kunstig, så uden den er Yding Skovhøj kun omkring 171 meter. I 2005 målte man Møllehøj ved Ejer Bavnehøj til 170,86 meter og Ejer Bavnehøj til 170,77 meter. Så Møllehøj er Danmarks naturlige højeste punkt. Til sammenligning er Norges højeste punkt, Galdhøpiggen, 2.469 meter. Den flade natur skyldes, at Danmark blev formet af istidens gletsjere, der sleb bjergene ned og efterlod et relativt fladt morænelandskab med bakker og søer."
+            },
+            {
+                id: 28,
+                question: "Hvornår blev Danmark medlem af NATO?",
+                options: ["1949", "1957", "1973"],
+                correct: 0,
+                category: "læremateriale",
+                background: "Danmark blev medlem af NATO i 1949 som et af de stiftende medlemmer. Dette markerede et skift i dansk sikkerhedspolitik fra neutralitet til vestlig alliance.",
+                extraInfo: "NATO (North Atlantic Treaty Organization) blev grundlagt den 4. april 1949 efter Anden Verdenskrig som en forsvarsalliance mod den sovjetiske trussel. Danmark var et af de 12 stiftende medlemslande. Dette var et markant skift i dansk udenrigspolitik - hvor Danmark havde været neutral under 1. Verdenskrig, valgte man nu vestlig alliance under Den Kolde Krig. NATO's artikel 5 siger, at et angreb på ét medlemsland betragtes som et angreb på alle. Danmark deltog i NATO's kollektive forsvar gennem hele Den Kolde Krig. Dog havde Danmark NATO-forbehold: ingen permanente udenlandske baser på dansk jord i fredstid og ingen atomvåben. Efter Den Kolde Krigs afslutning fortsatte Danmark i NATO og har deltaget i flere NATO-operationer som Kosovo, Afghanistan og Libyen. I 1957 blev EF grundlagt, og i 1973 blev Danmark medlem af EF (nu EU)."
+            },
+            {
+                id: 29,
+                question: "Hvilken politisk bevægelse var rødstrømpebevægelsen en del af?",
+                options: ["Arbejderbevægelsen i 1930'erne", "Kvindebevægelsen i 1970'erne", "Miljøbevægelsen i 1990'erne"],
+                correct: 1,
+                category: "læremateriale",
+                background: "Rødstrømpebevægelsen var en del af kvindebevægelsen i 1970'erne. Det var en radikal feministisk bevægelse, der kæmpede for kvinders rettigheder og ligestilling.",
+                extraInfo: "Rødstrømpebevægelsen opstod i Danmark i begyndelsen af 1970'erne som en del af den internationale kvindebevægelse. Navnet kom fra en bog, 'The Redstockings Manifesto', fra USA. Bevægelsen kæmpede for kvinders ret til abort, lige løn, ligestilling på arbejdsmarkedet, bedre børnepasning og bekæmpelse af kvindeundertrykkelse. Rødstrømperne brugte demonstrationer, happening og provokerende aktioner for at sætte fokus på kvindespørgsmål. De kritiserede patriarkatet og traditionelle kønsroller. Bevægelsen var radikal og markant anderledes end tidligere kvindebevægelser. Rødstrømpebevægelsen bidrog til vigtige fremskridt som fri abort fra 1973, ligeløn og bedre barselsorlov. Mange af deres krav er senere blevet til virkelighed i det danske samfund. Bevægelsen er en vigtig del af dansk kvindehistorie og demokratisk kamp."
+            },
+            {
+                id: 30,
+                question: "Kan statsministeren udpege en minister, der ikke er medlem af Folketinget?",
+                options: ["Ja", "Nej"],
+                correct: 0,
+                category: "læremateriale",
+                background: "Ja, statsministeren kan udpege ministre, der ikke er medlemmer af Folketinget. Dette kaldes 'ministre uden for Folketinget' og er helt lovligt, selvom det er sjældent.",
+                extraInfo: "Ifølge grundloven skal ministre ikke nødvendigvis være medlemmer af Folketinget. Statsministeren kan udpege ministre udefra, ofte kaldet 'fagministre' eller 'tekniske ministre'. Dette sker typisk, når man ønsker ekspertise inden for et område, eller hvis det er svært at finde en egnet politiker. Eksempler inkluderer embedsmænd, professorer eller erhvervsfolk. Dog skal ministre møde i Folketinget og kan stilles til ansvar. I praksis er langt de fleste ministre folketingsmedlemmer, da det er en fordel at have erfaring med parlamentarisk arbejde og politisk netværk. Men gennem historien har der været flere ministre uden folketingsmandat, især under særlige omstændigheder som krig eller koalitionsregeringer. Dette viser fleksibilitet i det danske politiske system."
+            },
+            {
+                id: 31,
+                question: "Hvad er Suzanne Brøgger og Naja Marie Aidt især kendte for?",
+                options: ["De er skuespillere", "De er malere", "De er forfattere"],
+                correct: 2,
+                category: "læremateriale",
+                background: "Suzanne Brøgger og Naja Marie Aidt er begge kendte danske forfattere. De har skrevet romaner, essays og digte og vundet flere litterære priser.",
+                extraInfo: "Suzanne Brøgger født 1944 er en af Danmarks mest kendte forfattere og kulturpersonligheder. Hun debuterede i 1973 med 'Fri os fra kærligheden', en feministisk bog der blev en bestseller og del af 1970'ernes kvindebevægelse. Hun har skrevet romaner, essays og rejsebøger om emner som kærlighed, seksualitet, feminisme og spiritualitet. Naja Marie Aidt født 1963 er en anerkendt digter og forfatter kendt for sine intense og poetiske værker. Hun har vundet flere priser, herunder Nordisk Råds Litteraturpris i 2008 for 'Bavian'. Hendes forfatterskab spænder over digte, noveller og romaner med temaer som tab, sorg og menneskelige relationer. Begge forfattere har haft stor betydning for dansk litteratur og kulturliv gennem deres provokerende og grænseoverskridende værker."
+            },
+            {
+                id: 32,
+                question: "Hvordan har andelen af borgere over 64 år udviklet sig siden 1980?",
+                options: ["Andelen er faldet", "Andelen er steget"],
+                correct: 1,
+                category: "læremateriale",
+                background: "Andelen af borgere over 64 år er steget siden 1980. Danmark oplever, ligesom andre vestlige lande, en aldrende befolkning grundet stigende levealder og færre fødsler.",
+                extraInfo: "Danmark oplever en demografisk ændring mod en ældre befolkning. I 1980 var omkring 14% af befolkningen over 64 år. I 2023 er omkring 20% over 64 år, og andelen forventes at stige yderligere. Dette skyldes to faktorer: stigende levealder og lavere fødselstal. Danskere lever længere grundet bedre sundhedsvæsen, ernæring og livsstil. Samtidig fødes færre børn, hvilket øger andelen af ældre. Den aldrende befolkning stiller store krav til sundhedsvæsen, ældrepleje og pensionssystem. Der er færre i den arbejdsdygtige alder til at forsørge flere ældre. Dette har ført til politiske reformer som højere pensionsalder, fokus på forebyggelse og debat om finansiering af velfærd. Andre lande som Japan, Italien og Tyskland oplever samme udvikling. Det er en af de største udfordringer for velfærdsstaten."
+            },
+            {
+                id: 33,
+                question: "Hvilket af følgende partier har flest borgmesterposter i Danmark?",
+                options: ["Venstre", "Dansk Folkeparti", "Det Konservative Folkeparti"],
+                correct: 0,
+                category: "læremateriale",
+                background: "Venstre har flest borgmesterposter i Danmark. Partiet er stærkt i mange landkommuner og har traditionelt haft mange borgmestre.",
+                extraInfo: "Efter kommunalvalget i 2021 har Venstre flest borgmestere i Danmark med omkring 30-35 af de 98 borgmesterposter. Venstre er især stærkt på landet og i mindre byer, hvor landbrugs- og erhvervspolitik har stor betydning. Socialdemokratiet har næstflest borgmestre, især i større byer og arbejderområder. Det Konservative Folkeparti har også flere borgmestre, primært i velstående forstadskommuner omkring København. Dansk Folkeparti har meget få borgmesterposter. Fordelingen af borgmesterposter afspejler partiernes styrke lokalt, som kan være anderledes end ved folketingsvalg. Nogle borgmestre er løsgængere uden partitilhørsforhold. Borgmesteren er formand for kommunalbestyrelsen og leder kommunens administration. Borgmesterposten er vigtig for partiernes lokale indflydelse og synlighed."
+            },
+            {
+                id: 34,
+                question: "Skal alle skattepligtige borgere betale kirkeskat?",
+                options: ["Ja", "Nej"],
+                correct: 1,
+                category: "læremateriale",
+                background: "Nej, kun medlemmer af folkekirken skal betale kirkeskat. Borgere kan melde sig ud af folkekirken og dermed slippe for kirkeskatten.",
+                extraInfo: "I Danmark betaler kun medlemmer af den danske folkekirke kirkeskat. Kirkeskatten udgør omkring 0,7% af indkomsten og finansierer folkekirkens drift - præster, kirker, kirkegårde osv. Omkring 72% af danskerne er medlemmer af folkekirken (2023), et fald fra tidligere årtier. Borgere, der ikke er medlemmer - enten fordi de aldrig er blevet døbt, eller fordi de har meldt sig ud - betaler ikke kirkeskat. Udmeldelse er enkel og sker gennem folkeregistret. Ikke-medlemmer skal dog stadig betale en lille promille til vedligeholdelse af kirkegårde. Systemet respekterer religionsfrihed - ingen kan tvinges til at støtte en religion økonomisk. Andre trossamfund i Danmark finansieres privat uden statsstøtte. Debatten om folkekirkens privilegerede status dukker jævnligt op i dansk politik."
+            },
+            {
+                id: 35,
+                question: "Hvor længe kan politiet tilbageholde en anholdt person med lovligt ophold i Danmark, før personen skal stilles for en dommer?",
+                options: ["I op til 1 døgn", "I op til 3 døgn", "I op til 1 uge"],
+                correct: 0,
+                category: "læremateriale",
+                background: "Politiet kan tilbageholde en anholdt person i op til 24 timer (1 døgn), før personen skal stilles for en dommer. Dette er en vigtig retssikkerhedsgaranti i Danmark.",
+                extraInfo: "Dansk retsplejelov fastsætter, at en anholdt person senest 24 timer efter anholdelsen skal fremstilles i et grundlovsforhør for en dommer. Dette er en grundlæggende retssikkerhedsgaranti, der sikrer, at ingen kan tilbageholdes vilkårligt af politiet. Ved grundlovsforhøret afgør dommeren, om der er tilstrækkeligt grundlag for at varetægtsfængsle personen videre, eller om personen skal løslades. Anholdelse kan kun ske, hvis der er begrundet mistanke om en strafbar handling, typisk forbrydelser med fængselsstraf over 1,5 år. Ved grundlovsforhøret får den anholdte en forsvarer og kan forklare sig. Dommeren kan beslutte varetægtsfængsling i 4 uger ad gangen, som kan forlænges. Systemet beskytter borgerne mod magtmisbrug og sikrer domstolskontrol med politiets magt."
+            },
+            {
+                id: 36,
+                question: "Hvad hedder formanden for SF (Socialistisk Folkeparti)?",
+                options: ["Franciska Rosenkilde", "Mai Villadsen", "Pia Olsen Dyhr"],
+                correct: 2,
+                category: "aktuel",
+                background: "Pia Olsen Dyhr er formand for Socialistisk Folkeparti. Hun har været formand siden 2012 og er en markant stemme i dansk politik.",
+                extraInfo: "Pia Olsen Dyhr født 1971 blev formand for SF i 2012 efter Villy Søvndal. Hun er den første kvindelige formand for SF. Før hun blev formand, var hun blandt andet beskæftigelsesminister i Helle Thorning-Schmidts regering 2011-2012. Under hendes ledelse har SF oplevet både frem- og tilbagegang. Ved valget i 2022 fik SF et godt resultat og har siden haft betydelig indflydelse som støtteparti for regeringen. Dyhr er kendt for sin stærke klimapolitik, sociale profil og fokus på ulighed. Hun har også været med til at modernisere SF og gøre partiet mere mainstream. Mai Villadsen er politisk ordfører for Enhedslisten. Franciska Rosenkilde er medlem af Folketinget for Alternativet."
+            },
+            {
+                id: 37,
+                question: "Hvilken helligdag bliver afskaffet fra 2024?",
+                options: ["Store Bededag", "Kristi himmelfartsdag", "Skærtorsdag"],
+                correct: 0,
+                category: "aktuel",
+                background: "Store Bededag bliver afskaffet som helligdag fra 2024. Dette blev besluttet af regeringen i 2023 for at finansiere øgede forsvarsudgifter.",
+                extraInfo: "I marts 2023 annoncerede regeringen en historisk beslutning om at afskaffe Store Bededag som helligdag fra 2024. Store Bededag er en kristen helligdag, der holdes på fredagen tre uger før pinse, hvor man traditionelt spiser varme hveder. Begrundelsen for afskaffelsen var at skaffe finansiering til øgede forsvarsudgifter efter Ruslands invasion af Ukraine. Ved at fjerne en helligdag arbejder danskerne en dag mere om året, hvilket øger BNP og skatteindtægter. Beslutningen var kontroversiel - både folkekirken, fagbevægelsen og mange borgere protesterede. Det er første gang siden 1700-tallet, at en helligdag afskaffes. Store Bededag blev indført i 1686 og afskaffelsen markerer et symbolsk brud med dansk tradition. Kristi Himmelfartsdag og Skærtorsdag beholdes som helligdage."
+            },
+            {
+                id: 38,
+                question: "I hvilken sport vandt det danske herrelandshold verdensmesterskabet i januar 2023?",
+                options: ["Volleyball", "Basketball", "Håndbold"],
+                correct: 2,
+                category: "aktuel",
+                background: "Det danske herrelandshold i håndbold vandt VM-guldet i januar 2023 i Polen og Sverige. Det var Danmarks tredje VM-titel i håndbold.",
+                extraInfo: "Håndbold-VM 2023 blev afholdt i Polen og Sverige i januar. Det danske herrelandshold spillede sig igennem turneringen og vandt finalen 34-29 over Frankrig den 29. januar 2023. Det var Danmarks tredje VM-guld i håndbold efter tidligere triumfer i 2019 og 2021. Holdet blev også olympiske mestre i 2016. Nøglespillere inkluderede Mathias Gidsel, Mikkel Hansen og målmand Niklas Landin. Håndbold er en af Danmarks mest succesrige sportsgrene internationalt. Den danske håndboldmodel med professionelle klubber, god træning og stærk landsholdstradition har skabt mange successer. Sejren skabte stor jubel i Danmark, og spillerne blev hyldet som helte. Danmark har også et stærkt kvindelandshold, der har vundet flere medaljer. Håndbold er populært i Danmark både som seerspot og til udøvelse."
+            },
+            {
+                id: 39,
+                question: "Hvilken forfatter til blandt andet tv-serien Matador døde i januar 2023 105 år gammel?",
+                options: ["Klaus Rifbjerg", "Lise Nørgaard", "Inger Christensen"],
+                correct: 1,
+                category: "aktuel",
+                background: "Lise Nørgaard døde i januar 2023, 105 år gammel. Hun var forfatter og journalist, mest kendt for at have skrevet manuskriptet til den populære tv-serie 'Matador'.",
+                extraInfo: "Lise Nørgaard (1917-2023) var en af Danmarks mest elskede forfattere. Hun blev 105 år gammel og var aktiv som forfatter og personlighed helt til det sidste. Hun er især kendt for tv-serien 'Matador' (1978-1981), som hun skrev baseret på sine erindringer fra Randers. Serien er en af de mest elskede danske tv-produktioner nogensinde og skildrer livet i en dansk provinsby 1929-1947. Nørgaard skrev også selvbiografier, romaner og kronikker. Hun var kendt for sin skarpe pen, humor og indsigt i dansk mentalitet. Hun vandt mange priser, herunder TV-prisen og Søren Gyldendal Prisen. Hendes død i januar 2023 blev markeret med stor opmærksomhed, og hun blev mindet som en dansk kulturkanon. Klaus Rifbjerg døde i 2015. Inger Christensen døde i 2009."
+            },
+            {
+                id: 40,
+                question: "Hvilken nobelpris blev Morten Meldal tildelt i december 2022?",
+                options: ["Nobelprisen i økonomi", "Nobelprisen i litteratur", "Nobelprisen i kemi"],
+                correct: 2,
+                category: "aktuel",
+                background: "Morten Meldal blev tildelt Nobelprisen i kemi i december 2022 for sin forskning i 'click chemistry'. Han deler prisen med to andre forskere.",
+                extraInfo: "Morten Meldal, professor ved Københavns Universitet, modtog Nobelprisen i kemi i 2022 sammen med amerikanerne Carolyn Bertozzi og Barry Sharpless. De blev tildelt prisen for udviklingen af 'click chemistry' og bioortogonal kemi. Click chemistry er en metode til at bygge molekyler hurtigt og effektivt ved at klikke molekylære byggeklodser sammen. Meldals opdagelse kan bruges til at udvikle medicin, materialer og diagnosticering af sygdomme. Opdagelsen blev gjort omkring år 2002. Meldal er den 14. danske nobelprisvinder. Hans forskning har haft stor betydning for medicinsk forskning og udvikling af nye lægemidler. Nobelprisen blev overrakt i Stockholm den 10. december 2022. Meldals nobelpris var en kilde til stor national stolthed og satte fokus på dansk forskning i verdensklasse."
+            },
+            {
+                id: 41,
+                question: "Kan en dansk statsborger blive straffet ved en dansk domstol, hvis vedkommende medvirker til menneskehandel i udlandet?",
+                options: ["Ja", "Nej"],
+                correct: 0,
+                category: "værdier",
+                background: "Ja, en dansk statsborger kan blive straffet i Danmark for menneskehandel begået i udlandet. Visse alvorlige forbrydelser kan forfølges i Danmark, uanset hvor de er begået.",
+                extraInfo: "Dansk straffelov har bestemmelser om ekstraterritorial strafferetlig jurisdiktion. Dette betyder, at visse alvorlige forbrydelser kan straffes i Danmark, selvom de er begået i udlandet. Menneskehandel er en sådan forbrydelse. Menneskehandel er køb og salg af mennesker til udnyttelse, ofte til seksuel udnyttelse eller tvangsarbejde. Det er en grov krænkelse af menneskerettigheder. Danske statsborgere, der medvirker til menneskehandel i udlandet, kan derfor retsforfølges og dømmes i Danmark ved hjemkomst. Dette gælder også andre alvorlige forbrydelser som terrorisme, seksuel udnyttelse af børn og tortur. Princippet afspejler internationale konventioner og dansk engagement i at bekæmpe grov kriminalitet på tværs af grænser. Det sender også et klart signal om, at menneskehandel er uacceptabelt uanset hvor det sker."
+            },
+            {
+                id: 42,
+                question: "Kan forældre ifølge dansk lov bestemme, hvem en søn eller datter på 18 år må være kæreste med?",
+                options: ["Ja", "Nej"],
+                correct: 1,
+                category: "værdier",
+                background: "Nej, forældre kan ikke lovligt bestemme, hvem deres voksne børn må være kærester med. Når en person fylder 18 år, er vedkommende myndig og har ret til selv at vælge sin partner.",
+                extraInfo: "I Danmark er man myndig, når man fylder 18 år. Dette betyder fuld selvbestemmelse over eget liv, herunder valg af partner og kæreste. Forældre har ingen juridisk ret til at bestemme eller forhindre deres voksne børns kæresteforhold. Forsøg på at tvinge eller presse et voksent barn til eller fra et forhold kan være ulovligt. Trusler, vold eller social kontrol i forbindelse med kærestevalg kan straffes som tvang eller vold. Dette princip om individuel frihed og selvbestemmelse er en grundlæggende dansk værdi. Ingen må tvinges til ægteskab, og alle har ret til frit at vælge sin partner uanset køn, religion eller etnicitet. Loven beskytter denne frihed som en menneskerettighed. Æresrelaterede konflikter, hvor familier forsøger at kontrollere unges kæresteliv, er ulovlige og tages meget alvorligt i Danmark."
+            },
+            {
+                id: 43,
+                question: "Har alle friskoler i Danmark pligt til at styrke elevernes respekt for ligestilling mellem kønnene?",
+                options: ["Ja", "Nej"],
+                correct: 0,
+                category: "værdier",
+                background: "Ja, alle friskoler i Danmark har pligt til at forberede eleverne til at leve i et samfund med frihed og folkestyre, hvilket inkluderer respekt for ligestilling mellem kønnene.",
+                extraInfo: "Friskoler i Danmark er private skoler, der tilbydes som alternativ til folkeskolen. Selvom de har frihed til at tilrettelægge undervisningen efter egne værdier og pædagogik, har de visse forpligtelser. Ifølge friskolelovens formålsbestemmelse skal friskoler forberede eleverne til at leve i et samfund som det danske med frihed og folkestyre. Dette omfatter undervisning i og respekt for grundlæggende demokratiske værdier, herunder ligestilling mellem kønnene. Friskoler skal også fremme elevernes kendskab til og respekt for menneskerettigheder. Ligestilling mellem køn er en grundværdi i det danske samfund. Skoler, der ikke overholder disse krav, kan miste deres godkendelse og økonomiske støtte. Staten fører tilsyn med friskolerne for at sikre, at de lever op til kravene. Dette sikrer, at alle børn i Danmark opdrages med respekt for demokrati og ligestilling."
+            },
+            {
+                id: 44,
+                question: "Er Danmark blandt de ti lande i verden, som menes at have den højeste grad af pressefrihed ifølge Reporters Without Borders (Press Freedom Index, 2022)?",
+                options: ["Ja", "Nej"],
+                correct: 0,
+                category: "værdier",
+                background: "Ja, Danmark er blandt de ti lande med højest pressefrihed ifølge Reporters Without Borders. Danmark rangerer konsekvent i toppen af internationale pressefriheds-indeks.",
+                extraInfo: "Reporters Without Borders udgiver årligt et Press Freedom Index, der rangerer verdens lande efter graden af pressefrihed. Danmark ligger konsekvent i toppen, ofte som nummer 1-5 i verden. I 2022 lå Danmark som nummer 3. Pressefriheden i Danmark beskyttes af grundlovens § 77 om ytringsfrihed. Danske journalister kan arbejde frit uden censur, og medierne er uafhængige af statslig kontrol. Der er stærk beskyttelse af kilders anonymitet. Denne høje grad af pressefrihed er en hjørnesten i dansk demokrati og sikrer, at borgerne kan få uafhængig information. Medier kan kritisere regeringen uden frygt for repressalier. Dog er der udfordringer som koncentration af medieejerskab og pres på lokaljournalistikken. Sammenlignet med lande som Kina, Rusland og mange andre står Danmark meget stærkt på pressefrihed."
+            },
+            {
+                id: 45,
+                question: "Kan præster og imamer blive straffet med fængsel, hvis de som led i religiøs oplæring udtrykker støtte til vold, terrorisme, frihedsberøvelse eller tvang?",
+                options: ["Ja", "Nej"],
+                correct: 0,
+                category: "værdier",
+                background: "Ja, præster og imamer kan straffes med fængsel, hvis de som led i religiøs oplæring udtrykker støtte til vold eller terrorisme. Der er ingen undtagelse for religiøse ledere fra straffeloven.",
+                extraInfo: "I Danmark er der religionsfrihed, men dette betyder ikke, at religiøse ledere står over loven. Straffeloven gælder for alle, uanset religion eller position. Hvis en præst, imam eller anden religiøs leder i sin prædiken eller undervisning opfordrer til, billiger eller støtter vold, terrorisme, frihedsberøvelse eller tvang, kan vedkommende straffes. Straffelovens § 136 forbyder billigung af visse strafbare handlinger, og § 266 b forbyder trusler og hadefulde ytringer. Straffen kan være bøde eller fængsel op til tre år, i alvorlige tilfælde længere. Dette princip sikrer, at religionsfrihed ikke misbruges til at fremme vold eller krænke andre. Dansk lov beskytter mennesker og samfund mod farlige budskaber, uanset om de kommer fra religiøs eller anden side. Ytringsfriheden har grænser, hvor den truer andre menneskers sikkerhed og rettigheder."
+            }
+        ];
+
+        function Test() {
+            const [answers, setAnswers] = useState({});
+            const [showResults, setShowResults] = useState(false);
+            const [expandedInfo, setExpandedInfo] = useState({});
+
+            const handleAnswerSelect = (questionId, answerIndex) => {
+                setAnswers(prev => ({
+                    ...prev,
+                    [questionId]: answerIndex
+                }));
+            };
+
+            const toggleExtraInfo = (questionId) => {
+                setExpandedInfo(prev => ({
+                    ...prev,
+                    [questionId]: !prev[questionId]
+                }));
+            };
+
+            const handleSubmit = () => {
+                if (Object.keys(answers).length === questions.length) {
+                    setShowResults(true);
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                }
+            };
+
+            const handleReset = () => {
+                setAnswers({});
+                setShowResults(false);
+                setExpandedInfo({});
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            };
+
+            const calculateScore = () => {
+                let correct = 0;
+                let valuesCorrect = 0;
+
+                questions.forEach(q => {
+                    if (answers[q.id] === q.correct) {
+                        correct++;
+                        if (q.category === "værdier") {
+                            valuesCorrect++;
+                        }
+                    }
+                });
+
+                return { correct, valuesCorrect };
+            };
+
+            const { correct, valuesCorrect } = showResults ? calculateScore() : { correct: 0, valuesCorrect: 0 };
+            const passed = correct >= 36 && valuesCorrect >= 4;
+
+            if (showResults) {
+                return (
+                    <div className="min-h-screen bg-gray-50 py-8 px-4">
+                        <div className="max-w-4xl mx-auto">
+                            <div className="bg-white rounded-lg shadow-md p-8 mb-6">
+                                <h1 className="text-3xl font-bold mb-4 text-center">Resultater</h1>
+
+                                <div className={`p-6 rounded-lg mb-6 ${passed ? 'bg-green-50 border-2 border-green-500' : 'bg-red-50 border-2 border-red-500'}`}>
+                                    <h2 className="text-2xl font-bold mb-2 text-center">
+                                        {passed ? 'Tillykke! Du har bestået!' : 'Desværre ikke bestået'}
+                                    </h2>
+                                    <p className="text-xl text-center mb-2">
+                                        Du svarede rigtigt på <span className="font-bold">{correct} ud af 45</span> spørgsmål
+                                    </p>
+                                    <p className="text-lg text-center">
+                                        Værdispørgsmål: <span className="font-bold">{valuesCorrect} ud af 5</span> korrekte
+                                    </p>
+                                    <p className="text-sm text-center mt-4 text-gray-600">
+                                        For at bestå skal du have mindst 36 rigtige svar og mindst 4 rigtige værdispørgsmål
+                                    </p>
+                                </div>
+
+                                <div className="space-y-6">
+                                    {questions.map((q) => {
+                                        const userAnswer = answers[q.id];
+                                        const isCorrect = userAnswer === q.correct;
+                                        const isExpanded = expandedInfo[q.id];
+
+                                        return (
+                                            <div key={q.id} className={`border-2 rounded-lg p-4 ${isCorrect ? 'border-green-500 bg-green-50' : 'border-red-500 bg-red-50'}`}>
+                                                <div className="flex items-start justify-between mb-2">
+                                                    <h3 className="font-semibold text-lg">
+                                                        Spørgsmål {q.id}
+                                                        <span className="ml-2 text-sm font-normal text-gray-600">
+                                                            ({q.category === "læremateriale" ? "Læremateriale" : q.category === "aktuel" ? "Aktuelt" : "Værdier"})
+                                                        </span>
+                                                    </h3>
+                                                    <span className={`font-bold ${isCorrect ? 'text-green-600' : 'text-red-600'}`}>
+                                                        {isCorrect ? '✓ Korrekt' : '✗ Forkert'}
+                                                    </span>
+                                                </div>
+
+                                                <p className="mb-3 text-gray-800">{q.question}</p>
+
+                                                <div className="space-y-2 mb-3">
+                                                    {q.options.map((option, idx) => (
+                                                        <div key={idx} className={`p-2 rounded ${idx === q.correct ? 'bg-green-200 font-semibold' : userAnswer === idx ? 'bg-red-200' : 'bg-white'}`}>
+                                                            <span className="font-semibold">{String.fromCharCode(65 + idx)}: </span>
+                                                            {option}
+                                                            {idx === q.correct && <span className="ml-2 text-green-700">(Korrekt svar)</span>}
+                                                            {userAnswer === idx && idx !== q.correct && <span className="ml-2 text-red-700">(Dit svar)</span>}
+                                                        </div>
+                                                    ))}
+                                                </div>
+
+                                                <div className="bg-blue-50 border-l-4 border-blue-500 p-3 mb-2">
+                                                    <p className="text-sm text-blue-900"><strong>Forklaring:</strong> {q.background}</p>
+                                                </div>
+
+                                                <button
+                                                    onClick={() => toggleExtraInfo(q.id)}
+                                                    className="w-full text-left px-4 py-2 bg-indigo-100 hover:bg-indigo-200 rounded transition duration-200 flex items-center justify-between"
+                                                >
+                                                    <span className="font-semibold text-indigo-900">
+                                                        {isExpanded ? 'Skjul' : 'Vis'} yderligere information
+                                                    </span>
+                                                    <svg
+                                                        className={`w-5 h-5 text-indigo-900 transform transition-transform ${isExpanded ? 'rotate-180' : ''}`}
+                                                        fill="none"
+                                                        stroke="currentColor"
+                                                        viewBox="0 0 24 24"
+                                                    >
+                                                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
+                                                    </svg>
+                                                </button>
+
+                                                {isExpanded && (
+                                                    <div className="mt-2 bg-indigo-50 border-l-4 border-indigo-500 p-3">
+                                                        <p className="text-sm text-indigo-900 whitespace-pre-line">{q.extraInfo}</p>
+                                                    </div>
+                                                )}
+                                            </div>
+                                        );
+                                    })}
+                                </div>
+
+                                <button
+                                    onClick={handleReset}
+                                    className="w-full mt-8 bg-indigo-600 text-white py-3 px-6 rounded-lg font-semibold hover:bg-indigo-700 transition duration-200"
+                                >
+                                    Tag testen igen
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                );
+            }
+
+            const answeredCount = Object.keys(answers).length;
+            const allAnswered = answeredCount === questions.length;
+
+            return (
+                <div className="min-h-screen bg-gray-50 py-8 px-4">
+                    <div className="max-w-4xl mx-auto">
+                        <div className="bg-white rounded-lg shadow-md p-8 mb-6">
+                            <h1 className="text-3xl font-bold mb-2 text-center">Indfødsretsprøven</h1>
+                            <p className="text-center text-gray-600 mb-4">Maj 2023</p>
+
+                            <div className="bg-blue-50 border-l-4 border-blue-500 p-4 mb-6">
+                                <p className="text-sm text-blue-900">
+                                    <strong>Besvar alle 45 spørgsmål.</strong> Du skal have mindst 36 rigtige svar for at bestå,
+                                    og mindst 4 ud af 5 værdispørgsmål (spørgsmål 41-45) skal være korrekte.
+                                </p>
+                            </div>
+
+                            <div className="mb-6">
+                                <div className="flex items-center justify-between mb-2">
+                                    <span className="text-sm font-semibold text-gray-700">
+                                        Besvarede spørgsmål: {answeredCount} / {questions.length}
+                                    </span>
+                                    <span className="text-sm font-semibold text-gray-700">
+                                        {Math.round((answeredCount / questions.length) * 100)}%
+                                    </span>
+                                </div>
+                                <div className="w-full bg-gray-200 rounded-full h-3">
+                                    <div
+                                        className="bg-indigo-600 h-3 rounded-full transition-all duration-300"
+                                        style={{ width: `${(answeredCount / questions.length) * 100}%` }}
+                                    ></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div className="space-y-6">
+                            {questions.map((q) => (
+                                <div key={q.id} className="bg-white rounded-lg shadow-md p-6">
+                                    <div className="mb-3">
+                                        <span className="text-sm font-semibold text-indigo-600">
+                                            {q.category === "læremateriale" ? "Læremateriale" : q.category === "aktuel" ? "Aktuelt spørgsmål" : "Værdispørgsmål"}
+                                        </span>
+                                        <h3 className="text-lg font-semibold mt-1">
+                                            {q.id}. {q.question}
+                                        </h3>
+                                    </div>
+
+                                    <div className="space-y-2">
+                                        {q.options.map((option, idx) => (
+                                            <label
+                                                key={idx}
+                                                className={`block p-3 border-2 rounded-lg cursor-pointer transition duration-200 ${
+                                                    answers[q.id] === idx
+                                                        ? 'border-indigo-500 bg-indigo-50'
+                                                        : 'border-gray-200 hover:border-indigo-300 hover:bg-gray-50'
+                                                }`}
+                                            >
+                                                <input
+                                                    type="radio"
+                                                    name={`question-${q.id}`}
+                                                    checked={answers[q.id] === idx}
+                                                    onChange={() => handleAnswerSelect(q.id, idx)}
+                                                    className="mr-3"
+                                                />
+                                                <span className="font-semibold">{String.fromCharCode(65 + idx)}:</span> {option}
+                                            </label>
+                                        ))}
+                                    </div>
+                                </div>
+                            ))}
+                        </div>
+
+                        <div className="bg-white rounded-lg shadow-md p-6 mt-6 sticky bottom-4">
+                            <button
+                                onClick={handleSubmit}
+                                disabled={!allAnswered}
+                                className={`w-full py-3 px-6 rounded-lg font-semibold transition duration-200 ${
+                                    allAnswered
+                                        ? 'bg-indigo-600 text-white hover:bg-indigo-700 cursor-pointer'
+                                        : 'bg-gray-300 text-gray-500 cursor-not-allowed'
+                                }`}
+                            >
+                                {allAnswered ? 'Indsend svar' : `Besvar alle spørgsmål (${answeredCount}/${questions.length})`}
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            );
+        }
+
+        ReactDOM.render(<Test />, document.getElementById('root'));
+    </script>
+</body>
+</html>
