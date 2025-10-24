@@ -1,0 +1,875 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Indfødsretsprøven - November 2022</title>
+    <script src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body>
+    <div id="root"></div>
+
+    <script type="text/babel">
+        const { useState } = React;
+
+        const questions = [
+            {
+                id: 1,
+                question: "Hvilken rettighed er sikret i grundloven?",
+                options: [
+                    "Retten til at holde ferie",
+                    "Retten til at eje jagtvåben",
+                    "Retten til at ytre sig"
+                ],
+                correct: 2,
+                category: "læremateriale",
+                background: "Grundloven sikrer en række fundamentale rettigheder for danske borgere. Ytringsfriheden, fastlagt i grundlovens § 77, er en hjørnesten i det danske demokrati og beskytter retten til frit at udtrykke sine meninger.",
+                extraInfo: "Grundloven fra 1849 (revideret senest i 1953) indeholder en række grundlæggende fri- og menneskerettigheder. Ytringsfrihed betyder, at borgere kan udtrykke deres meninger uden censur fra staten, dog med visse lovbestemte begrænsninger som ærekrænkelse og racisme. Andre grundlovsikrede rettigheder inkluderer religionsfrihed (§ 67), forsamlingsfrihed (§ 79) og foreningsfrihed (§ 78). Retten til ferie og regler om våben er ikke grundlovssikrede - disse er reguleret i almindelig lovgivning. Ytringsfriheden er central for demokratiet, da den sikrer offentlig debat og kritisk journalistik."
+            },
+            {
+                id: 2,
+                question: "Hvilken dansk film vandt en Oscar i 2021?",
+                options: [
+                    "Festen",
+                    "Druk",
+                    "Jagten"
+                ],
+                correct: 1,
+                category: "læremateriale",
+                background: "Thomas Vinterbergs film 'Druk' (Another Round) vandt i 2021 Oscar for bedste internationale film. Filmen med Mads Mikkelsen handler om fire lærere, der eksperimenterer med konstant let alkoholindtag.",
+                extraInfo: "'Druk' vandt Oscar for bedste internationale film ved Academy Awards i april 2021. Filmen undersøger danskernes forhold til alkohol gennem historien om fire gymnasielærere, der tester teorien om, at mennesker er født med for lidt alkohol i blodet. Mads Mikkelsen leverer en stærk hovedrolle. Filmen blev internationalt anerkendt for sin nuancerede behandling af et vanskeligt emne. Det var femte gang en dansk film vandt en Oscar (efter 'Babettes Gæstebud' 1988, 'Pelle Erobreren' 1988, 'Hævnen' 2011 og dokumentaren 'The Act of Killing' 2014 med dansk medfinansiering). 'Festen' (1998) og 'Jagten' (2012) var tidligere Vinterberg-film, men vandt ikke Oscar."
+            },
+            {
+                id: 3,
+                question: "Hvad var baggrunden for Kanslergadeforliget i 1933?",
+                options: [
+                    "Integrationsproblemer",
+                    "Miljøproblemer",
+                    "Økonomiske problemer"
+                ],
+                correct: 2,
+                category: "læremateriale",
+                background: "Kanslergadeforliget blev indgået i 1933 mellem Socialdemokratiet og Venstre under ledelse af statsminister Thorvald Stauning. Det var et svar på den økonomiske krise, der fulgte efter børskrakket i 1929.",
+                extraInfo: "Den Store Depression ramte Danmark hårdt i begyndelsen af 1930'erne med massiv arbejdsløshed og social nød. Forliget blev kaldt 'Kanslergadeforliget' fordi det blev forhandlet på Statsministeriets officielle bolig i Kanslergade i København. Aftalen kombinerede socialdemokratiske krav om sociale reformer (arbejdsløshedsunderstøttelse og sociale sikkerhedsnet) med Venstres krav om landbrugsstøtte. Dette var et gennembrudsøjeblik for den danske konsensusmodel, hvor partier på tværs af den politiske midte samarbejdede. Forliget lagde grundlaget for den danske velfærdsstat og viste, at kompromis mellem by og land, arbejdere og landmænd, var muligt. Aftalen er et symbol på dansk pragmatisme og kompromiskultur."
+            },
+            {
+                id: 4,
+                question: "Hvad hedder Kronprins Frederiks og Kronprinsesse Marys ældste søn?",
+                options: [
+                    "Christian",
+                    "Joachim",
+                    "Nikolai"
+                ],
+                correct: 0,
+                category: "læremateriale",
+                background: "Prins Christian Valdemar Henri John blev født den 15. oktober 2005 og er den ældste søn af Kronprins Frederik (nu Kong Frederik X) og Kronprinsesse Mary (nu Dronning Mary). Han er nummer et i tronfølgen.",
+                extraInfo: "Prins Christian er Danmarks kronprins efter sin far blev konge i januar 2024. Han er opkaldt efter sin tipoldefar, kong Christian X, og flere andre kongelige forfædre. Christian har tre søskende: prinsesse Isabella (født 2007) og tvillingerne prins Vincent og prinsesse Josephine (født 2011). Prins Christian gik på Tranegårdskolen i Gentofte og senere på Herlufsholm Kostskole, inden han fortsatte sin uddannelse i udlandet. Da han fyldte 18 år i oktober 2023, blev han myndig og fik officiel rolle i kongehuset. Prins Joachim er Frederiks yngre bror, og Nikolai er Joachims ældste søn - begge er også del af den kongelige familie men længere nede i arvefølgen."
+            },
+            {
+                id: 5,
+                question: "I hvilket århundrede blev England erobret af den danske konge Svend Tveskæg?",
+                options: [
+                    "1000-tallet",
+                    "1300-tallet",
+                    "1600-tallet"
+                ],
+                correct: 0,
+                category: "læremateriale",
+                background: "Svend Tveskæg erobrede England i 1013 og blev anerkendt som konge af England. Dette skete i vikingetiden, hvor danske vikinger gennemførte omfattende tog til England.",
+                extraInfo: "Svend Tveskæg (ca. 960-1014) var dansk konge og søn af Harald Blåtand. Efter årtiers vikingetogter til England lykkedes det ham i 1013 at erobre hele landet og blive anerkendt som konge. Han døde dog allerede i 1014, kun få måneder efter sin sejr. Hans søn Knud den Store (ca. 995-1035) arvede tronen og styrkede det dansk-engelske rige. Knud regerede over både Danmark, England, Norge og dele af Sverige - det såkaldte Nordsøvælde. Dette var højdepunktet for dansk magt i Nordeuropa. Efter Knuds død i 1035 faldt imperiet hurtigt fra hinanden. England vendte tilbage til engelsk styre, og forbindelsen til Danmark blev brudt. Denne periode viser Danmarks storhedstid i vikingetiden og tidlig middelalder."
+            },
+            {
+                id: 6,
+                question: "Hvad fik videnskabsmanden Niels Bohr Nobelprisen for i 1922?",
+                options: [
+                    "En metode til måling af lysets hastighed",
+                    "En model over atomers opbygning",
+                    "En teori om jordens magnetfelt"
+                ],
+                correct: 1,
+                category: "læremateriale",
+                background: "Niels Bohr (1885-1962) var en dansk fysiker, der i 1922 modtog Nobelprisen i fysik for sin banebrydende forskning i atomers struktur og kvantemekanik.",
+                extraInfo: "Niels Bohr udviklede i 1913 sin atommodel, der forklarede, hvordan elektroner bevæger sig i baner omkring atomkernen på bestemte energiniveauer. Dette var revolutionerende for forståelsen af atomfysik og lagde grundlaget for kvantemekanikken. Bohr grundlagde Niels Bohr Institutet ved Københavns Universitet, der blev et internationalt center for teoretisk fysik. Under 2. Verdenskrig flygtede Bohr til Sverige og senere USA, hvor han rådgav om Manhattan-projektet (atombomben), men efterfølgende arbejdede han for international kontrol med atomvåben. Hans søn Aage Bohr vandt også Nobelprisen i fysik i 1975. Niels Bohr regnes for en af det 20. århundredes største videnskabsmænd og er national helt i Danmark."
+            },
+            {
+                id: 7,
+                question: "Hvilket af følgende partier har haft statsministerposten i sammenlagt flest år siden Systemskiftet i 1901?",
+                options: [
+                    "Venstre",
+                    "Det Konservative Folkeparti"
+                ],
+                correct: 0,
+                category: "læremateriale",
+                background: "Siden Systemskiftet i 1901, hvor parlamentarismen blev indført, har Venstre haft statsministerposten i flest år. Partiet har været regeringsansvarligt i lange perioder gennem det 20. og 21. århundrede.",
+                extraInfo: "Systemskiftet i 1901 markerede indførelsen af parlamentarisme i Danmark - regeringen skulle have Folketingets tillid. Siden da har Venstre siddet på statsministerposten i omkring 50 år sammenlagt, mere end noget andet parti. Socialdemokratiet følger tæt efter med omkring 45-50 år. Det Konservative Folkeparti har haft statsministeren i betydeligt færre år, primært under Poul Schlüter 1982-1993. Venstres lange regeringstid skyldes partiets dominans i første halvdel af 1900-tallet og senere regeringsperioder under blandt andre Anders Fogh Rasmussen (2001-2009) og Lars Løkke Rasmussen (2009-2011 og 2015-2019). Socialdemokratiet dominerede fra 1920'erne til 1980'erne under ledere som Thorvald Stauning, H.C. Hansen og Anker Jørgensen."
+            },
+            {
+                id: 8,
+                question: "Hvor lang var middellevetiden for mænd i 2020-2021?",
+                options: [
+                    "Cirka 73 år",
+                    "Cirka 80 år",
+                    "Cirka 87 år"
+                ],
+                correct: 1,
+                category: "læremateriale",
+                background: "I 2020-2021 var den forventede levetid for mænd i Danmark cirka 80 år. Kvinders forventede levetid var lidt højere, omkring 83-84 år. Levetiden er steget markant gennem det 20. og 21. århundrede.",
+                extraInfo: "Middellevetiden i Danmark har været støt stigende. I 1900 var den forventede levetid omkring 50 år for både mænd og kvinder. I 2020-2021 var den omkring 79-80 år for mænd og 83-84 år for kvinder. Stigningen skyldes bedre sundhedspleje, ernæring, hygiejne, medicin og levekår. Danmark ligger på niveau med andre nordeuropæiske lande. COVID-19 pandemien i 2020-2021 påvirkede statistikkerne en smule. Der er fortsat en kønsforskel - kvinder lever gennemsnitligt 3-4 år længere end mænd, hvilket skyldes både biologiske og livsstilsmæssige faktorer. Den stigende levetid betyder, at pensionsalderen gradvist hæves for at sikre økonomisk bæredygtighed i velfærdssystemet."
+            },
+            {
+                id: 9,
+                question: "Hvad hedder den nordiske organisation, der varetager samarbejdet mellem de nordiske landes parlamenter?",
+                options: [
+                    "Den Nordiske Union",
+                    "Nordtinget",
+                    "Nordisk Råd"
+                ],
+                correct: 2,
+                category: "læremateriale",
+                background: "Nordisk Råd blev etableret i 1952 som et forum for parlamentarisk samarbejde mellem de nordiske lande. Organisationen fremmer nordisk samarbejde om kultur, miljø, økonomi og andre fælles anliggender.",
+                extraInfo: "Nordisk Råd består af 87 valgte medlemmer fra Danmark, Finland, Island, Norge og Sverige samt fra Færøerne, Grønland og Åland. Rådet holder årligt en session, hvor delegerede fra de nationale parlamenter mødes for at diskutere fælles nordisk politik. Nordisk Råd arbejder sammen med Nordisk Ministerråd, som varetager samarbejdet mellem de nordiske regeringer. Samarbejdet bygger på fælles værdier som demokrati, velfærd, menneskerettigheder og bæredygtighed. Nordisk Råd har været med til at etablere pasunionen (nordiske borgere kan rejse frit mellem landene uden pas), fælles arbejdsmarked og social sikkerhed på tværs af grænserne. Samarbejdet er unikt og gør Norden til en af verdens mest integrerede regioner."
+            },
+            {
+                id: 10,
+                question: "Hvilket land blev Dansk Vestindien solgt til i 1917?",
+                options: [
+                    "Frankrig",
+                    "USA",
+                    "Storbritannien"
+                ],
+                correct: 1,
+                category: "læremateriale",
+                background: "Danmark solgte sine vestindiske kolonier (De Dansk-Vestindiske Øer) til USA i 1917 for 25 millioner dollars. Øerne omfattede St. Thomas, St. Jan (St. John) og St. Croix i Caribien.",
+                extraInfo: "Danmark havde koloniseret øerne i Caribien fra 1600-tallet. Øerne var centre for sukkerproduktion baseret på slavearbejde indtil slaveriets afskaffelse i 1848. I begyndelsen af 1900-tallet var øerne ikke længere økonomisk rentable for Danmark. USA var interesseret i at købe øerne af strategiske grunde, især under 1. Verdenskrig, for at beskytte adgangen til Panamakanalen. Salget blev godkendt ved en folkeafstemning i Danmark i 1916 med stort flertal. Efter overdragelsen i 1917 blev øerne omdøbt til De Amerikanske Jomfruøer (US Virgin Islands). Salget markerede afslutningen på Danmarks koloniale eventyr i Vestindien. I dag er øerne et amerikansk territorium med omkring 100.000 indbyggere."
+            },
+            {
+                id: 11,
+                question: "Hvilken gruppe borgere blev i tusindtal hjulpet med at flygte fra Danmark til Sverige i oktober 1943?",
+                options: [
+                    "Danske kommunister",
+                    "Danske soldater",
+                    "Danske jøder"
+                ],
+                correct: 2,
+                category: "læremateriale",
+                background: "I oktober 1943, under den tyske besættelse af Danmark, blev omkring 7.200 danske jøder og deres familier hjulpet over Øresund til Sverige. Dette var en af de mest succesfulde redningsaktioner af jøder under Holocaust.",
+                extraInfo: "Danmark havde været besat af Nazi-Tyskland siden april 1940. I modsætning til andre besatte lande havde danske jøder været relativt beskyttede indtil september 1943, hvor tyskerne planlagde arrestation og deportation. Den danske modstandsbevægelse og almindelige borgere organiserede en massiv redningsaktion. Næsten hele den jødiske befolkning - omkring 7.200 personer - blev smuglet med både over Øresund til det neutrale Sverige natten mellem 1. og 2. oktober 1943. Omkring 500 blev fanget og sendt til Theresienstadt koncentrationslejr, men det danske pres betød, at de fleste overlevede. Redningsaktionen er et stolt øjeblik i dansk historie og viser civilcourage og humanitet. Sverige tog imod de danske flygtninge og gav dem asyl for resten af krigen."
+            },
+            {
+                id: 12,
+                question: "Hvem beslutter, om der skal være valg til Folketinget inden valgperiodens udløb?",
+                options: [
+                    "Indenrigsministeren",
+                    "Statsministeren",
+                    "Folketingets formand"
+                ],
+                correct: 1,
+                category: "læremateriale",
+                background: "Statsministeren kan når som helst indkalde til folketingsvalg inden valgperiodens udløb på fire år. Dette sker ved at bede kongen (dronningen) om at udskrive valg.",
+                extraInfo: "Ifølge grundloven varer en valgperiode maksimalt fire år, men statsministeren kan til enhver tid vælge at udskrive valg før periodens udløb. Dette gøres ved at anmode monarken om at opløse Folketinget. Statsministeren kan også blive tvunget til at udskrive valg, hvis regeringen taber en mistillidsdagsorden i Folketinget. De fleste valg i Danmark afholdes før valgperiodens udløb - statsministre vælger typisk et tidspunkt, hvor de mener, deres parti står stærkt. Det seneste folketingsvalg blev afholdt 1. november 2022, udskrevet af Mette Frederiksen. Grundloven sikrer, at der altid er demokratisk kontrol, og at regeringen kan udfordres af oppositionen gennem mistillidsvotum."
+            },
+            {
+                id: 13,
+                question: "Hvem er den lovgivende, den udøvende og den dømmende magt fordelt mellem?",
+                options: [
+                    "Folketinget, regeringen og domstolene",
+                    "Folketinget, kommunerne og domstolene",
+                    "Regeringen, regionerne og kommunerne"
+                ],
+                correct: 0,
+                category: "læremateriale",
+                background: "Magtens tredeling er et grundprincip i dansk demokrati. Den lovgivende magt ligger hos Folketinget, den udøvende magt hos regeringen, og den dømmende magt hos domstolene.",
+                extraInfo: "Magtens tredeling er et demokratisk princip fra Montesquieu, som sikrer, at ingen enkelt institution får for meget magt. I Danmark laver Folketinget lovene (lovgivende magt), regeringen udfører og administrerer lovene (udøvende magt), og domstolene dømmer i retssager og sikrer, at love overholdes (dømmende magt). Denne opdeling sikrer checks and balances - kontrol og balance mellem magtcentre. Folketinget kan vælte regeringen, domstolene kan prøve loves grundlovsmæssighed, og regeringen kan foreslå nye love. Kommuner og regioner har selvstyre inden for deres områder, men er ikke del af den klassiske magtdeling. Systemet beskytter mod magtmisbrug og sikrer demokratisk kontrol."
+            },
+            {
+                id: 14,
+                question: "Hvad indebærer den politiske aftale Nationalt kompromis om dansk sikkerhedspolitik fra marts 2022 blandt andet?",
+                options: [
+                    "At udgifterne til forsvaret forøges",
+                    "At udgifterne til forsvaret fastholdes",
+                    "At udgifterne til forsvaret reduceres"
+                ],
+                correct: 0,
+                category: "læremateriale",
+                background: "I marts 2022, kort efter Ruslands invasion af Ukraine, indgik et bredt flertal i Folketinget aftalen 'Nationalt kompromis om dansk sikkerhedspolitik', der blandt andet øgede forsvarsbudgettet markant.",
+                extraInfo: "Aftalen blev indgået den 6. marts 2022, kun få dage efter Ruslands invasion af Ukraine den 24. februar 2022. Den geopolitiske situation i Europa ændrede sig dramatisk, og Danmark besluttede at styrke sit forsvar. Aftalen indebar, at forsvarsudgifterne gradvist skulle stige til 2% af BNP, som er NATO's målsætning. Danmark havde i mange år brugt under 1,5% af BNP på forsvar. Aftalen indeholdt også investeringer i nyt militært udstyr, herunder F-35 kampfly. Derudover blev der enighed om at øge Danmarks militære bidrag til NATO og internationale missioner. Aftalen var historisk, da den markerede et politisk paradigmeskifte i dansk sikkerhedspolitik efter årtiers nedskæringer."
+            },
+            {
+                id: 15,
+                question: "Hvilket år blev Dansk Folkeparti valgt til Folketinget første gang?",
+                options: [
+                    "1958",
+                    "1978",
+                    "1998"
+                ],
+                correct: 2,
+                category: "læremateriale",
+                background: "Dansk Folkeparti blev stiftet i 1995 som en udbryder-fraktion fra Fremskridtspartiet og kom ind i Folketinget ved valget i 1998 med 13 mandater.",
+                extraInfo: "Dansk Folkeparti blev grundlagt af Pia Kjærsgaard og andre tidligere medlemmer af Fremskridtspartiet i oktober 1995. Partiet profilerede sig på stram udlændinge- og integrationspolitik. Ved folketingsvalget 11. marts 1998 fik partiet 7,4% af stemmerne og 13 mandater. Partiet voksede i de følgende år og blev støtteparti for VK-regeringerne fra 2001-2011, hvilket gav partiet betydelig politisk indflydelse, især på udlændingepolitikken. Ved Europa-Parlamentsvalget 2014 blev DF Danmarks største parti med 26,6%. Ved folketingsvalget 2015 fik partiet 21,1% og blev næststørste parti. Siden er partiets opbakning faldet markant, især efter fremkomsten af nye partier på højrefløjen. Ved valget i 2022 fik DF kun 2,6% af stemmerne."
+            },
+            {
+                id: 16,
+                question: "Hvad hedder Færøernes største by?",
+                options: [
+                    "Reykjavik",
+                    "Nuuk",
+                    "Tórshavn"
+                ],
+                correct: 2,
+                category: "læremateriale",
+                background: "Tórshavn er Færøernes hovedstad og største by med omkring 14.000 indbyggere (inklusiv forstæder). Byen ligger på øen Streymoy og er Færøernes administrative, økonomiske og kulturelle centrum.",
+                extraInfo: "Tórshavn betyder 'Tors havn' (opkaldt efter den nordiske gud Tor) og er en af Nordens ældste hovedstæder med rødder tilbage til vikingetiden. Tinganes, den gamle bydel, har været Færøernes politiske centrum siden vikingetiden. Her ligger Løgtinget (Færøernes parlament) og Landsstyret (regeringen). Tórshavn har udviklet sig fra en lille handelsby til en moderne nordatlantisk hovedstad med universitet, hospitaler og kulturinstitutioner. Omkring en tredjedel af Færøernes samlede befolkning på cirka 54.000 bor i Tórshavn og omegn. Reykjavik er Islands hovedstad, og Nuuk er Grønlands hovedstad - begge er fejlsvar i denne sammenhæng."
+            },
+            {
+                id: 17,
+                question: "Hvornår blev Danmark ramt af pest-epidemien Den Sorte Død, som slog en stor del af befolkningen ihjel?",
+                options: [
+                    "I 1300-tallet",
+                    "I 1600-tallet",
+                    "I 1900-tallet"
+                ],
+                correct: 0,
+                category: "læremateriale",
+                background: "Den Sorte Død ramte Danmark i 1350 og dræbte anslået en tredjedel til halvdelen af befolkningen. Dette var en del af den paneuropæiske pestepidemi, der hærgede Europa 1347-1353.",
+                extraInfo: "Pestpandemien, kendt som Den Sorte Død, startede i Asien og spredte sig til Europa via handelsveje. Den nåede Danmark omkring 1350 fra Norge og nordtyske handelsbyer. Pesten var en bakteriesygdom (Yersinia pestis) spredt via lopper på rotter. Symptomer inkluderede høj feber, hævede lymfeknuder (bylder) og ofte død inden for få dage. Der fandtes ingen effektiv behandling. Epidemien havde katastrofale konsekvenser: landsbyer blev øde, landbrugsproduktionen faldt, og arbejdskraft blev knap. Nogle historikere mener, at op til halvdelen af Danmarks befolkning døde. Pesten vendte tilbage i mindre udbrud i 1600-tallet, men 1300-tallets pandemi var den værste. Den Sorte Død ændrede europæisk samfund fundamentalt og bidrog til feodalismens fald."
+            },
+            {
+                id: 18,
+                question: "Deltager Danmark i EU's forsvars- og sikkerhedspolitik?",
+                options: [
+                    "Ja",
+                    "Nej"
+                ],
+                correct: 0,
+                category: "læremateriale",
+                background: "Siden juni 2022, efter en folkeafstemning den 1. juni 2022, deltager Danmark i EU's forsvars- og sikkerhedspolitik. Før det havde Danmark et forsvarsforbehold, der holdt landet uden for dette samarbejde.",
+                extraInfo: "Danmark havde siden Edinburgh-aftalen i 1992 fire EU-forbehold, herunder forsvarsforbeholdet. Dette betød, at Danmark ikke deltog i EU's fælles forsvars- og sikkerhedspolitik. Efter Ruslands invasion af Ukraine i februar 2022 ændrede den sikkerhedspolitiske situation sig dramatisk. Den 1. juni 2022 blev der afholdt folkeafstemning om at afskaffe forsvarsforbeholdet, og 66,9% stemte ja til at deltage. Dette var en historisk beslutning, da Danmark nu kan deltage i EU's militære missioner, fælles forsvarsprojekter og samarbejde om forsvarsindustri. Danmark har stadig EU-forbehold på andre områder som euroen og retspolitik (delvist). Ændringen viser, hvordan sikkerhedspolitiske forhold kan ændre folkestemningen."
+            },
+            {
+                id: 19,
+                question: "Hvem skrev romanerne Pelle Erobreren og Ditte Menneskebarn i begyndelsen af 1900-tallet?",
+                options: [
+                    "Steen Steensen Blicher",
+                    "Martin Andersen Nexø",
+                    "Klaus Rifbjerg"
+                ],
+                correct: 1,
+                category: "læremateriale",
+                background: "Martin Andersen Nexø (1869-1954) var en dansk forfatter, der skrev om arbejderklassens liv og kampe. Hans mest kendte værker er 'Pelle Erobreren' (1906-1910) og 'Ditte Menneskebarn' (1917-1921).",
+                extraInfo: "Martin Andersen Nexø voksede op i fattigdom på Bornholm og brugte sine oplevelser i sine sociale realistiske romaner. 'Pelle Erobreren' er en romanrække i fire bind om en arbejderdreng, der vokser op i sen 1800-tallets Danmark og bliver fagforeningsleder. Bøgerne skildrer industrialisering, klassekamp og arbejderbevægelsens fremvækst. 'Ditte Menneskebarn' handler om en arbejderkvinde og hendes svære liv. Nexø var politisk aktiv og sympatiserede med socialismen. Hans værker er klassikere i dansk litteratur og blev filmatiseret - 'Pelle Erobreren' fra 1987 instrueret af Bille August vandt en Oscar. Steen Steensen Blicher (1782-1848) var en tidligere romantisk forfatter, og Klaus Rifbjerg (1931-2015) var en moderne dansk forfatter."
+            },
+            {
+                id: 20,
+                question: "Hvilken dansk arkitekt har tegnet operahuset i Sydney i Australien?",
+                options: [
+                    "Dorte Mandrup",
+                    "Jørn Utzon",
+                    "Arne Jacobsen"
+                ],
+                correct: 1,
+                category: "læremateriale",
+                background: "Jørn Utzon (1918-2008) tegnede Sydney Opera House, et af verdens mest ikoniske bygningsværker. Operahuset stod færdigt i 1973 og er UNESCO verdensarv.",
+                extraInfo: "Jørn Utzon vandt en international konkurrence i 1957 om at designe Sydney Opera House med sit revolutionerende design inspireret af sejl eller skaller. Byggeriet startede i 1959 men blev ekstremt kompliceret og dyrt. Utzons innovative design med de karakteristiske hvide skallignende tage var teknisk udfordrende. Efter konflikter med australske myndigheder forlod Utzon projektet i 1966, og bygningen blev færdiggjort af andre arkitekter i 1973. Utzon vendte aldrig tilbage til Australien for at se sit værk. Bygningen er nu et globalt ikon og er blevet kåret til et af det 20. århundredes vigtigste bygningsværker. Utzon modtog Pritzker-prisen (arkitekturens Nobelpris) i 2003. Arne Jacobsen (1902-1971) var også en kendt dansk arkitekt og designer, mens Dorte Mandrup (født 1961) er en nutidig dansk arkitekt."
+            },
+            {
+                id: 21,
+                question: "Hvilket af følgende områder har staten ansvaret for driften af?",
+                options: [
+                    "Politiet",
+                    "Børnehaver",
+                    "Sygehuse"
+                ],
+                correct: 0,
+                category: "læremateriale",
+                background: "Staten har ansvaret for politiet, forsvaret, domstolene og andre centrale myndigheder. Børnehaver drives af kommunerne, mens sygehuse drives af regionerne.",
+                extraInfo: "Danmark er opdelt i tre forvaltningsniveauer: stat, regioner og kommuner. Staten varetager opgaver af national karakter som politi, forsvar, retsvæsen, udlændingepolitik, udenrigspolitik, skatter og uddannelse (gymnasier, universiteter). De fem regioner har primært ansvaret for sygehuse og sundhedsvæsenet. De 98 kommuner driver daginstitutioner (børnehaver), folkeskoler, ældrepleje, socialområdet og lokale veje. Denne arbejdsdeling sikrer, at opgaver løses på det mest hensigtsmæssige niveau. Politiet er organiseret i 12 politikredse under Rigspolitiet og Justitsministeriet. Efter kommunalreformen i 2007 blev antallet af kommuner reduceret fra 271 til 98, og amterne blev erstattet af fem regioner."
+            },
+            {
+                id: 22,
+                question: "Hvornår gjorde en større gruppe af unge oprør mod samfundets traditionelle normer, så det blandt andet blev mere accepteret at få børn uden at være gift?",
+                options: [
+                    "I slutningen af 1920'erne",
+                    "I slutningen af 1940'erne",
+                    "I slutningen af 1960'erne"
+                ],
+                correct: 2,
+                category: "læremateriale",
+                background: "Slutningen af 1960'erne var præget af ungdomsoprør og sociale forandringer i Danmark og resten af Vesten. Unge mennesker udfordrede autoriteter, traditionelle familiestrukturer og seksuelle normer.",
+                extraInfo: "1968 blev symbolet på ungdomsoprøret i hele Vesten, også i Danmark. Unge demonstrerede mod Vietnamkrigen, krævede mere demokrati på uddannelsesinstitutioner og udfordrede seksuelle tabuer. Den seksuelle revolution, delvist muliggjort af p-pillen (godkendt i Danmark 1966), ændrede holdninger til samlevnormer. Det blev mere acceptabelt at have sex før ægteskab og at få børn uden at være gift. Kollektiver og alternative familieformer blev populære. Hippiebevægelsen, rockkulturen og nye politiske idéer prægede tiden. Denne periode lagde fundamentet for mange af de frihedsorienterede værdier, der karakteriserer moderne dansk samfund, herunder større tolerance og individuel frihed. Kvindebevægelsen, der kæmpede for ligestilling og lige rettigheder, var også stærk i denne periode."
+            },
+            {
+                id: 23,
+                question: "Er Grønland og Færøerne en del af EU?",
+                options: [
+                    "Ja",
+                    "Nej"
+                ],
+                correct: 1,
+                category: "læremateriale",
+                background: "Selvom Danmark er medlem af EU, er hverken Grønland eller Færøerne en del af Den Europæiske Union. Begge har særstatus på grund af deres selvstyre.",
+                extraInfo: "Da Danmark indtrådte i det Europæiske Fællesskab (EF) i 1973, kom Grønland med, men forlod igen i 1985 efter en folkeafstemning. Grønlands udtræden skyldtes uenighed om EU's fiskeripolitik, der ville begrænse Grønlands kontrol over sine fiskeressourcer. Færøerne valgte ikke at være med i EF fra starten i 1973, fordi øerne ønskede at bevare kontrollen over fiskeriet, der er fundamentet for færøsk økonomi. Både Grønland og Færøerne har hjemmestyre (selvstyreordninger) og står uden for EU, men har associeringsaftaler med EU, der regulerer handel og samarbejde. Begge lande er dog del af Rigsfællesskabet med Danmark. Dette arrangement viser Danmarks særlige forfatningsmæssige konstruktion."
+            },
+            {
+                id: 24,
+                question: "Hvilken historisk begivenhed fandt sted i 1864?",
+                options: [
+                    "Danmark tabte Den 2. Slesvigske Krig",
+                    "Danmark fik sin første socialdemokratiske statsminister",
+                    "Danske kvinder fik valgret til Folketinget"
+                ],
+                correct: 0,
+                category: "læremateriale",
+                background: "Den 2. Slesvigske Krig i 1864 endte med et katastrofalt nederlag for Danmark. Danmark mistede hertugdømmerne Slesvig, Holsten og Lauenburg til Preussen og Østrig.",
+                extraInfo: "Krigen udsprang af nationale spændinger om Slesvig og Holsten. Danmark ønskede at inkorporere Slesvig tættere med kongeriget, mens Tyskland (Preussen og Østrig) ønskede begge hertugdømmer. Krigen brød ud i februar 1864. Trods heltemodig dansk modstand, især ved Dybbøl Skanser, var Danmark militært underlegent. Stormagterne Storbritannien, Rusland og Frankrig, som Danmark havde håbet på støtte fra, blandede sig ikke. Danmark mistede omkring 40% af sit territorium og 1 million indbyggere - hertugdømmerne gik til Preussen og Østrig (senere kun Preussen). Nederlaget var et nationalt traume og førte til det berømte 'Hvad udad tabes, skal indad vindes' - en ny fokus på indre udvikling, uddannelse og demokratisering. Først i 1920 fik Danmark Nordslesvig tilbage efter en folkeafstemning."
+            },
+            {
+                id: 25,
+                question: "Hvilket af følgende lande har Danmark størst samhandel (import og eksport) med?",
+                options: [
+                    "Kina",
+                    "Tyskland",
+                    "Storbritannien"
+                ],
+                correct: 1,
+                category: "læremateriale",
+                background: "Tyskland er Danmarks absolut største handelspartner. Den geografiske nærhed, historiske forbindelser og Tysklands rolle som Europas største økonomi gør landet central for dansk handel.",
+                extraInfo: "Tyskland står for omkring 15-17% af Danmarks samlede udenrigshandel (både import og eksport). Danmark eksporterer maskiner, medicin, fødevarer og andre produkter til Tyskland, mens Danmark importerer biler, maskiner og forbrugsvarer derfra. Den Øresund-faste forbindelse (broen) og andre transportforbindelser gør handel let. Efter Tyskland følger Sverige, USA, Norge og Storbritannien som vigtige handelspartnere. Kina er også en vigtig handelspartner, men står for en mindre andel end Tyskland. Danmarks EU-medlemskab siden 1973 har styrket handelen med andre EU-lande. Den fri bevægelighed af varer, tjenester og kapital inden for EU's indre marked gør Tyskland til en naturlig handelspartner."
+            },
+            {
+                id: 26,
+                question: "Kan den samme person være statsminister i mere end to valgperioder?",
+                options: [
+                    "Ja",
+                    "Nej"
+                ],
+                correct: 0,
+                category: "læremateriale",
+                background: "I Danmark er der ingen konstitutionel begrænsning på, hvor mange gange eller hvor længe en person kan være statsminister. Dette bestemmes udelukkende af parlamentarisk opbakning.",
+                extraInfo: "Flere danske statsministre har siddet i mange år. Poul Schlüter (Konservative) var statsminister fra 1982 til 1993 - over 10 år. Anders Fogh Rasmussen (Venstre) var statsminister fra 2001 til 2009. Thorvald Stauning (Socialdemokratiet) var statsminister 1924-1926 og igen 1929-1942 - i alt omkring 15 år. Den længstsiddende statsminister i danmarkshistorien var J. B. S. Estrup, som sad fra 1875 til 1894 - næsten 20 år. I modsætning til lande som USA, hvor præsidenten maksimalt kan sidde to perioder, har Danmark intet sådant loft. Det parlamentariske system betyder, at statsministeren kun kan fortsætte, så længe vedkommende har Folketingets tillid."
+            },
+            {
+                id: 27,
+                question: "Hvornår trådte Danmarks Riges Grundlov i kraft?",
+                options: [
+                    "1809",
+                    "1849",
+                    "1889"
+                ],
+                correct: 1,
+                category: "læremateriale",
+                background: "Danmarks første grundlov blev vedtaget den 5. juni 1849 og markerede overgangen fra enevælde til demokrati og konstitutionelt monarki. Grundlovsdagen fejres stadig hvert år den 5. juni som helligdag.",
+                extraInfo: "Før 1849 var Danmark et enevældigt monarki, hvor kongen havde absolut magt. I kølvandet på de europæiske revolutioner i 1848 opstod krav om demokratiske reformer. Kong Frederik VII accepterede at afskaffe enevælden og give Danmark en fri forfatning. Grundloven af 1849 etablerede Folketinget og Landstinget (afskaffet 1953), indførte valgret for mænd over 30 år, og sikrede grundlæggende rettigheder som ytringsfrihed og forsamlingsfrihed. Grundloven er blevet revideret flere gange (1866, 1915, 1920, 1953), men grundprincipperne fra 1849 består. Den nuværende grundlov fra 1953 ophævede Landstinget og indførte ét-kammer-systemet. Grundlovsdagen den 5. juni er helligdag og fejres med politiske taler og folkeligt samvær."
+            },
+            {
+                id: 28,
+                question: "Hvor ofte afholdes der kommunalvalg?",
+                options: [
+                    "Hvert tredje år",
+                    "Hvert fjerde år",
+                    "Hvert femte år"
+                ],
+                correct: 1,
+                category: "læremateriale",
+                background: "Kommunalvalg afholdes hvert fjerde år i Danmark. Det samme gælder regionsvalg. Kommunalvalg og regionsvalg afholdes samtidig, typisk i november.",
+                extraInfo: "Seneste kommunalvalg blev afholdt 16. november 2021, og det næste vil være i november 2025. Ved kommunalvalg vælger borgerne kommunalbestyrelsen i deres kommune samt regionsrådet i deres region. Der er 98 kommuner og 5 regioner i Danmark. Kommunalbestyrelserne består af mellem 9 og 55 medlemmer afhængigt af kommunens størrelse. Efter valget vælger kommunalbestyrelsen en borgmester. Alle danske statsborgere og EU-borgere over 18 år, der bor i kommunen, har stemmeret. Også ikke-EU borgere, der har boet i Danmark i tre år, har stemmeret ved kommunalvalg. Kommunalvalgene er vigtige, da kommunerne har stor indflydelse på borgernes hverdag gennem ansvaret for skoler, daginstitutioner, ældrepleje og meget mere."
+            },
+            {
+                id: 29,
+                question: "Hvor ligger Danmarks højeste naturlige punkt?",
+                options: [
+                    "I Nordsjælland",
+                    "I Sønderjylland",
+                    "I Østjylland"
+                ],
+                correct: 2,
+                category: "læremateriale",
+                background: "Danmarks højeste naturlige punkt, Møllehøj (eller Ejer Bavnehøj), ligger i Østjylland nær Skanderborg og måler 170,86 meter over havet. Danmark er et meget fladt land.",
+                extraInfo: "I mange år troede man, at Yding Skovhøj (172 meter) var Danmarks højeste punkt, men det skyldtes en gravhøj på toppen. Uden gravhøjen er Yding Skovhøj 170,77 meter. Møllehøj nær Ejer Bjerge i Østjylland måler 170,86 meter og regnes nu for det højeste naturlige punkt. Landskabet i Østjylland er mere bakket end resten af Danmark, formet af istiden. Danmark er et af Europas fladeste lande. Til sammenligning er Norges højeste fjeld Galdhøpiggen 2.469 meter. Selv Sveriges højeste punkt, Kebnekaise, er over 2.000 meter. Danmarks fladhed skyldes dens geologiske historie og placering ved Nordeuropas lavland. Det flade terræn har præget dansk kultur, landbrug og infrastruktur."
+            },
+            {
+                id: 30,
+                question: "Hvem var Danmarks første kvindelige statsminister?",
+                options: [
+                    "Margrethe Vestager",
+                    "Helle Thorning-Schmidt",
+                    "Mette Frederiksen"
+                ],
+                correct: 1,
+                category: "læremateriale",
+                background: "Helle Thorning-Schmidt fra Socialdemokratiet blev Danmarks første kvindelige statsminister i 2011. Hun ledede en regering bestående af Socialdemokratiet, Radikale Venstre og SF fra 2011 til 2015.",
+                extraInfo: "Helle Thorning-Schmidt (født 1966) blev statsminister efter folketingsvalget 15. september 2011, hvor den socialdemokratisk ledede opposition vandt over VK-regeringen. Hun dannede en koalitionsregering kaldet 'SV-regeringen' eller 'Helle-regeringen'. Som statsminister gennemførte hun reformer af blandt andet efterløn, dagpenge og folkeskole. Hendes regeringstid var præget af økonomisk krise og besparelser. I 2015 mistede hun magten til Lars Løkke Rasmussen (Venstre). Efter sin tid som statsminister blev Thorning-Schmidt leder af NGO'en Save the Children. Margrethe Vestager har været minister og senere EU-kommissær, men aldrig statsminister. Mette Frederiksen blev statsminister i 2019 og er Danmarks anden kvindelige statsminister."
+            },
+            {
+                id: 31,
+                question: "Hvilken befolkningsgruppe fik begrænset deres rettigheder med indførelsen af stavnsbåndet i 1733?",
+                options: [
+                    "Borgerskabet",
+                    "Bønderne",
+                    "Adelen"
+                ],
+                correct: 1,
+                category: "læremateriale",
+                background: "Stavnsbåndet blev indført i 1733 og betød, at bønderkarle mellem 4 og 40 år var bundet til det gods, hvor de var født. De kunne ikke flytte uden godsejerens tilladelse.",
+                extraInfo: "Stavnsbåndet blev indført under Christian VI for at sikre, at godsejerne havde tilstrækkelig arbejdskraft, og for at sikre rekruttering til hæren. Bønderne (især bønderkarle) blev dermed næsten stavnsbundne til godset og havde meget begrænsede bevægelsesfrihed og muligheder. Dette var en af de mørkeste perioder i dansk bondehistorie. Stavnsbåndet blev kombineret med hårde arbejdsforhold, store afgifter til godsejerne (landgilde) og ringe juridiske rettigheder. Først i 1788 blev stavnsbåndet ophævet som del af landboreformerne under kronprins Frederik (senere Frederik VI). Reformerne gav bønderne større frihed og mulighed for at eje jord. Ophævelsen af stavnsbåndet og landboreformerne betragtes som et vendepunkt mod et mere retfærdigt samfund."
+            },
+            {
+                id: 32,
+                question: "Hvilken instans har som sin primære opgave at kontrollere offentlige myndigheders sagsbehandling?",
+                options: [
+                    "Etisk Råd",
+                    "Folketingets Ombudsmand",
+                    "Pressenævnet"
+                ],
+                correct: 1,
+                category: "læremateriale",
+                background: "Folketingets Ombudsmand er en uafhængig institution, der skal sikre, at offentlige myndigheder behandler borgerne korrekt. Ombudsmanden kan undersøge klager og tage sager op på eget initiativ.",
+                extraInfo: "Ombudsmandsinstitutionen blev oprettet i 1955 som den første af sin slags i Vesteuropa (Sverige havde en lignende fra 1809). Ombudsmanden vælges af Folketinget og skal være uafhængig af regering og forvaltning. Borgere kan gratis klage til ombudsmanden over offentlige myndigheders afgørelser og sagsbehandling - det gælder kommuner, regioner, statslige institutioner, politi osv. Ombudsmanden kan ikke ændre afgørelser, men kan udtale kritik og komme med anbefalinger. Institutionen er vigtig for at sikre retssikkerhed og god forvaltningsskik. Nuværende ombudsmand er Nauja Bisgaard (fra 2024). Etisk Råd rådgiver om biomedicinske og bioteknologiske spørgsmål. Pressenævnet behandler klager over medierne."
+            },
+            {
+                id: 33,
+                question: "Hvilken international organisation har vedtaget 17 såkaldte verdensmål om for eksempel ligestilling, klima og fattigdom?",
+                options: [
+                    "FN",
+                    "EU",
+                    "WTO"
+                ],
+                correct: 0,
+                category: "læremateriale",
+                background: "FN (De Forenede Nationer) vedtog i 2015 de 17 verdensmål for bæredygtig udvikling (Sustainable Development Goals, SDG). Målene skal nås inden 2030 og omfatter bekæmpelse af fattigdom, sult, ulighed og klimaforandringer.",
+                extraInfo: "De 17 verdensmål blev vedtaget af alle FN's 193 medlemslande i september 2015 som en del af 2030-dagsordenen. Målene dækker sociale, økonomiske og miljømæssige udfordringer: (1) Afskaf fattigdom, (2) Stop sult, (3) Sundhed og trivsel, (4) Kvalitetsuddannelse, (5) Ligestilling mellem kønnene, (6) Rent vand og sanitet, (7) Bæredygtig energi, (8) Anstændige jobs og økonomisk vækst, (9) Industri, innovation og infrastruktur, (10) Mindre ulighed, (11) Bæredygtige byer og lokalsamfund, (12) Ansvarligt forbrug og produktion, (13) Klimaindsats, (14) Livet i havet, (15) Livet på land, (16) Fred, retfærdighed og stærke institutioner, (17) Partnerskaber for handling. Danmark har forpligtet sig til at arbejde for målene både nationalt og internationalt."
+            },
+            {
+                id: 34,
+                question: "Hvilken popgruppe udgav nummeret Barbie Girl i 1990'erne?",
+                options: [
+                    "Whigfield",
+                    "Me & My",
+                    "Aqua"
+                ],
+                correct: 2,
+                category: "læremateriale",
+                background: "Aqua var en dansk-norsk popgruppe, der i 1997 udgav hitsangen 'Barbie Girl'. Sangen blev en global sensation og nåede førstepladsen i mange lande.",
+                extraInfo: "Aqua blev dannet i 1994 og bestod af sangerinden Lene Nystrøm (norsk), sangeren René Dif, keyboardspilleren Søren Rasted og rapperen Claus Norreen. 'Barbie Girl' blev udgivet i maj 1997 og blev et internationalt fænomen med sin catchy melodi og lege tekst. Sangen handlede om Barbie-dukken og blev kontroversiel - producenten Mattel sagsøgte gruppen for varemærkekrænkelse, men tabte sagen. Aqua solgte over 33 millioner plader verden over og havde andre hits som 'Doctor Jones', 'Turn Back Time' og 'Around the World'. Gruppen gik på pause i 2001 men genforenedes siden. Whigfield er kendt for 'Saturday Night' (1994), og Me & My for 'Dub-I-Dub' (1995) - begge danske kunstnere fra samme æra."
+            },
+            {
+                id: 35,
+                question: "Hvordan har dagpengeperioden for arbejdsløse udviklet sig siden 1994?",
+                options: [
+                    "Den er blevet længere",
+                    "Den er uændret",
+                    "Den er blevet kortere"
+                ],
+                correct: 2,
+                category: "læremateriale",
+                background: "Dagpengeperioden for arbejdsløse i Danmark er blevet kortere gennem de seneste årtier. I 1994 kunne man modtage dagpenge i op til 7 år, mens perioden i dag er betydeligt kortere.",
+                extraInfo: "I 1994 var dagpengeperioden op til 7 år (inklusiv aktiveringsperioder). Dette blev gradvist reduceret gennem reformer: I 1996 blev perioden nedsat til 5 år, i 1999 til 4 år, og i 2010 til 2 år. Senest blev dagpengeperioden i 2019 forkortet til 2 år inden for en 3-årig periode. Formålet med forkortelserne har været at tilskynde ledige til hurtigere at komme i arbejde og reducere de offentlige udgifter. Kritikere mener, at kortere dagpengeperioder rammer især langtidsledige hårdt. Systemet er en del af den danske 'flexicurity'-model, der kombinerer fleksibilitet for arbejdsgivere (let at hyre og fyre) med sikkerhed for arbejdstagere (dagpenge og uddannelse). Reformerne har været politisk omstridte, især under og efter finanskrisen 2008."
+            },
+            {
+                id: 36,
+                question: "Hvilken dansk cykelrytter vandt Tour de France i 2022?",
+                options: [
+                    "Magnus Cort",
+                    "Mads Pedersen",
+                    "Jonas Vingegaard"
+                ],
+                correct: 2,
+                category: "aktuel",
+                background: "Jonas Vingegaard fra Jumbo-Visma vandt Tour de France i juli 2022. Det var første gang en dansker vandt Tour de France siden Bjarne Riis i 1996.",
+                extraInfo: "Jonas Vingegaard (født 1996) vandt Tour de France 2022 med en overbevisende præstation. Han tog den gule førertrøje fra Tadej Pogačar (som havde vundet i 2020 og 2021) på bjergetapen til Col du Granon. Vingegaard dominerede efterfølgende i bjergene og vandt løbet med 2 minutter og 43 sekunder. Sejren var historisk - kun to danskere havde tidligere vundet Tour de France: Bjarne Riis i 1996 (senere diskvalificeret for doping) og posthumt anerkendt, var der ingen danske vindere siden. Vingegaard vandt igen i 2023, hvilket cementerede hans status som en af verdens bedste cykelryttere. Magnus Cort og Mads Pedersen er også succesfulde danske cykelryttere, men har ikke vundet Tour de France."
+            },
+            {
+                id: 37,
+                question: "Hvilken tidligere minister stiftede partiet Danmarksdemokraterne i juni 2022?",
+                options: [
+                    "Inger Støjberg",
+                    "Sophie Løhde",
+                    "Søren Gade"
+                ],
+                correct: 0,
+                category: "aktuel",
+                background: "Inger Støjberg, tidligere medlem af Venstre og tidligere udlændinge- og integrationsminister, stiftede partiet Danmarksdemokraterne den 11. juni 2022.",
+                extraInfo: "Inger Støjberg var Venstres næstformand og minister i flere VK-regeringer. I 2021 blev hun idømt 60 dages ubetinget fængsel i Rigsretten for ulovligt at have adskilt asylpar i 2016 som minister. Hun blev ekskluderet fra Venstre og sad som løsgænger i Folketinget. I juni 2022 stiftede hun Danmarksdemokraterne med fokus på stram udlændingepolitik, landdistriktspolitik og kritik af 'politisk korrekthed'. Ved folketingsvalget 1. november 2022 fik partiet 8,1% af stemmerne og 14 mandater - et stærkt resultat for et nyt parti. Partiet tog stemmer fra især Dansk Folkeparti og Venstre. Støjberg blev partiets formand og én af Folketingets mest omtalte politikere. Sophie Løhde og Søren Gade er Venstre-politikere, men har ikke stiftet nye partier."
+            },
+            {
+                id: 38,
+                question: "I hvilket farvand skete der tæt på Danmarks kyst store udslip af gas fra gasledningerne Nord Stream 1 og Nord Stream 2 i september?",
+                options: [
+                    "Nordsøen",
+                    "Østersøen",
+                    "Kattegat"
+                ],
+                correct: 1,
+                category: "aktuel",
+                background: "I september 2022 blev Nord Stream 1 og Nord Stream 2 gasledningerne beskadiget i Østersøen nær den danske ø Bornholm, hvilket førte til store gaslækager.",
+                extraInfo: "Den 26. september 2022 opdagedes store gaslækager fra fire punkter på Nord Stream-gasledningerne i dansk og svensk farvand i Østersøen nær Bornholm. Ledningerne transporterede russisk naturgas til Tyskland. Efterforskninger viste, at lækagerne skyldtes sabotage - kraftige eksplosioner havde beskadiget rørene. Hændelsen skete under den russiske invasion af Ukraine og energikrisen i Europa. Hvem der stod bag sabotagen blev aldrig endeligt fastlagt, men der var mistanke om statslig involvering. Gaslækagerne var miljømæssigt skadelige og en sikkerhedsrisiko. Hændelsen understregede sårbarheden af kritisk infrastruktur og de geopolitiske spændinger i Østersøregionen. Danmark og Sverige gennemførte omfattende efterforskninger, og området blev afspærret."
+            },
+            {
+                id: 39,
+                question: "Hvor høj var valgdeltagelsen ved folketingsvalget i november 2022?",
+                options: [
+                    "Cirka 45 procent",
+                    "Cirka 65 procent",
+                    "Cirka 85 procent"
+                ],
+                correct: 2,
+                category: "aktuel",
+                background: "Ved folketingsvalget den 1. november 2022 var valgdeltagelsen cirka 84,2%. Dette er en høj valgdeltagelse, der afspejler danskernes engagement i demokratiet.",
+                extraInfo: "Folketingsvalget blev afholdt 1. november 2022 efter at statsminister Mette Frederiksen udskrev valg. Valgdeltagelsen på 84,2% var lidt lavere end valget i 2019 (84,6%) men stadig høj sammenlignet med mange andre lande. Socialdemokratiet blev størst med 27,5% af stemmerne og 50 mandater. Venstres nye formand Jakob Ellemann-Jensen fik 13,3%. Danmarksdemokraterne fik som nyt parti 8,1%. Moderaterne, også nyt parti stiftet af Lars Løkke Rasmussen, fik 9,3%. Efter lange forhandlinger dannede Mette Frederiksen en SVM-regering (Socialdemokratiet, Venstre og Moderaterne) i december 2022 - en historisk regering på tværs af blå og rød blok. Den høje valgdeltagelse viser danskernes demokratiske engagement og tillid til systemet."
+            },
+            {
+                id: 40,
+                question: "Hvor skete der et skudangreb den 3. juli 2022?",
+                options: [
+                    "I shoppingcenteret Fields",
+                    "I Københavns Lufthavn",
+                    "På Hotel Bella Sky"
+                ],
+                correct: 0,
+                category: "aktuel",
+                background: "Den 3. juli 2022 skete der et tragisk skudangreb i shoppingcenteret Fields på Amager i København. Tre mennesker blev dræbt og flere såret.",
+                extraInfo: "Om eftermiddagen søndag den 3. juli 2022 affyrede en 22-årig mand skud i Fields shopping center. Angrebet resulterede i tre dødsfald og flere sårede. Gerningsmanden blev anholdt kort efter. Det var et af de værste masseskuderier i Danmarks historie. Angrebet chokerede nationen og førte til national sorg. Der blev holdt mindehøjtideligheder for ofrene. Gerningsmanden var psykisk syg og havde haft kontakt med psykiatrien. Sagen rejste debat om psykiatri, våbenlovgivning og sikkerhed. Mange danskere lagde blomster ved Fields som udtryk for medfølelse. Tragedie mindede om vigtigheden af at tage psykisk sygdom alvorligt og sikre behandling. Angrebet påvirkede diskussionen om tryghed i det offentlige rum."
+            },
+            {
+                id: 41,
+                question: "Kan man ifølge dansk lov blive straffet med fængsel, hvis man ulovligt tvinger nogen til en religiøs vielse?",
+                options: [
+                    "Ja",
+                    "Nej"
+                ],
+                correct: 0,
+                category: "værdier",
+                background: "Det er ulovligt at tvinge nogen til at indgå ægteskab i Danmark, herunder religiøs vielse. Tvangsægteskaber er strafbare med fængsel i op til fire år.",
+                extraInfo: "Ifølge straffeloven § 260a er det strafbart at tvinge nogen til at indgå ægteskab eller et ægteskabslignende forhold. Dette omfatter både borgerlige og religiøse vielser. Straffen kan være fængsel i op til fire år. Loven beskytter både voksne og børn mod tvangsægteskaber. Tvangsægteskab er en krænkelse af den personlige frihed og retten til selv at vælge sin partner. Danmark har en række tiltag for at bekæmpe tvangsægteskaber, herunder lovgivning, forebyggelse og støtte til ofre. Det er også ulovligt at medvirke til tvangsægteskaber, for eksempel ved at arrangere dem eller presse unge. Religiøse vielser uden borgerlig gyldighed er stadig omfattet af forbuddet, da de udgør psykologisk og socialt pres. Beskyttelsen af individets ret til frit at vælge ægtefælle er en dansk kerneværdi."
+            },
+            {
+                id: 42,
+                question: "Er det ifølge dansk lov lovligt at have samleje med en person under 15 år, hvis personen har givet samtykke til samlejet?",
+                options: [
+                    "Ja",
+                    "Nej"
+                ],
+                correct: 1,
+                category: "værdier",
+                background: "Den seksuelle lavalder i Danmark er 15 år. Dette betyder, at det er ulovligt for en voksen at have seksuel omgang med en person under 15 år, uanset om den unge samtykker.",
+                extraInfo: "Den seksuelle lavalder på 15 år har været gældende i Danmark siden 1930. Loven beskytter børn og unge mod seksuelle overgreb fra voksne. Det er strafbart at have samleje eller anden seksuel omgang med en person under 15 år, selvom den unge samtykker. Straffen kan være fængsel i op til otte år, afhængigt af sagens alvor. Der er dog undtagelser: hvis begge parter er tæt på i alder (f.eks. en 14-årig og en 15-årig), vil det typisk ikke forfølges. Lavere end 15 år beskyttes ekstra strengt - samleje med børn under 12 år straffes hårdere. Lovgivningen balancerer beskyttelse af børn med respekt for unges seksuelle udviklingsproces. Danmark har også love mod grooming (online manipulation af børn) og deling af børnepornografi."
+            },
+            {
+                id: 43,
+                question: "Er det ifølge dansk lov tilladt at slå sin ægtefælle?",
+                options: [
+                    "Ja",
+                    "Nej"
+                ],
+                correct: 1,
+                category: "værdier",
+                background: "Det er ulovligt at slå sin ægtefælle i Danmark. Vold i hjemmet er strafbart efter dansk lov, uanset om det sker mellem ægtefæller eller andre familiemedlemmer.",
+                extraInfo: "Dansk lov forbyder alle former for vold, herunder vold i hjemmet. Straffeloven § 244 om vold gælder også inden for ægteskab og parforhold. Vold i nære relationer er et særligt alvorligt problem, fordi offeret ofte er afhængig af og bor sammen med gerningsmanden. Danmark har styrket indsatsen mod vold i hjemmet gennem årene med krisecentre, hotlines og uddannelse af politi og socialrådgivere. Både fysisk og psykisk vold er uacceptabel. Loven beskytter både mænd og kvinder, selvom kvinder statistisk set er ofre hyppigst. Der er ingen undtagelser - ægteskabet giver ikke ret til at udøve vold. Danmark arbejder for ligestilling og respekt i alle relationer. Vold i hjemmet er en krænkelse af grundlæggende menneskerettigheder og modsiger danske værdier om respekt, ligestilling og menneskelig værdighed."
+            },
+            {
+                id: 44,
+                question: "Er det muligt for en person over 18 år at få et CPR-nr., der svarer til et andet køn (skifte juridisk køn)?",
+                options: [
+                    "Ja",
+                    "Nej"
+                ],
+                correct: 0,
+                category: "værdier",
+                background: "Siden 2014 har det været muligt for personer over 18 år i Danmark at skifte juridisk køn ved at ansøge om ændring af CPR-nummer. Dette kræver ikke længere lægelige indgreb eller diagnoser.",
+                extraInfo: "I 2014 blev Danmark et af de første lande i verden til at indføre juridisk kønsskifte baseret på selvbestemmelse. En person over 18 år kan ansøge om at få ændret sit CPR-nummer til det modsatte køn. Efter en reflektionsperiode på seks måneder kan ændringen gennemføres. Der kræves ingen lægelige behandlinger, operationer eller psykiatriske diagnoser. Reformen var et skridt mod større anerkendelse af transkønnedes rettigheder og selvbestemmelse. CPR-nummeret i Danmark indeholder information om køn - ulige slutciffer for mænd, lige for kvinder. Loven har været til debat - nogle mener, den er for liberal, andre at den er vigtig for transpersoners rettigheder. Danmark har også gjort det muligt for personer at vælge kønsneutralt marker 'X' i pas fra 2014."
+            },
+            {
+                id: 45,
+                question: "Kan man ifølge dansk lov kræve, at svømmehaller har separate åbningstider for kvinder og mænd?",
+                options: [
+                    "Ja",
+                    "Nej"
+                ],
+                correct: 1,
+                category: "værdier",
+                background: "Offentlige svømmehaller i Danmark kan ikke pålægges at have separate åbningstider for kvinder og mænd. Ligestillingsloven forbyder kønsdiskrimination, og offentlige faciliteter skal være tilgængelige for alle.",
+                extraInfo: "Dansk lov bygger på princippet om ligestilling mellem kønnene. Ligestillingsloven forbyder forskelsbehandling på grund af køn i adgangen til og levering af varer og tjenesteydelser. Dette betyder, at offentlige svømmehaller ikke kan kræves at have kønsopdelte svømmetider, da det ville være diskrimination. Enkelte private faciliteter kan muligvis tilbyde separate tider frivilligt, men offentlige institutioner må ikke. Danmark prioriterer ligestilling og lige adgang for alle borgere. Dette kan være i konflikt med nogle religiøse eller kulturelle traditioner, men dansk lov går forud. Princippet afspejler danske værdier om ligestilling, individuel frihed og lige rettigheder uanset køn. Diskussionen om kønsadskillelse i offentlige rum har været omdiskuteret, men loven er klar: offentlige institutioner skal være tilgængelige for alle på lige vilkår."
+            }
+        ];
+
+        function TestApp() {
+            const [answers, setAnswers] = useState({});
+            const [showResults, setShowResults] = useState(false);
+            const [expandedInfo, setExpandedInfo] = useState({});
+
+            const handleAnswerSelect = (questionId, optionIndex) => {
+                if (showResults) return;
+                setAnswers(prev => ({
+                    ...prev,
+                    [questionId]: optionIndex
+                }));
+            };
+
+            const toggleExtraInfo = (questionId) => {
+                setExpandedInfo(prev => ({
+                    ...prev,
+                    [questionId]: !prev[questionId]
+                }));
+            };
+
+            const calculateScore = () => {
+                let correct = 0;
+                let valuesCorrect = 0;
+
+                questions.forEach(q => {
+                    if (answers[q.id] === q.correct) {
+                        correct++;
+                        if (q.category === "værdier") {
+                            valuesCorrect++;
+                        }
+                    }
+                });
+
+                return { correct, valuesCorrect };
+            };
+
+            const handleSubmit = () => {
+                if (Object.keys(answers).length === questions.length) {
+                    setShowResults(true);
+                    window.scrollTo(0, 0);
+                }
+            };
+
+            const resetTest = () => {
+                setAnswers({});
+                setShowResults(false);
+                setExpandedInfo({});
+                window.scrollTo(0, 0);
+            };
+
+            const { correct, valuesCorrect } = showResults ? calculateScore() : { correct: 0, valuesCorrect: 0 };
+            const passed = correct >= 36 && valuesCorrect >= 4;
+            const answeredCount = Object.keys(answers).length;
+
+            return (
+                <div className="min-h-screen bg-gray-50 py-8 px-4">
+                    <div className="max-w-4xl mx-auto">
+                        {/* Header */}
+                        <div className="bg-white rounded-lg shadow-md p-6 mb-6">
+                            <h1 className="text-3xl font-bold text-gray-900 mb-2">Indfødsretsprøven</h1>
+                            <p className="text-gray-600">November 2022 (Vinter)</p>
+
+                            {!showResults && (
+                                <div className="mt-4 bg-blue-50 border-l-4 border-blue-500 p-4">
+                                    <p className="text-sm text-blue-900">
+                                        <strong>Fremskridt:</strong> {answeredCount} / 45 spørgsmål besvaret
+                                    </p>
+                                </div>
+                            )}
+                        </div>
+
+                        {/* Results Summary */}
+                        {showResults && (
+                            <div className="bg-white rounded-lg shadow-md p-6 mb-6">
+                                <h2 className="text-2xl font-bold mb-4">Dine resultater</h2>
+
+                                <div className={`p-6 rounded-lg ${passed ? 'bg-green-50 border-2 border-green-500' : 'bg-red-50 border-2 border-red-500'}`}>
+                                    <div className="text-center mb-4">
+                                        <div className="text-4xl font-bold mb-2">
+                                            {correct} / 45
+                                        </div>
+                                        <div className="text-xl font-semibold">
+                                            {passed ? '✓ BESTÅET' : '✗ IKKE BESTÅET'}
+                                        </div>
+                                    </div>
+
+                                    <div className="grid md:grid-cols-2 gap-4 text-sm">
+                                        <div className="bg-white p-3 rounded">
+                                            <strong>Totalscore:</strong> {correct} / 45
+                                            <span className={correct >= 36 ? 'text-green-600' : 'text-red-600'}>
+                                                {correct >= 36 ? ' ✓' : ' ✗'}
+                                            </span>
+                                        </div>
+                                        <div className="bg-white p-3 rounded">
+                                            <strong>Værdispørgsmål:</strong> {valuesCorrect} / 5
+                                            <span className={valuesCorrect >= 4 ? 'text-green-600' : 'text-red-600'}>
+                                                {valuesCorrect >= 4 ? ' ✓' : ' ✗'}
+                                            </span>
+                                        </div>
+                                    </div>
+
+                                    <div className="mt-4 text-sm text-gray-700">
+                                        <p><strong>Krav for at bestå:</strong></p>
+                                        <ul className="list-disc list-inside mt-2">
+                                            <li>Minimum 36 ud af 45 spørgsmål korrekte</li>
+                                            <li>Minimum 4 ud af 5 værdispørgsmål korrekte</li>
+                                        </ul>
+                                    </div>
+                                </div>
+
+                                <button
+                                    onClick={resetTest}
+                                    className="mt-6 w-full bg-indigo-600 hover:bg-indigo-700 text-white font-semibold py-3 px-6 rounded-lg transition duration-200"
+                                >
+                                    Tag testen igen
+                                </button>
+                            </div>
+                        )}
+
+                        {/* Questions */}
+                        <div className="space-y-6">
+                            {questions.map((q) => {
+                                const isAnswered = answers[q.id] !== undefined;
+                                const isCorrect = answers[q.id] === q.correct;
+                                const isExpanded = expandedInfo[q.id];
+
+                                return (
+                                    <div key={q.id} className="bg-white rounded-lg shadow-md p-6">
+                                        {/* Question Header */}
+                                        <div className="flex items-start mb-4">
+                                            <span className="flex-shrink-0 w-8 h-8 bg-indigo-600 text-white rounded-full flex items-center justify-center font-semibold mr-3">
+                                                {q.id}
+                                            </span>
+                                            <div className="flex-grow">
+                                                <p className="text-gray-900 font-medium">{q.question}</p>
+                                                <span className="inline-block mt-2 px-2 py-1 text-xs font-semibold rounded"
+                                                      style={{
+                                                          backgroundColor: q.category === 'værdier' ? '#fef3c7' :
+                                                                         q.category === 'aktuel' ? '#dbeafe' : '#e5e7eb',
+                                                          color: q.category === 'værdier' ? '#92400e' :
+                                                                q.category === 'aktuel' ? '#1e40af' : '#1f2937'
+                                                      }}>
+                                                    {q.category === 'værdier' ? 'Værdispørgsmål' :
+                                                     q.category === 'aktuel' ? 'Aktuelt spørgsmål' : 'Læremateriale'}
+                                                </span>
+                                            </div>
+                                        </div>
+
+                                        {/* Options */}
+                                        <div className="space-y-2 ml-11">
+                                            {q.options.map((option, index) => {
+                                                const isSelected = answers[q.id] === index;
+                                                const isCorrectOption = index === q.correct;
+
+                                                let bgColor = 'bg-gray-50 hover:bg-gray-100';
+                                                let borderColor = 'border-gray-200';
+                                                let textColor = 'text-gray-900';
+
+                                                if (showResults) {
+                                                    if (isCorrectOption) {
+                                                        bgColor = 'bg-green-50';
+                                                        borderColor = 'border-green-500';
+                                                        textColor = 'text-green-900';
+                                                    } else if (isSelected && !isCorrect) {
+                                                        bgColor = 'bg-red-50';
+                                                        borderColor = 'border-red-500';
+                                                        textColor = 'text-red-900';
+                                                    }
+                                                } else if (isSelected) {
+                                                    bgColor = 'bg-blue-50';
+                                                    borderColor = 'border-blue-500';
+                                                }
+
+                                                return (
+                                                    <button
+                                                        key={index}
+                                                        onClick={() => handleAnswerSelect(q.id, index)}
+                                                        disabled={showResults}
+                                                        className={`w-full text-left p-4 rounded-lg border-2 transition duration-200 ${bgColor} ${borderColor} ${textColor} ${!showResults ? 'cursor-pointer' : 'cursor-default'}`}
+                                                    >
+                                                        <div className="flex items-center">
+                                                            <span className="font-semibold mr-3">{String.fromCharCode(65 + index)}:</span>
+                                                            <span>{option}</span>
+                                                            {showResults && isCorrectOption && (
+                                                                <span className="ml-auto text-green-600 font-bold">✓ Korrekt</span>
+                                                            )}
+                                                            {showResults && isSelected && !isCorrect && (
+                                                                <span className="ml-auto text-red-600 font-bold">✗ Dit svar</span>
+                                                            )}
+                                                        </div>
+                                                    </button>
+                                                );
+                                            })}
+                                        </div>
+
+                                        {/* Background Information (shown in results) */}
+                                        {showResults && (
+                                            <div className="ml-11 mt-4">
+                                                <div className="bg-blue-50 border-l-4 border-blue-500 p-4 rounded">
+                                                    <p className="text-sm text-gray-800">{q.background}</p>
+                                                </div>
+
+                                                {/* Expandable Extra Info */}
+                                                <div className="mt-3">
+                                                    <button
+                                                        onClick={() => toggleExtraInfo(q.id)}
+                                                        className="w-full text-left px-4 py-2 bg-indigo-100 hover:bg-indigo-200 rounded-lg transition duration-200 flex items-center justify-between"
+                                                    >
+                                                        <span className="text-sm font-semibold text-indigo-900">
+                                                            {isExpanded ? 'Skjul yderligere information' : 'Vis yderligere information'}
+                                                        </span>
+                                                        <svg
+                                                            className={`w-5 h-5 text-indigo-600 transform transition-transform duration-200 ${isExpanded ? 'rotate-180' : ''}`}
+                                                            fill="none"
+                                                            stroke="currentColor"
+                                                            viewBox="0 0 24 24"
+                                                        >
+                                                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
+                                                        </svg>
+                                                    </button>
+
+                                                    {isExpanded && (
+                                                        <div className="mt-2 bg-indigo-50 border-l-4 border-indigo-500 p-4 rounded animate-fadeIn">
+                                                            <p className="text-sm text-indigo-900 whitespace-pre-line">{q.extraInfo}</p>
+                                                        </div>
+                                                    )}
+                                                </div>
+                                            </div>
+                                        )}
+                                    </div>
+                                );
+                            })}
+                        </div>
+
+                        {/* Submit Button */}
+                        {!showResults && (
+                            <div className="mt-8 bg-white rounded-lg shadow-md p-6">
+                                <button
+                                    onClick={handleSubmit}
+                                    disabled={answeredCount < questions.length}
+                                    className={`w-full py-4 px-6 rounded-lg font-semibold text-lg transition duration-200 ${
+                                        answeredCount === questions.length
+                                            ? 'bg-green-600 hover:bg-green-700 text-white cursor-pointer'
+                                            : 'bg-gray-300 text-gray-500 cursor-not-allowed'
+                                    }`}
+                                >
+                                    {answeredCount === questions.length
+                                        ? 'Indsend svar'
+                                        : `Besvar alle spørgsmål (${answeredCount}/45)`
+                                    }
+                                </button>
+                            </div>
+                        )}
+                    </div>
+
+                    <style>{`
+                        @keyframes fadeIn {
+                            from {
+                                opacity: 0;
+                                transform: translateY(-10px);
+                            }
+                            to {
+                                opacity: 1;
+                                transform: translateY(0);
+                            }
+                        }
+                        .animate-fadeIn {
+                            animation: fadeIn 0.3s ease-out;
+                        }
+                    `}</style>
+                </div>
+            );
+        }
+
+        const root = ReactDOM.createRoot(document.getElementById('root'));
+        root.render(<TestApp />);
+    </script>
+</body>
+</html>

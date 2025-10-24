@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Indfødsretsprøven - Juni 2021</title>
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fadeIn {
+            animation: fadeIn 0.3s ease-in-out;
+        }
+    </style>
+</head>
+<body>
+    <div id="root"></div>
+    <script type="text/babel">
+        const { useState } = React;
+
+        const questions = [
+            {
+                id: 1,
+                question: "Hvilket land var Danmark i union med indtil 1814?",
+                options: ["Sverige", "Estland", "Norge"],
+                correct: 2,
+                category: "læremateriale",
+                background: "Danmark var i union med Norge fra 1380 til 1814. Unionen opstod gennem Kalmarunionen og fortsatte som Danmark-Norge efter Sveriges udtrædelse. Unionen endte som følge af Danmarks nederlag i Napoleonskrigene.",
+                extraInfo: "Danmark-Norge unionen var et personalunion, hvor de to lande delte konge men havde separate lovgivninger og institutioner. Unionen blev formelt etableret i 1380, da den norske kong Haakon VI døde, og den norske krone gik til hans søn Oluf II, der allerede var dansk konge. Gennem århundrederne blev unionen gradvis mere integreret med København som fælles hovedstad. Under Napoleonskrigene støttede Danmark-Norge Frankrig, hvilket førte til britisk bombardement af København i 1807 og tabet af flåden. Efter Napoleons nederlag blev Danmark-Norge tvunget til at afstå Norge til Sverige i Kiel-freden i januar 1814. Dette var en af de største territoriale tab i dansk historie og markerede enden på Danmarks position som nordisk stormagt."
+            },
+            {
+                id: 2,
+                question: "Hvilket år ophørte den danske regerings samarbejdspolitik med den tyske besættelsesmagt under 2. Verdenskrig?",
+                options: ["1941", "1943", "1945"],
+                correct: 1,
+                category: "læremateriale",
+                background: "Samarbejdspolitikken ophørte i august 1943 efter stigende modstand og strejker. Regeringen trådte tilbage den 29. august, og tyskerne indførte militær undtagelsestilstand.",
+                extraInfo: "Fra besættelsen den 9. april 1940 til august 1943 førte den danske regering en samarbejdspolitik med den tyske besættelsesmagt. Målet var at begrænse tyskernes indgreb i dansk suverænitet og beskytte befolkningen. Politikken var kontroversiel, men blev set som nødvendig af mange. I løbet af 1943 voksede modstandsbevægelsen, og der udbrød folkestrejker i august. Den 28. august stillede tyskerne et ultimatum med krav om bl.a. dødsstraf for sabotage og forbud mod strejker. Regeringen afviste ultimatumet og gik af den 29. august. Tyskerne overtog kontrollen, og Danmark kom under direkte tysk militærstyre. Dette markerede begyndelsen på en hårdere besættelsesperiode med øget modstandskamp, men også deportation af danske jøder i oktober 1943 (de fleste blev dog reddet til Sverige)."
+            },
+            {
+                id: 3,
+                question: "Hvilket parti var Poul Schlüter formand for, da han var statsminister i perioden 1982-1993?",
+                options: ["Venstre", "Socialdemokratiet", "Det Konservative Folkeparti"],
+                correct: 2,
+                category: "læremateriale",
+                background: "Poul Schlüter var formand for Det Konservative Folkeparti og blev Danmarks første konservative statsminister i det 20. århundrede. Han ledte fire borgerlige regeringer fra 1982 til 1993.",
+                extraInfo: "Poul Schlüter (1929-2021) blev statsminister efter valget i 1982, hvor den borgerlige blok vandt efter mange års socialdemokratisk styre. Hans første regering blev kaldet 'firebladkløveren' (Konservative, Venstre, Centrum-Demokraterne og Kristeligt Folkeparti). Schlüter-regeringen gennemførte økonomiske reformer og stramninger, herunder kartoffelkuren i 1986, der skulle begrænse forbruget. Han førte Danmark gennem Maastricht-traktaten om EU, selvom danskerne først stemte nej i 1992 og ja med forbehold i 1993. Schlüter måtte gå af i januar 1993 som følge af Tamilsagen, hvor det blev afsløret, at Justitsministeriet ulovligt havde nægtet tamilske flygtninge familiesammenføring. Dette var første gang en dansk statsminister blev tvunget til at træde tilbage på grund af en skandale. Han forblev respekteret som politiker trods skandalen."
+            },
+            {
+                id: 4,
+                question: "Hvordan fejrer man traditionelt sankthans i Danmark?",
+                options: ["Man samles om aftenen og tænder bål", "Man holder fest og giver hinanden gaver", "Man klæder sig ud og slår katten af tønden"],
+                correct: 0,
+                category: "læremateriale",
+                background: "Sankthansaften fejres den 23. juni med bål, hvor man traditionelt brænder en heks af for at drive det onde væk. Det er en midsommertradition, der markerer den længste dag på året.",
+                extraInfo: "Sankthansaften (den 23. juni) er en af de mest populære danske traditioner og fejres over hele landet. Navnet kommer fra Johannes Døberen (Sankta Johannes), hvis fødselsdag fejres den 24. juni. Traditionen stammer fra før-kristne midsommerfester, hvor man fejrede sommersolhverv med lys og ild for at drive onde ånder væk. Den moderne danske tradition indebærer at samles ved strande, parker eller i haver, hvor man tænder store bål. På bålet brænder man ofte en heks-figur af halm og tøj, mens man synger traditionelle sange som 'Vi elsker vort land' og 'Midsommervise' af Holger Drachmann. Traditionen med at brænde heksen kom i 1920'erne og symboliserer at jage det onde til Bloksbjerg i Tyskland. Sankthans er ikke en officiel helligdag, men en folkelig festdag."
+            },
+            {
+                id: 5,
+                question: "Er det et krav, at man som dansk statsborger skal være medlem af folkekirken?",
+                options: ["Ja", "Nej"],
+                correct: 1,
+                category: "læremateriale",
+                background: "Nej, der er religionsfrihed i Danmark, og man kan frit vælge sin religion eller ingen religion. Medlemskab af folkekirken er frivilligt, selvom cirka 75% af danskere er medlemmer.",
+                extraInfo: "Danmark har religionsfrihed sikret i grundloven § 67, der fastslår at 'Borgerne har ret til at forene sig i samfund for at dyrke Gud på den måde, der stemmer med deres overbevisning'. Den evangelisk-lutherske folkekirke er stadig statskirke og nævnt i grundlovens § 4, men ingen tvinges til medlemskab. Medlemskab er fuldstændig frivilligt, og man kan frit melde sig ind eller ud. Medlemmer betaler kirkeskat (cirka 0,5-1,5% af indkomsten afhængigt af kommune), som finansierer folkekirkens drift. Ikke-medlemmer betaler ikke kirkeskat. Man kan være dansk statsborger uden at tro på nogen religion overhovedet eller tilhøre enhver anden religion - islam, buddhisme, judaisme, hinduisme osv. Danmarks samfund er sekulært, og stat og religion er adskilt i praksis, selv om folkekirken har en særstatus. Denne religionsfrihed er en grundlæggende demokratisk ret."
+            },
+            {
+                id: 6,
+                question: "Hvem vedtager et lovforslag?",
+                options: ["Regeringen", "Folketinget"],
+                correct: 1,
+                category: "læremateriale",
+                background: "Folketinget er den lovgivende magt i Danmark. Lovforslag skal vedtages af et flertal i Folketinget gennem tre behandlinger, før de kan blive til love.",
+                extraInfo: "Det er Folketinget - Danmarks parlament - der vedtager love. Dette er et grundlæggende princip i demokratiet kaldet magtadskillelsen: Folketinget laver love (lovgivende magt), regeringen udfører dem (udøvende magt), og domstolene tolker dem (dømmende magt). Lovforslag kan fremsættes af regeringen eller af folketingsmedlemmer. Et lovforslag skal gennem tre behandlinger i Folketinget. Ved 1. behandling debatteres forslagets principper. Mellem 1. og 2. behandling undersøger et udvalg forslaget grundigt. Ved 2. behandling debatteres detaljerne og eventuelle ændringsforslag. Ved 3. behandling stemmer Folketinget endelig om lovforslaget. Vedtages det af et flertal, sendes det til kongelig stadfæstelse, hvorefter det bliver til gældende lov. Dette system sikrer grundig behandling og demokratisk kontrol med lovgivningen."
+            },
+            {
+                id: 7,
+                question: "Hvor ofte afholdes der kommunalvalg?",
+                options: ["Hvert 3. år", "Hvert 4. år", "Hvert 5. år"],
+                correct: 1,
+                category: "læremateriale",
+                background: "Kommunalvalg afholdes hvert fjerde år i Danmark, altid i november måned. Næste kommunalvalg efter 2021 vil være i november 2025.",
+                extraInfo: "Kommunalvalg afholdes hvert fjerde år i Danmark for at vælge medlemmer til kommunalbestyrelser og regionsråd. Valget foregår altid på en tirsdag i november, oftest den tredje tirsdag. Alle danske statsborgere over 18 år, der bor i kommunen, har stemmeret. Også udlændinge, der har boet lovligt i Danmark i mindst 3 år, har stemmeret ved kommunalvalg (men ikke ved folketingsvalg). Ved kommunalvalget vælges kommunalbestyrelser, der består af 9-31 medlemmer afhængigt af kommunens størrelse. Kommunalbestyrelsen vælger blandt sine medlemmer en borgmester. Kommunerne har stor indflydelse på danskernes hverdag, da de har ansvaret for folkeskoler, daginstitutioner, ældrepleje, sociale ydelser, kultur, miljø og meget mere. Valgdeltagelsen ved kommunalvalg er typisk 5-10 procentpoint lavere end ved folketingsvalg."
+            },
+            {
+                id: 8,
+                question: "Hvilken historisk begivenhed fandt sted i 1864?",
+                options: ["Danmark tabte Den 2. Slesvigske Krig", "Kongen underskrev Danmarks Riges Grundlov", "Briterne bombarderede København"],
+                correct: 0,
+                category: "læremateriale",
+                background: "I 1864 tabte Danmark Den Anden Slesvigske Krig mod Preussen og Østrig. Danmark mistede hertugdømmerne Slesvig, Holsten og Lauenburg, hvilket var et katastrofalt tab på cirka 40% af landets areal og befolkning.",
+                extraInfo: "Den 2. Slesvigske Krig i 1864 var en national katastrofe for Danmark. Krigen udsprang af konflikten om hertugdømmerne Slesvig og Holsten, hvor der boede både dansk- og tysksindede. Danmark havde indlemmet Slesvig i kongeriget med Novemberforfatningen i 1863, hvilket Preussen og Østrig betragtede som brud på internationale aftaler. De to stormagter angreb Danmark i februar 1864. Den danske hær kæmpede tappert, især ved Dybbøl, men var militært underlegen. Efter danske nederlag måtte Danmark i Wienerfreden i oktober 1864 afstå Slesvig, Holsten og Lauenburg. Dette betød tab af cirka 40% af landets areal og befolkning. Katastrofen blev et nationalt traume og førte til mottoet 'Hvad udad tabes, skal indad vindes', der inspirerede til indenrigspolitiske reformer og kulturelt opsving i de følgende årtier."
+            },
+            {
+                id: 9,
+                question: "Kan et ægtepar ifølge dansk lov blive skilt, selvom den ene part ikke ønsker det?",
+                options: ["Ja", "Nej"],
+                correct: 0,
+                category: "læremateriale",
+                background: "Ja, i Danmark kan man blive skilt, selvom den anden part ikke ønsker det. Efter en separationsperiode på 6 måneder kan man få skilsmisse, selv hvis ægtefællen modsætter sig det.",
+                extraInfo: "Dansk ægteskabslovgivning bygger på princippet om, at ingen skal tvinges til at forblive gift mod sin vilje. Der er to måder at blive skilt på: 1) Hvis begge parter er enige, kan de få skilsmisse med det samme uden separation. 2) Hvis den ene part ikke ønsker skilsmisse, skal parret først have bevilling til separation i 6 måneder, hvorefter den part, der ønsker skilsmisse, kan få det efter separationsperiodens udløb - uanset den anden parts holdning. Dette sikrer individets frihed til at forlade et ægteskab. Ved separation og skilsmisse skal der tages stilling til børn (forældremyndighed, samvær), bolig, økonomi og formue. Systemet afspejler værdier om individuel frihed og ligestilling - ingen skal holdes fast i et forhold mod sin vilje. Dette står i kontrast til lande, hvor skilsmisse kræver begge parters samtykke eller kan nægtes."
+            },
+            {
+                id: 10,
+                question: "Inden for hvilket område fik Niels Bohr Nobelprisen i 1922?",
+                options: ["Medicin", "Fysik", "Litteratur"],
+                correct: 1,
+                category: "læremateriale",
+                background: "Niels Bohr (1885-1962) fik Nobelprisen i fysik i 1922 for sine bidrag til forståelsen af atomets struktur og kvantemekanik. Han er en af de mest betydningsfulde videnskabsmænd i historie.",
+                extraInfo: "Niels Bohr var en dansk fysiker, der revolutionerede vores forståelse af atomfysik. Han fik Nobelprisen i fysik i 1922 for sin atommodel fra 1913, der beskrev hvordan elektroner kredser om atomkernen i bestemte baner med faste energiniveauer. Denne model var et gennembrud i kvantemekanikken. Bohr grundlagde i 1921 Niels Bohr Institutet ved Københavns Universitet, som blev et verdenscentrum for fysik. Mange nobelpristagere arbejdede her. Under 2. Verdenskrig flygtede Bohr til Sverige og senere USA, hvor han rådgav om udviklingen af atombomben i Manhattan-projektet, selvom han senere blev en stærk fortaler for fredelig brug af atomenergi og nedrustning. Efter krigen vendte han tilbage til Danmark. Bohr anses som Danmarks største videnskabsmand nogensinde, og niels bohr-instituttet er fortsat et førende forskningscenter."
+            },
+            {
+                id: 11,
+                question: "Hvor stor en del af Danmark er i dag opdyrket landbrugsland?",
+                options: ["Næsten 1/6", "Næsten 1/3", "Næsten 2/3"],
+                correct: 2,
+                category: "læremateriale",
+                background: "Cirka 60-65% af Danmarks areal er opdyrket landbrugsland. Danmark har en af de højeste andele af landbrugsland i verden, hvilket afspejler landets flade terræn og frugtbare jord.",
+                extraInfo: "Danmark er et af verdens mest intensivt dyrkede lande. Omkring 62-65% af landets samlede areal på cirka 43.000 km² er landbrugsland. Denne høje andel skyldes flere faktorer: Danmarks terræn er fladt og velegnet til landbrug, jordbunden er generelt frugtbar (især muldrige jorder i Østdanmark), og klimaet er tempereret med tilstrækkelig nedbør. Landbrug har været Danmarks hovederhverv gennem århundreder og er stadig en vigtig eksportsektor. De primære afgrøder er korn (hvede, byg), raps, græs til foder, og der er betydelig husdyrproduktion (svin, kvæg, fjerkræ). Skovene udgør kun cirka 14% af arealet, mens resten er byer, veje, søer og natur. Den intensive landbrugsdrift har også miljømæssige konsekvenser med udledning af kvælstof og pesticider, hvilket er genstand for politisk debat om bæredygtighed."
+            },
+            {
+                id: 12,
+                question: "På hvilken af følgende mærkedage holder dronningen hvert år en tale til hele rigsfællesskabet?",
+                options: ["Juleaften", "Nytårsaften", "Grundlovsdag"],
+                correct: 1,
+                category: "læremateriale",
+                background: "Dronningen holder hvert år sin nytårstale nytårsaften kl. 18.00, der sendes på TV og radio. Talen henvender sig til hele rigsfællesskabet - Danmark, Grønland og Færøerne.",
+                extraInfo: "Dronningens nytårstale er en dansk tradition, der går tilbage til 1940'erne. Kong Frederik IX startede traditionen i 1942 under besættelsen som en måde at samle nationen på. Siden da har alle danske monarker holdt en nytårstale den 31. december kl. 18.00. Talen varer typisk 10-15 minutter og reflekterer over det forgangne år, mindes særlige begivenheder, hylder indsatser og ser fremad mod det nye år. Dronning Margrethe II (1972-2024) var kendt for sine velformulerede og følelsesfulde taler. Talen sendes på alle danske TV-kanaler og radiokanaler samtidig og ses af millioner af danskere. Det er blevet en fast del af mange familiers nytårsaften. Dronningen taler til hele rigsfællesskabet, hvilket betyder Danmark, Grønland og Færøerne. Talen holder den grundlovssikrede tradition om monarkiet i live som en samlet national identitet."
+            },
+            {
+                id: 13,
+                question: "Kan regeringen bestemme, hvordan en dommer skal dømme i en konkret retssag?",
+                options: ["Nej", "Ja"],
+                correct: 0,
+                category: "læremateriale",
+                background: "Nej, domstolene er uafhængige af regeringen. Dette princip kaldes domstolenes uafhængighed og er en grundpille i retsstaten. Dommere dømmer kun efter loven og deres egen overbevisning.",
+                extraInfo: "Domstolenes uafhængighed er et fundamentalt princip i den danske retsstat og er sikret i grundlovens § 64, der fastslår at 'Domstolenes uafhængighed sikres ved lov'. Dette betyder at dommere er uafhængige af både regeringen, Folketinget og andre politiske institutioner. Ingen - hverken ministre, statsministeren eller andre - kan instruere en dommer i, hvordan en konkret sag skal afgøres. Dommere dømmer kun efter loven og deres faglige og personlige overbevisning. Dette princip er en del af magtadskillelsen: den lovgivende magt (Folketinget) laver love, den udøvende magt (regeringen) udfører dem, og den dømmende magt (domstolene) fortolker og anvender dem uafhængigt. Uafhængigheden sikrer, at alle borgere behandles lige for loven, uanset deres politiske tilhørsforhold, og at ingen står over loven. Dommere kan kun afsættes ved dom."
+            },
+            {
+                id: 14,
+                question: "Hvornår blev den første lov om folkepension vedtaget?",
+                options: ["1933", "1956", "1982"],
+                correct: 1,
+                category: "læremateriale",
+                background: "Den første moderne lov om folkepension blev vedtaget i 1956. Dette var en central del af opbygningen af den danske velfærdsstat efter 2. Verdenskrig.",
+                extraInfo: "Folkepensionsloven fra 1956 var et vendepunkt i dansk socialpolitik. Før dette havde Danmark haft forskellige former for alderdomsunderstøttelse siden 1891, men systemet var komplekst og omfattede ikke alle. Folkepensionsloven fra 1956 indførte en universel pension til alle borgere over en bestemt alder (oprindeligt 67 år), uanset deres arbejdshistorie eller formue. Dette var et brud med tidligere systemer, der ofte var behovsprøvede. Loven var en del af den socialdemokratiske velfærdsstatsopbygning i efterkrigstiden under statsminister H.C. Hansen. Siden er folkepensionssystemet blevet justeret mange gange. I 1970'erne blev der indført førtidspension for personer, der ikke kunne arbejde. Fra 1990'erne og frem er folkepensionsalderen blevet gradvist hævet og koblet til den forventede levetid, så den stiger automatisk. I dag er folkepensionsalderen cirka 67 år og forventes at stige til 68-69 år i fremtiden."
+            },
+            {
+                id: 15,
+                question: "Hvilken af følgende personer gav i 1800-tallet inspiration til oprettelsen af folkehøjskoler?",
+                options: ["Thomas Kingo", "Johannes V. Jensen", "N.F.S. Grundtvig"],
+                correct: 2,
+                category: "læremateriale",
+                background: "N.F.S. Grundtvig (1783-1872) var en dansk præst, digter og filosof, der inspirerede til oprettelsen af de danske folkehøjskoler. Hans idéer om oplysning og dannelse påvirkede dansk uddannelsespolitik dybt.",
+                extraInfo: "Nikolaj Frederik Severin Grundtvig var en af de mest indflydelsesrige personer i dansk historie. Som præst, historiker, digter og folkeoplyser formulerede han visionen om 'det levende ord' - at uddannelse skulle baseres på samtale, diskussion og kritisk tænkning snarere end udenadslære. Han mente at almindelige mennesker, især bønder, skulle have adgang til dannelse og oplysning for at kunne deltage aktivt i demokratiet. Den første folkehøjskole blev grundlagt i Rødding i 1844 af Grundtvigs elever. Konceptet spredte sig hurtigt. Folkehøjskolerne tilbyder ikke-formel uddannelse for voksne uden eksamener, med fokus på dannelse, demokrati og fællesskab. I dag findes der omkring 70 folkehøjskoler i Danmark med forskelligretninger. Grundtvigs indflydelse på dansk kultur og identitet kan ikke overvurderes - han skrev også mange salmer og er central for den danske folkekirke."
+            },
+            {
+                id: 16,
+                question: "Hvad kaldes den bevægelse, hvor bønderne i 1800-tallet slog sig sammen om at oprette mejerier og brugsforeninger?",
+                options: ["Græsrodsbevægelsen", "Modstandsbevægelsen", "Andelsbevægelsen"],
+                correct: 2,
+                category: "læremateriale",
+                background: "Andelsbevægelsen var en dansk bonde-bevægelse i 1800-tallet, hvor landmænd samarbejdede om fælles ejede mejerier, slagterier og brugsforeninger. Dette revolutionerede dansk landbrug.",
+                extraInfo: "Andelsbevægelsen opstod i Danmark i sidste halvdel af 1800-tallet og blev en enorm succes. Efter tabet af Slesvig-Holsten i 1864 og mottoet 'Hvad udad tabes, skal indad vindes' reorganiserede danske bønder landbruget. I stedet for at konkurrere individuelt, gik de sammen i andelsselskaber - fælles ejede virksomheder baseret på demokratiske principper (en mand, en stemme). Det første andelsmejeri blev oprettet i Hjedding i 1882, efterfulgt af andels-slagterier fra 1887. Disse fælles faciliteter gav små og mellemstore bønder mulighed for at konkurrere med store godser og profitere af industri-fremstilling. Andelsbevægelsen spredte sig til brugsforeninger (dagligvarebutikker), foderstofforeninger, og elforsyning. Arla og Danish Crown er moderne efterkommere af disse andelsselskaber. Bevægelsen var præget af Grundtvigs idéer om fællesskab og demokrati og blev en model for andre lande."
+            },
+            {
+                id: 17,
+                question: "Hvor stor en del af de samlede offentlige udgifter går til indkomstoverførsler?",
+                options: ["Ca. 1/3", "Ca. 1/6", "Ca. 1/9"],
+                correct: 0,
+                category: "læremateriale",
+                background: "Cirka en tredjedel (30-35%) af de offentlige udgifter i Danmark går til indkomstoverførsler som folkepension, dagpenge, kontanthjælp, SU, børnepenge og andre sociale ydelser.",
+                extraInfo: "Indkomstoverførsler udgør en stor del af den danske velfærdsstats budget. Dette omfatter: folkepension og tillægspensioner (til ældre), førtidspension (til personer, der ikke kan arbejde), dagpenge (til ledige), kontanthjælp og uddannelseshjælp, SU (Statens Uddannelsesstøtte til studerende), børnepenge, boligstøtte, sygedagpenge, barselsdagpenge, og forskellige sociale ydelser. Disse overførsler finansieres primært gennem skatter og skal sikre, at alle borgere har en grundlæggende økonomisk sikkerhed, selvom de midlertidigt eller permanent ikke kan arbejde. Systemet bygger på solidaritet: de, der arbejder, betaler skat for at støtte dem, der ikke kan. Sammen med gratis sundhedspleje og uddannelse udgør indkomstoverførsler kernen i den danske velfærdsmodel. Størrelsen af disse udgifter er ofte til politisk debat, især i forhold til arbejdsincitamenter og økonomisk bæredygtighed."
+            },
+            {
+                id: 18,
+                question: "Hvilken af følgende befolkningsgrupper fik partiet Venstre flest stemmer fra i slutningen af 1800-tallet?",
+                options: ["Godsejere", "Arbejdere", "Bønder"],
+                correct: 2,
+                category: "læremateriale",
+                background: "Venstre blev grundlagt som bondevennernes parti i 1870'erne og repræsenterede især bønder og landbefolkningen. Partiet kæmpede for demokratisering og mod det konservative Højre.",
+                extraInfo: "Venstre blev dannet i 1870 som 'Det Forenede Venstre' og var et venstreparti i politisk forstand (i dag betragtes det som centrum-højre). Partiet repræsenterede primært bønder og landbefolkningen og kæmpede for demokratiske reformer, parlamentarisme og folkestyre. Højre repræsenterede på daværende tidspunkt godsejere, embedsmænd og byernes borgerskab. I 1870'erne og 1880'erne udspandt Provisorietiden sig, hvor Venstres flertal i Folketinget kæmpede mod Højre-regeringer, der blev støttet af kongen og Landstinget. Venstre ønskede at indføre parlamentarisme (at regeringen skulle have Folketingets støtte). Dette blev først opnået i 1901 med 'systemskiftet', hvor Venstre dannede regering. Socialdemokratiet blev grundlagt i 1871 for at repræsentere arbejderne. Gennem 1900-tallet bevægede Venstre sig gradvist mod højre og blev et liberalt, borgerligt parti. I dag repræsenterer Venstre primært landområder, selvstændige og erhvervsliv."
+            },
+            {
+                id: 19,
+                question: "Hvilken af følgende øgrupper er i rigsfællesskab med Danmark?",
+                options: ["Færøerne", "Orkneyøerne", "Shetlandsøerne"],
+                correct: 0,
+                category: "læremateriale",
+                background: "Færøerne er sammen med Grønland en del af det danske rigsfællesskab. Færøerne har hjemmestyre siden 1948 og kontrollerer de fleste indenrigspolitiske områder selv.",
+                extraInfo: "Det danske rigsfællesskab består af tre dele: Danmark (kongeriget), Grønland og Færøerne. Færøerne ligger i Nordatlanten mellem Island, Norge og Skotland og består af 18 øer med cirka 53.000 indbyggere. Færøerne fik hjemmestyre i 1948 og har siden overtaget mange ansvarsområder fra den danske stat. Færøerne har egen regering (Løgting), eget flag, eget sprog (færøsk), og egne love på de fleste områder. Danmark varetager stadig udenrigs-, forsvars- og pengepolitik. Færøerne er ikke medlem af EU, selvom Danmark er. Økonomien er stærkt afhængig af fiskeri. Orkneyøerne og Shetlandsøerne ligger nord for Skotland og tilhører Storbritannien - de har aldrig været en del af Danmark. Rigsfællesskabet bygger på frivillighed, og både Grønland og Færøerne kan teoretisk erklære sig uafhængige, hvis befolkningen ønsker det."
+            },
+            {
+                id: 20,
+                question: "Ved hvilken grundlovsændring fik kvinder valgret til Folketinget?",
+                options: ["Grundlovsændringen i 1866", "Grundlovsændringen i 1915", "Grundlovsændringen i 1953"],
+                correct: 1,
+                category: "læremateriale",
+                background: "Kvinder fik valgret ved grundlovsændringen i 1915. Dette var resultatet af en lang kamp fra kvindesagsbevægelsen og markerede et gennembrud for demokrati og ligestilling i Danmark.",
+                extraInfo: "Grundlovsændringen den 5. juni 1915 var et historisk øjeblik for dansk demokrati. Kvinder fik stemmeret til Folketinget og Landstinget, og valgalderen blev sænket fra 30 til 25 år for både mænd og kvinder. Dette var resultatet af mange års kampagne fra kvindesagsbevægelsen ledet af personer som Matilde Bajer, Line Laplante og Johanne Meyer. Kravet om kvindelig stemmeret var blevet fremsat allerede i 1880'erne. I 1908 fik kvinder kommunal valgret. Ved det første folketingsvalg med kvindelig stemmeret i 1918 blev fire kvinder valgt ind, og Nina Bang blev i 1924 verdens første kvindelige minister. Indførelsen af kvindelig valgret var et afgørende skridt mod ligestilling og et moderne demokrati. I dag er over 40% af folketingsmedlemmerne kvinder. Grundlovens ændring i 1915 fjernede også censusvalgretten (hvor kun de mest velhavende havde ekstra stemmer)."
+            },
+            {
+                id: 21,
+                question: "Hvornår fik personer af samme køn ret til at indgå ægteskab?",
+                options: ["1972", "1992", "2012"],
+                correct: 2,
+                category: "læremateriale",
+                background: "I 2012 blev det lovligt for par af samme køn at indgå ægteskab i Danmark. Danmark var dermed det 11. land i verden, der tillod homoseksuelle ægteskaber.",
+                extraInfo: "Den 7. juni 2012 vedtog Folketinget lov om ægteskab for par af samme køn med bred opbakning. Loven trådte i kraft den 15. juni 2012. Dette betød at homoseksuelle par nu kunne blive viet både borgerligt og i folkekirken (hvis præsten var villig). Danmark havde dog været langt fremme på LGBTQ+-rettigheder længe før dette. I 1989 blev Danmark det første land i verden, der indførte registreret partnerskab for par af samme køn, hvilket gav næsten samme rettigheder som ægteskab, men ikke samme navn eller adgang til kirkelig vielse. I 1999 fik registrerede partnere ret til at adoptere hinandens børn, og i 2010 fulgte ret til fælles adoption. Ægteskabsloven fra 2012 gjorde partnerskabsloven overflødig og sikrede fuld ligestilling. Debatten var relativt afdæmpet i Danmark sammenlignet med mange andre lande, hvilket afspejler en bred accept af LGBTQ+-rettigheder i befolkningen."
+            },
+            {
+                id: 22,
+                question: "Hvem skrev omkring år 1200 værket Gesta Danorum, der indeholder fortællinger om Danmarks historie og nordisk mytologi?",
+                options: ["Saxo", "Brorson", "Ansgar"],
+                correct: 0,
+                category: "læremateriale",
+                background: "Saxo Grammaticus (ca. 1150-1220) skrev Gesta Danorum (Danmarkshistorien), et monumentalt værk på latin om Danmarks historie fra oldtiden til 1200-tallet. Det indeholder blandt andet Amled-sagnet, der inspirerede Shakespeares Hamlet.",
+                extraInfo: "Saxo Grammaticus var en dansk gejstlig og historiker i middelalderen, hvis værk Gesta Danorum (også kaldet Saxo) er en af de vigtigste kilder til dansk og nordisk historie. Værket består af 16 bøger og blev forfattet omkring 1200 på latin på foranledning af ærkebiskop Absalon. De første ni bøger handler om den mytologiske fortid og indeholder sagn om gamle konger og helte, herunder Amled-sagnet (der blev til Shakespeare's Hamlet). De sidste syv bøger beskriver historiske begivenheder fra vikingetiden til Saxos egen tid. Gesta Danorum er en blanding af myte, saga og historie og giver et unikt indblik i, hvordan danskerne i middelalderen forstod deres egen fortid. Værket blev først trykt i Paris i 1514. Saxos værk har haft enorm betydning for dansk national identitet og er stadig en vigtig kilde for forskere."
+            },
+            {
+                id: 23,
+                question: "Hvem repræsenterer DA, når der skal forhandles kollektive overenskomster på det danske arbejdsmarked?",
+                options: ["Arbejdsgiverne", "Regeringen", "Lønmodtagerne"],
+                correct: 0,
+                category: "læremateriale",
+                background: "DA (Dansk Arbejdsgiverforening) repræsenterer arbejdsgiverne ved overenskomstforhandlinger. Deres modpart er fagforeningerne, der repræsenterer lønmodtagerne.",
+                extraInfo: "Dansk Arbejdsgiverforening (DA) blev grundlagt i 1896 og er hovedorganisationen for private arbejdsgivere i Danmark. DA repræsenterer omkring 10.000 virksomheder med cirka 700.000 ansatte og består af en række branche-arbejdsgiverforeninger. Deres primære opgave er at forhandle kollektive overenskomster med fagforeningerne (organiseret under LO - Landsorganisationen i Danmark, og andre hovedorganisationer som FTF). Overenskomsterne fastsætter løn- og arbejdsvilkår for store dele af det danske arbejdsmarked. Den danske model bygger på, at arbejdsmarkedets parter selv forhandler vilkårene uden detaljeret lovregulering fra staten. Dette kaldes 'den danske model' eller 'aftalemodellen' og er kendetegnet af høj organisationsgrad på begge sider, fredspligt under overenskomstperioder, og konfliktret (strejke/lockout) ved forhandlingernes sammenbrud. Systemet har givet Danmark et relativt fredeligt arbejdsmarked."
+            },
+            {
+                id: 24,
+                question: "Hvor gamle er kvinder i gennemsnit i Danmark, når de føder deres første barn?",
+                options: ["Ca. 19 år", "Ca. 24 år", "Ca. 29 år"],
+                correct: 2,
+                category: "læremateriale",
+                background: "Danske kvinder er i gennemsnit omkring 29-30 år, når de føder deres første barn. Dette er en af de højeste gennemsnitsaldre i verden og afspejler længere uddannelser og karrierefokus.",
+                extraInfo: "Den gennemsnitlige alder for førstegangsfødende i Danmark har været stigende gennem de seneste årtier. I 1970'erne var gennemsnitsalderen omkring 23-24 år. I dag er den circa 29-30 år. Denne stigning skyldes flere faktorer: Kvinder tager længere uddannelser (universitetsuddannelser tager ofte 5-6 år), mange ønsker at etablere karriere før børn, bedre prævention giver mulighed for planlægning, og ændrede samfundsnormer gør det acceptabelt at få børn senere. Den høje alder har også udfordringer: fertilitet falder med alderen, hvilket kan gøre det sværere at blive gravid. Dette har ført til øget brug af fertilitetsbehandling. Danmark har et af verdens mest generøse barsels- og forældreorlovssystemer, som skal gøre det lettere at kombinere arbejde og børn. Den høje uddannelsesgrad blandt kvinder har også bidraget til deres deltagelse på arbejdsmarkedet, hvor Danmark har en af verdens højeste beskæftigelsesrater for kvinder."
+            },
+            {
+                id: 25,
+                question: "Hvor mange procent af stemmerne ved et folketingsvalg skal et parti normalt have for at komme i Folketinget?",
+                options: ["Mindst 2 %", "Mindst 4 %", "Mindst 6 %"],
+                correct: 0,
+                category: "læremateriale",
+                background: "Spærregrænsen i Danmark er 2% af de gyldige stemmer ved et folketingsvalg. Et parti skal have mindst 2% af stemmerne for at få mandater i Folketinget, medmindre det vinder kredsmandater direkte.",
+                extraInfo: "Spærregrænsen på 2% blev indført i 1953 som en del af grundlovsændringen. Formålet var at forhindre alt for mange små partier i Folketinget og sikre en vis grad af stabilitet. Før 1953 var der ingen spærregrænse, hvilket gjorde det lettere for meget små partier at komme ind. Hvis et parti får mindst 2% af stemmerne på landsplan, får det del i mandatfordelingen (tillægsmandater). Partier kan dog også komme ind ved at vinde direkte kredsmandater i enkelte valgkredse, selvom de ikke når 2% samlet. I praksis betyder 2%-grænsen at omkring 40.000-50.000 stemmer er nødvendigt ved et typisk valg. Dette er en relativt lav grænse sammenlignet med mange andre lande (f.eks. Tyskland har 5%). Den lave grænse afspejler en dansk tradition for mangfoldighed og repræsentation af mange politiske holdninger. I dag er der typisk 8-10 partier i Folketinget."
+            },
+            {
+                id: 26,
+                question: "Hvilken type regering har været mest almindelig i Danmark siden 2. Verdenskrig?",
+                options: ["Mindretalsregeringer", "Flertalsregeringer"],
+                correct: 0,
+                category: "læremateriale",
+                background: "Mindretalsregeringer har været normen i Danmark siden 2. Verdenskrig. De fleste danske regeringer har ikke haft flertal i Folketinget og har måttet forhandle med støttepartier.",
+                extraInfo: "Siden 1945 har langt de fleste danske regeringer været mindretalsregeringer - regeringer der ikke selv har et flertal i Folketinget (90 mandater eller mere). Dette er meget usædvanligt sammenlignet med de fleste andre lande, hvor flertalsregeringer er normen. Mindretalsregeringer fungerer ved at søge opbakning fra støttepartier til deres lovforslag gennem forhandlinger og kompromiser. Dette skaber mere konsensus-præget politik og brede forlig på vigtige områder. Flertalsregeringer har været sjældne: den seneste var VK-regeringen (Venstre og Konservative) 2001-2007, som sammen med Dansk Folkeparti havde parlamentarisk flertal. Før det var der flertal under krigsårene 1940-45 (samarbejdsregering) og i perioden 1968-71 (borgerlig regering). Mindretalsregeringer anses ofte for at skabe mere politisk stabilitet i Danmark, da de tvinger til samarbejde og forhindrer magtmisbrug fra regeringen."
+            },
+            {
+                id: 27,
+                question: "Hvilken befolkningsgruppe fik begrænset deres rettigheder med indførelsen af stavnsbåndet i 1733?",
+                options: ["Borgerskabet", "Bønderne", "Adelen"],
+                correct: 1,
+                category: "læremateriale",
+                background: "Stavnsbåndet, indført i 1733, bandt bønderne til det gods, de var født på, fra de var 4 til 40 år. Dette var for at sikre arbejdskraft til godserne og mandskab til hæren.",
+                extraInfo: "Stavnsbåndet blev indført af kong Christian VI i 1733 for at løse to problemer: mangel på soldater til hæren og godsejerens behov for arbejdskraft. Bønder født på et gods måtte ikke flytte derfra mellem 4 og 40 års alderen uden godsejers tilladelse. Dette betød faktisk en form for livegensskab, selvom danske bønder teknisk set var frie. Stavnsbåndet blev dybt hadet af bønderne, da det begrænsede deres frihed drastisk. Under oplysningstiden i 1700-tallet blev stavnsbåndet kritiseret af reformivrige embedsmænd og konger. Som led i landboreformerne blev stavnsbåndet ophævet i 1788 af kronprins Frederik (senere Frederik VI), en beslutning der blev fejret på Bernstorff Slot den 20. juni. Ophævelsen var et vigtigt skridt mod at gøre bønderne til frie mænd og modernisere det danske landbrug. Landboreformerne i 1780-1800'erne ændrede fuldstændigt det danske samfund."
+            },
+            {
+                id: 28,
+                question: "Hvem skrev i 1722 komedien Jeppe på Bjerget?",
+                options: ["Klaus Rifbjerg", "Karen Blixen", "Ludvig Holberg"],
+                correct: 2,
+                category: "læremateriale",
+                background: "Ludvig Holberg (1684-1754) skrev komedien 'Jeppe på Bjerget' i 1722. Holberg er grundlæggeren af dansk skuespil og en af Nordens største forfattere.",
+                extraInfo: "Ludvig Holberg blev født i Bergen, Norge (dengang en del af Danmark-Norge) og er en af de mest betydningsfulde skikkelser i dansk og nordisk litteratur. Han grundlagde dansk teater og skrev 32 komedier på dansk, der blev opført på Det Danske Skuespilhus i 1720'erne. 'Jeppe på Bjerget' fra 1722 er en af hans mest berømte komedier og handler om bonden Jeppe, der drikker for meget og vågner op på baronens slot, hvor han for sjov bliver behandlet som en baron. Stykket er både morsomt og socialt kritisk. Holberg skrev også satirer, essays og en danmarkshistorie. Hans værker kritiserede ofte samtidens dumhed, overtro og fordomme med skarpt vid. Holberg blev adlet i 1747 som 'baron Holberg'. Han donerede sin formue til Sorø Akademi. Holberg betragtes som 'den danske komedies fader' og havde enorm indflydelse på dansk sprog og kultur. Hans komedier opføres stadig på danske teatre."
+            },
+            {
+                id: 29,
+                question: "Hvilket politisk parti opstod i 1870'erne som en del af arbejderbevægelsen?",
+                options: ["Radikale Venstre", "Socialdemokratiet", "Socialistisk Folkeparti"],
+                correct: 1,
+                category: "læremateriale",
+                background: "Socialdemokratiet blev grundlagt i 1871 som Danmarks første arbejderparti. Partiet blev dannet for at repræsentere arbejderklassens interesser og kæmpe for bedre lønninger, arbejdsvilkår og politiske rettigheder.",
+                extraInfo: "Socialdemokratiet blev stiftet den 15. oktober 1871 som 'Den Internationale Arbejderforening for Danmark', inspireret af den internationale arbejderbevægelse og Karl Marx' idéer. Partiet skiftede navn til 'Socialdemokratisk Forbund' i 1876 og senere til 'Socialdemokratiet'. De første årtier var præget af kamp for arbejderes rettigheder, herunder 8-timers arbejdsdag, bedre løn, og forbedrede arbejdsforhold. Louis Pio var en af grundlæggerne. I 1884 blev partiet repræsenteret i Folketinget for første gang. Gennem 1900-tallet voksede Socialdemokratiet til at blive Danmarks største parti og dominerede dansk politik i store dele af århundredet, især under Thorvald Stauning (1924-26, 1929-42). Partiet stod i spidsen for opbygningen af den danske velfærdsstat. Det Radikale Venstre blev grundlagt i 1905, og Socialistisk Folkeparti i 1959."
+            },
+            {
+                id: 30,
+                question: "Hvornår blev Grønlands hjemmestyreordning indført?",
+                options: ["1949", "1979", "2019"],
+                correct: 1,
+                category: "læremateriale",
+                background: "Grønlands hjemmestyre blev indført den 1. maj 1979 efter en folkeafstemning. Dette gav Grønland selvbestemmelse over mange indenrigspolitiske områder.",
+                extraInfo: "Indtil 1979 var Grønland en dansk koloni (fra 1721) og senere en del af det danske kongerige. I 1953 blev Grønland ophøjet fra koloni til en del af kongeriget Danmark med repræsentation i Folketinget. Men mange grønlændere ønskede mere selvbestemmelse. I 1975 blev der nedsat en hjemmestyrekommission, og i 1979 stemte grønlænderne ja til hjemmestyre ved en folkeafstemning med 70% opbakning. Den 1. maj 1979 trådte hjemmestyreordningen i kraft, og Grønland fik egen regering (Naalakkersuisut) og parlament (Inatsisartut, tidligere Landstinget). Danmark beholdt ansvar for udenrigs-, forsvars- og pengepolitik samt retsvæsen. I 2009 blev ordningen udvidet til 'selvstyre', hvor Grønland overtog flere områder som retsvæsen og råstofområdet. Grønland har ret til selvstændighed, hvis befolkningen ønsker det. Grønland valgte at forlade EF i 1985, selvom Danmark er medlem."
+            },
+            {
+                id: 31,
+                question: "Hvad stemte danskerne ja til ved en folkeafstemning i 1972?",
+                options: ["En ændring af tronfølgeloven", "En nedsættelse af valgretsalderen", "Medlemskab af Det Europæiske Fællesskab"],
+                correct: 2,
+                category: "læremateriale",
+                background: "Den 2. oktober 1972 stemte 63,3% af danske vælgere ja til medlemskab af Det Europæiske Fællesskab (EF), som senere blev til EU. Danmark blev medlem den 1. januar 1973.",
+                extraInfo: "Folkeafstemningen om EF-medlemskab i 1972 var en af de mest afgørende afstemninger i nyere dansk historie. Debatten var intens og engagerede befolkningen dybt. Fortalere argumenterede for økonomiske fordele og politisk indflydelse, mens modstandere frygtede tab af suverænitet og kontrol over dansk politik. Socialdemokratiet, Det Konservative Folkeparti og Det Radikale Venstre anbefalede ja, mens SF og dele af Venstre anbefalede nej. 63,3% stemte ja med en valgdeltagelse på 90,1%. Danmark blev medlem sammen med Storbritannien og Irland den 1. januar 1973. EF-medlemskabet krævede en grundlovsændring, da Danmark overdrog suverænitet til en international organisation. Siden har der været flere EU-folkeafstemninger, herunder Maastricht-traktaten (1992 nej, 1993 ja med forbehold), euroen (2000 nej), og retsforbeholdet (2015 nej). EU-spørgsmålet forbliver kontroversielt i Danmark."
+            },
+            {
+                id: 32,
+                question: "Hvornår ophørte Den Kolde Krig?",
+                options: ["Omkring 1950", "Omkring 1970", "Omkring 1990"],
+                correct: 2,
+                category: "læremateriale",
+                background: "Den Kolde Krig mellem Vesten (ledet af USA) og Østblokken (ledet af Sovjetunionen) ophørte omkring 1989-1991 med Berlinmurens fald, kommunismens sammenbrud i Østeuropa og Sovjetunionens opløsning.",
+                extraInfo: "Den Kolde Krig var den geopolitiske spænding mellem USA og Sovjetunionen fra omkring 1947 til 1991. Danmark blev en del af den vestlige alliance og var medstifter af NATO i 1949. Den Kolde Krig var præget af våbenkappestræb (især atomvåben), proxy-krige (Korea, Vietnam, Afghanistan), og ideologisk kamp mellem kapitalisme og kommunisme. Europa var delt af 'Jerntæppet'. I slutningen af 1980'erne indledte Mikhail Gorbatjov reformer i Sovjetunionen (glasnost og perestrojka), hvilket svækkede det kommunistiske systems jerngreb. I november 1989 faldt Berlinmuren, og Østtyskland og Vesttyskland blev genforenet i 1990. I 1989-1991 kollapsede kommunistregimerne i hele Østeuropa. Sovjetunionen blev opløst i december 1991. Den Kolde Krigs afslutning skabte optimisme om en 'ny verdensorden', men bragte også nye konflikter og udfordringer."
+            },
+            {
+                id: 33,
+                question: "Hvem skal betale kirkeskat?",
+                options: ["Alle skattepligtige borgere", "Skattepligtige medlemmer af folkekirken"],
+                correct: 1,
+                category: "læremateriale",
+                background: "Kun medlemmer af folkekirken betaler kirkeskat. Kirkeskatten er typisk 0,5-1,5% af indkomsten og finansierer folkekirkens drift. Ikke-medlemmer betaler ikke kirkeskat.",
+                extraInfo: "Kirkeskat er en særlig skat, der kun betales af medlemmer af den danske folkekirke. Den udgør typisk 0,5-1,5% af den skattepligtige indkomst, afhængigt af hvilken kommune man bor i. Kirkeskatten opkræves af kommunen sammen med kommuneskatten og overføres til folkekirken. Pengene bruges til at finansiere kirkernes drift, præsternes lønninger, vedligeholdelse af kirker og kirkegårde, og kirkelige aktiviteter. Personer, der ikke er medlemmer af folkekirken - hvad enten de tilhører en anden religion eller ingen religion - betaler ikke kirkeskat. Man kan melde sig ind i eller ud af folkekirken ved at kontakte sin lokale sognepræst eller via borger.dk. Der er ingen økonomiske eller juridiske konsekvenser ved at melde sig ud, bortset fra at man ikke længere betaler kirkeskat og ikke automatisk har ret til kirkelige handlinger (dåb, vielse, begravelse i folkekirken)."
+            },
+            {
+                id: 34,
+                question: "Hvilke problemer i samfundet skulle Kanslergadeforliget fra 1933 især løse?",
+                options: ["Økonomiske problemer", "Miljømæssige problemer", "Integrationsproblemer"],
+                correct: 0,
+                category: "læremateriale",
+                background: "Kanslergadeforliget blev indgået i 1933 mellem Socialdemokratiet og Venstre for at bekæmpe den økonomiske krise fra Den Store Depression med høj arbejdsløshed, fattigdom og social uro.",
+                extraInfo: "Kanslergadeforliget den 30. januar 1933 var et historisk kompromis mellem Socialdemokratiet (ledet af Thorvald Stauning) og Venstre (ledet af Thomas Madsen-Mygdal). Danmark var hårdt ramt af den internationale økonomiske krise efter børskrakket i 1929, med massiv arbejdsløshed (især i byerne) og landbrugskrise. Forliget kombinerede socialdemokratiske og liberale løsninger: støtte til de ledige gennem arbejdsløshedsforsikring og sociale reformer (socialdemokratiske krav) samt støtte til landbruget gennem eksportsubsidier og devaluering (Venstres krav). Forliget blev set som et gennembrud for dansk konsensuspolitik - evnen til at finde kompromiser på tværs af politiske skel. Det lagde grundlaget for velfærdsstaten og markerede begyndelsen på den socialdemokratiske dominans i dansk politik. Kanslergadeforliget blev et symbol på dansk pragmatisme og kompromisvillighed."
+            },
+            {
+                id: 35,
+                question: "Hvornår gjorde en større gruppe af unge oprør mod samfundets traditionelle normer, så det fx blev mere accepteret at få børn uden at være gift?",
+                options: ["I slutningen af 1920'erne", "I slutningen af 1940'erne", "I slutningen af 1960'erne"],
+                correct: 2,
+                category: "læremateriale",
+                background: "I slutningen af 1960'erne og begyndelsen af 1970'erne skete der et ungdomsoprør i Danmark, hvor unge gjorde op med traditionelle værdier omkring ægteskab, seksualitet, autoritet og samfundsstruktur.",
+                extraInfo: "1968-generationen eller ungdomsoprøret var en international bevægelse, der også ramte Danmark i slutningen af 1960'erne og begyndelsen af 1970'erne. Unge studerende og arbejdere gjorde oprør mod autoritetstro, konservative seksualmoraler, etablerede magtstrukturer og traditionelle familienormer. I Danmark førte dette til seksualoprør (fri sex, p-piller blev tilgængelige fra 1966, mere åbenhed om homoseksualitet), accept af samlivsformer uden ægteskab (sammenboende par), protestbevægelser mod Vietnamkrigen og imperialisme, og eksperimenter med kollektiver og alternative livsstile. Christiania blev grundlagt i 1971 som udtryk for disse værdier. Ungdomsoprøret påvirkede dansk kultur dybt: ægteskabet blev mindre centralt, skilsmisserater steg, kønsroller blev udfordret, og samfundet blev mere liberalt. I dag ses mange af disse ændringer som naturlige, men de var revolutionerende på tidspunktet."
+            },
+            {
+                id: 36,
+                question: "Hvad omhandler Folketingets tiltale i rigsretssagen mod tidligere udlændinge- og integrationsminister Inger Støjberg blandt andet?",
+                options: ["Beslaglæggelse af flygtninges værdigenstande ved indrejse", "Midlertidigt stop for familiesammenføringer", "Adskillelse af asylsøgende ægtefæller og samlevende par"],
+                correct: 2,
+                category: "aktuel",
+                background: "I juni 2021 blev Inger Støjberg tiltalt i Rigsretten for ulovligt at have beordret adskillelse af asylsøgende mindreårige fra deres ægtefæller eller samlevere uden individuel vurdering.",
+                extraInfo: "Rigsretssagen mod Inger Støjberg var en historisk begivenhed. I februar 2016 udsendte Støjberg som udlændinge- og integrationsminister en pressemeddelelse om, at asylpar skulle adskilles, hvis den ene part var under 18 år, for at beskytte mindreårige mod tvangsægteskaber. Instruktionen blev gennemført uden individuelle vurderinger af parrenes forhold. Flere embedsmænd advarede om, at dette var i strid med loven, men Støjberg fastholdt ordren. Sagen udviklede sig til en politisk skandale. I 2021 vedtog Folketinget at rejse en rigsretssag - kun den sjette rigsretssag i danmarkshistorien. Støjberg blev tiltalt for groft at have vildledt Folketinget og for ulovligt at have instrueret Udlændingestyrelsen. I december 2021 blev hun idømt 60 dages ubetinget fængsel og mistede sit folketingsmandat. Hun dannede senere partiet Danmarksdemokraterne i 2022."
+            },
+            {
+                id: 37,
+                question: "Hvilken begivenhed blev markeret den 5. april 2021?",
+                options: ["50-årsdagen for Danmarks indtræden i Det Europæiske Fællesskab (EF)", "75-årsdagen for, at den sovjetiske hær forlod Bornholm efter 2. Verdenskrig", "100-årsdagen for Sønderjyllands genforening med resten af Danmark"],
+                correct: 1,
+                category: "aktuel",
+                background: "Den 5. april 2021 markerede 75-årsdagen for, at den sovjetiske hær forlod Bornholm efter 2. Verdenskrig. Bornholm var blevet befriet af sovjetiske tropper den 9. maj 1945 og forblev besat indtil 5. april 1946.",
+                extraInfo: "Bornholms befrielse og besættelse er en unik historie i dansk 2. Verdenskrig-historie. Som den eneste del af Danmark blev Bornholm direkte involveret i kamphandlinger. Den 7. og 8. maj 1945 nægtede den tyske kommandant på Bornholm at overgive sig til sovjetiske styrker, hvilket førte til bombing af Rønne og Nexø. Den 9. maj landede sovjetiske tropper og befriede øen. I modsætning til resten af Danmark forblev Bornholm under sovjetisk militær besættelse efter krigens afslutning. Der var frygt for, at Stalin ville beholde øen permanent som strategisk position i Østersøen. Efter dansk diplomatisk pres og forhandlinger forlod de sovjetiske tropper Bornholm den 5. april 1946. Denne dato fejres på Bornholm som en særlig frihedsdag. 75-årsdagen i 2021 blev markeret med mindehøjtideligheder og hyldest til den fredelige tilbagevenden til Danmark."
+            },
+            {
+                id: 38,
+                question: "Hvilken begivenhed fandt sted den 15. maj 2021?",
+                options: ["Prins Christians konfirmation", "Prins Joachims 50-års fødselsdag", "Kronprinsesse Mary og Kronprins Frederiks sølvbryllup"],
+                correct: 0,
+                category: "aktuel",
+                background: "Prins Christian, søn af Kronprins Frederik og Kronprinsesse Mary, blev konfirmeret den 15. maj 2021 i Fredensborg Slotskirke. Christian er nummer to i tronfølgen efter sin far.",
+                extraInfo: "Prins Christian blev konfirmeret lørdag den 15. maj 2021 i Fredensborg Slotskirke. Prins Christian, født den 15. oktober 2005, er ældste søn af Kronprins Frederik og Kronprinsesse Mary og står som nummer to i den danske tronfølge efter sin far. Konfirmationen var en betydningsfuld begivenhed for det danske kongehus og blev dækket bredt i medierne. På grund af COVID-19-restriktioner var ceremonien mere afdæmpet end normalt med et begrænset antal gæster. Konfirmationen blev afholdt af hofpræst Michael Zellentin. Efter ceremonien var der reception på Fredensborg Slot. Prins Christian går på Herlufsholm Kostskole og har gennem sin opvækst været i offentlighedens søgelys som fremtidig konge. Han har tre yngre søskende: prinsesse Isabella, prins Vincent og prinsesse Josephine. Konfirmationen markerede et vigtigt skridt i hans udvikling mod voksenlivet og hans fremtidige rolle som regent."
+            },
+            {
+                id: 39,
+                question: "Hvilken dansk film vandt i april 2021 en Oscar for bedste internationale film?",
+                options: ["Druk", "Festen", "Idioterne"],
+                correct: 0,
+                category: "aktuel",
+                background: "Thomas Vinterbergs film 'Druk' (på engelsk: 'Another Round') vandt Oscar for bedste internationale film ved Oscar-uddelingen den 25. april 2021. Det var en stor triumf for dansk film.",
+                extraInfo: "Thomas Vinterbergs 'Druk' blev en international succes og vandt Oscar for Best International Feature Film ved den 93. Oscar-uddeling den 25. april 2021. Filmen handler om fire lærere (med Mads Mikkelsen i hovedrollen), der eksperimenterer med at have en lav promille af alkohol i blodet konstant for at blive mere afslappede og kreative. Filmen er både morsom og dybt tragisk og udforsker temaer om middelalder, maskulinitet, og alkoholens rolle i dansk kultur. Vinterberg dedikerede Oscaren til sin datter Ida, der døde i en bilulykke kort før filmens indspilning. Mads Mikkelsens præstation blev rost internationalt, især slutscenen med dans. Det var anden gang en Vinterberg-film var Oscar-nomineret efter 'Jagten' i 2013. 'Druk' er den femte danske film der vinder Oscar for bedste internationale film efter 'Babettes Gæstebud' (1988), 'Pelle Erobreren' (1989), 'Hævnen' (2011), og ingen andre danske film siden."
+            },
+            {
+                id: 40,
+                question: "Hvad har protestgruppen Men in Black flere gange demonstreret imod?",
+                options: ["Globaliseringen", "Indvandring", "COVID 19-restriktioner"],
+                correct: 2,
+                category: "aktuel",
+                background: "Men in Black er en dansk protestgruppe, der demonstrerede mod COVID-19-restriktioner i 2020-2021. Gruppen arrangerede flere demonstrationer og protester mod nedlukninger, masker og vacciner.",
+                extraInfo: "Men in Black blev dannet i 2020 under COVID-19-pandemien som en protestbevægelse mod de danske myndigheders håndtering af pandemien. Medlemmerne klædte sig typisk i sort tøj (deraf navnet) og afholdt demonstrationer i København og andre byer. De protesterede mod restriktioner som nedlukninger, mundbindskrav, forsamlingsforbud, coronapas og vacciner. Gruppen og lignende bevægelser blev ofte kaldt 'coronaskeptikere' eller fejlagtigt 'anti-vaxxers'. Men in Black fik opmærksomhed ved flere højprofilerede aktioner, herunder demonstration uden for Christiansborg og offentlige forstyrrelser. Nogle aktioner endte med sammenstød med politiet. Bevægelsen blev kritiseret for at sprede misinformation om COVID-19 og vaccinerne. Men in Black repræsenterede en mindre, men vokal del af den danske befolkning, der var imod restriktionerne. Efterhånden som restriktionerne blev ophævet i 2021-2022, aftog aktiviteten."
+            }
+        ];
+
+        function App() {
+            const [userAnswers, setUserAnswers] = useState({});
+            const [submitted, setSubmitted] = useState(false);
+            const [expandedInfo, setExpandedInfo] = useState({});
+
+            const handleAnswer = (questionId, answerIndex) => {
+                if (!submitted) {
+                    setUserAnswers({
+                        ...userAnswers,
+                        [questionId]: answerIndex
+                    });
+                }
+            };
+
+            const handleSubmit = () => {
+                if (Object.keys(userAnswers).length === 40) {
+                    setSubmitted(true);
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                }
+            };
+
+            const handleReset = () => {
+                setUserAnswers({});
+                setSubmitted(false);
+                setExpandedInfo({});
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            };
+
+            const toggleExtraInfo = (questionId) => {
+                setExpandedInfo(prev => ({
+                    ...prev,
+                    [questionId]: !prev[questionId]
+                }));
+            };
+
+            const calculateResults = () => {
+                let correct = 0;
+
+                questions.forEach(q => {
+                    if (userAnswers[q.id] === q.correct) {
+                        correct++;
+                    }
+                });
+
+                const passed = correct >= 32;
+                return { correct, passed };
+            };
+
+            const answeredCount = Object.keys(userAnswers).length;
+            const results = submitted ? calculateResults() : null;
+
+            return (
+                <div className="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100 py-8 px-4">
+                    <div className="max-w-4xl mx-auto">
+                        <div className="bg-white rounded-lg shadow-xl p-8 mb-8">
+                            <h1 className="text-4xl font-bold text-center text-indigo-900 mb-2">
+                                Indfødsretsprøven af 2015
+                            </h1>
+                            <p className="text-center text-gray-600 text-lg mb-6">
+                                Onsdag den 2. juni 2021
+                            </p>
+
+                            {!submitted ? (
+                                <>
+                                    <div className="bg-indigo-50 border-l-4 border-indigo-500 p-4 mb-6">
+                                        <p className="text-sm text-indigo-900">
+                                            <strong>Vejledning:</strong> Prøven består af 40 spørgsmål. Du skal svare rigtigt på mindst 32 spørgsmål for at bestå.
+                                        </p>
+                                    </div>
+
+                                    <div className="mb-6 bg-gradient-to-r from-indigo-500 to-purple-600 text-white p-4 rounded-lg">
+                                        <div className="flex justify-between items-center">
+                                            <span className="text-lg font-semibold">
+                                                Fremskridt: {answeredCount} / 40 spørgsmål besvaret
+                                            </span>
+                                            <span className="text-2xl font-bold">
+                                                {Math.round((answeredCount / 40) * 100)}%
+                                            </span>
+                                        </div>
+                                        <div className="w-full bg-indigo-200 rounded-full h-3 mt-2">
+                                            <div
+                                                className="bg-white h-3 rounded-full transition-all duration-300"
+                                                style={{ width: `${(answeredCount / 40) * 100}%` }}
+                                            ></div>
+                                        </div>
+                                    </div>
+                                </>
+                            ) : (
+                                <div className={`mb-6 p-6 rounded-lg ${results.passed ? 'bg-green-50 border-2 border-green-500' : 'bg-red-50 border-2 border-red-500'}`}>
+                                    <h2 className={`text-3xl font-bold text-center mb-4 ${results.passed ? 'text-green-800' : 'text-red-800'}`}>
+                                        {results.passed ? '✓ Bestået!' : '✗ Ikke bestået'}
+                                    </h2>
+                                    <div className="text-center space-y-2">
+                                        <p className="text-xl">
+                                            <strong>Resultat:</strong> {results.correct} / 40 rigtige svar
+                                        </p>
+                                        <p className="text-sm text-gray-600 mt-4">
+                                            Krav: Mindst 32 rigtige svar
+                                        </p>
+                                    </div>
+                                </div>
+                            )}
+                        </div>
+
+                        <div className="space-y-6">
+                            {questions.map((q, index) => {
+                                const isAnswered = userAnswers[q.id] !== undefined;
+                                const isCorrect = userAnswers[q.id] === q.correct;
+                                const isWrong = submitted && !isCorrect;
+
+                                return (
+                                    <div
+                                        key={q.id}
+                                        className={`bg-white rounded-lg shadow-md p-6 transition-all ${
+                                            submitted ? (isCorrect ? 'border-2 border-green-500' : 'border-2 border-red-500') :
+                                            isAnswered ? 'border-2 border-indigo-300' : ''
+                                        }`}
+                                    >
+                                        <div className="flex items-start mb-4">
+                                            <span className={`inline-flex items-center justify-center w-8 h-8 rounded-full text-white font-bold mr-3 flex-shrink-0 ${
+                                                q.category === 'aktuel' ? 'bg-orange-500' : 'bg-indigo-600'
+                                            }`}>
+                                                {q.id}
+                                            </span>
+                                            <div className="flex-1">
+                                                <p className="text-lg font-semibold text-gray-800">{q.question}</p>
+                                                <span className={`inline-block mt-2 px-3 py-1 rounded-full text-xs font-semibold ${
+                                                    q.category === 'aktuel' ? 'bg-orange-100 text-orange-800' :
+                                                    'bg-indigo-100 text-indigo-800'
+                                                }`}>
+                                                    {q.category === 'aktuel' ? 'Aktuelt spørgsmål' : 'Læremateriale'}
+                                                </span>
+                                            </div>
+                                        </div>
+
+                                        <div className="space-y-3 ml-11">
+                                            {q.options.map((option, idx) => {
+                                                const isSelected = userAnswers[q.id] === idx;
+                                                const isCorrectAnswer = idx === q.correct;
+                                                const showAsCorrect = submitted && isCorrectAnswer;
+                                                const showAsWrong = submitted && isSelected && !isCorrectAnswer;
+
+                                                return (
+                                                    <button
+                                                        key={idx}
+                                                        onClick={() => handleAnswer(q.id, idx)}
+                                                        disabled={submitted}
+                                                        className={`w-full text-left p-4 rounded-lg border-2 transition-all ${
+                                                            showAsCorrect ? 'border-green-500 bg-green-50' :
+                                                            showAsWrong ? 'border-red-500 bg-red-50' :
+                                                            isSelected ? 'border-indigo-500 bg-indigo-50' :
+                                                            'border-gray-200 hover:border-indigo-300 bg-white'
+                                                        } ${submitted ? 'cursor-default' : 'cursor-pointer'}`}
+                                                    >
+                                                        <div className="flex items-center">
+                                                            <span className={`w-6 h-6 rounded-full border-2 flex items-center justify-center mr-3 flex-shrink-0 ${
+                                                                showAsCorrect ? 'border-green-500 bg-green-500' :
+                                                                showAsWrong ? 'border-red-500 bg-red-500' :
+                                                                isSelected ? 'border-indigo-500 bg-indigo-500' :
+                                                                'border-gray-300'
+                                                            }`}>
+                                                                {(isSelected || showAsCorrect) && (
+                                                                    <svg className="w-4 h-4 text-white" fill="none" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" viewBox="0 0 24 24" stroke="currentColor">
+                                                                        <path d="M5 13l4 4L19 7"></path>
+                                                                    </svg>
+                                                                )}
+                                                            </span>
+                                                            <span className={`font-semibold mr-2 ${
+                                                                showAsCorrect ? 'text-green-700' :
+                                                                showAsWrong ? 'text-red-700' :
+                                                                isSelected ? 'text-indigo-700' :
+                                                                'text-gray-700'
+                                                            }`}>
+                                                                {String.fromCharCode(65 + idx)}:
+                                                            </span>
+                                                            <span className={
+                                                                showAsCorrect ? 'text-green-900 font-semibold' :
+                                                                showAsWrong ? 'text-red-900' :
+                                                                isSelected ? 'text-indigo-900' :
+                                                                'text-gray-800'
+                                                            }>
+                                                                {option}
+                                                            </span>
+                                                        </div>
+                                                    </button>
+                                                );
+                                            })}
+                                        </div>
+
+                                        {submitted && (
+                                            <div className="ml-11 mt-4 space-y-3">
+                                                <div className="bg-blue-50 border-l-4 border-blue-500 p-4 rounded">
+                                                    <p className="text-sm font-semibold text-blue-900 mb-1">Forklaring:</p>
+                                                    <p className="text-sm text-blue-800">{q.background}</p>
+                                                </div>
+
+                                                <button
+                                                    onClick={() => toggleExtraInfo(q.id)}
+                                                    className="w-full text-left px-4 py-2 bg-indigo-100 hover:bg-indigo-200 rounded-lg transition duration-200 flex items-center justify-between"
+                                                >
+                                                    <span className="text-sm font-semibold text-indigo-900">
+                                                        {expandedInfo[q.id] ? 'Skjul yderligere information' : 'Vis yderligere information'}
+                                                    </span>
+                                                    <svg
+                                                        className={`w-5 h-5 text-indigo-600 transform transition-transform duration-200 ${expandedInfo[q.id] ? 'rotate-180' : ''}`}
+                                                        fill="none"
+                                                        strokeLinecap="round"
+                                                        strokeLinejoin="round"
+                                                        strokeWidth="2"
+                                                        viewBox="0 0 24 24"
+                                                        stroke="currentColor"
+                                                    >
+                                                        <path d="M19 9l-7 7-7-7"></path>
+                                                    </svg>
+                                                </button>
+
+                                                {expandedInfo[q.id] && (
+                                                    <div className="mt-2 bg-indigo-50 border-l-4 border-indigo-500 p-4 rounded animate-fadeIn">
+                                                        <p className="text-sm text-indigo-900 whitespace-pre-line">{q.extraInfo}</p>
+                                                    </div>
+                                                )}
+                                            </div>
+                                        )}
+                                    </div>
+                                );
+                            })}
+                        </div>
+
+                        <div className="mt-8 bg-white rounded-lg shadow-xl p-6">
+                            {!submitted ? (
+                                <button
+                                    onClick={handleSubmit}
+                                    disabled={answeredCount < 40}
+                                    className={`w-full py-4 px-6 rounded-lg text-white font-bold text-lg transition ${
+                                        answeredCount === 40
+                                            ? 'bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-700 hover:to-purple-700 cursor-pointer'
+                                            : 'bg-gray-300 cursor-not-allowed'
+                                    }`}
+                                >
+                                    {answeredCount === 40 ? 'Indsend svar' : `Besvar alle spørgsmål (${answeredCount}/40)`}
+                                </button>
+                            ) : (
+                                <button
+                                    onClick={handleReset}
+                                    className="w-full bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-700 hover:to-purple-700 text-white font-bold py-4 px-6 rounded-lg text-lg transition"
+                                >
+                                    Tag testen igen
+                                </button>
+                            )}
+                        </div>
+
+                        <div className="mt-8 text-center text-sm text-gray-600">
+                            <p>Indfødsretsprøven af 2015 - Juni 2021</p>
+                            <p className="mt-2">Baseret på officielle prøvematerialer fra danskogproever.dk</p>
+                        </div>
+                    </div>
+                </div>
+            );
+        }
+
+        ReactDOM.render(<App />, document.getElementById('root'));
+    </script>
+</body>
+</html>

@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Indfødsretsprøven - 25. november 2020</title>
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body>
+    <div id="root"></div>
+
+    <script type="text/babel">
+        const { useState } = React;
+
+        const questions = [
+            {
+                id: 1,
+                question: "Hvornår blev Danmarks Riges Grundlov indført?",
+                options: ["1849", "1814", "1789"],
+                correct: 0,
+                category: "læremateriale",
+                background: "Danmarks Riges Grundlov blev indført den 5. juni 1849 og markerede overgangen fra enevælde til demokrati. Grundloven er fortsat fundamentet for det danske demokrati.",
+                extraInfo: "Den første danske grundlov blev underskrevet af Kong Frederik VII den 5. juni 1849 efter folkelig pres og inspiration fra de europæiske revolutioner i 1848. Grundloven afskaffede enevælden og indførte folkestyre med en tokammers lovgivende forsamling (Folketing og Landsting). Den sikrede også grundlæggende borgerrettigheder som ytringsfrihed og forsamlingsfrihed. Grundloven er siden blevet revideret flere gange, senest i 1953, men grundprincipperne fra 1849 står stadig."
+            },
+            {
+                id: 2,
+                question: "Kan statsministeren udpege en minister, der ikke er medlem af Folketinget?",
+                options: ["Nej", "Ja"],
+                correct: 1,
+                category: "læremateriale",
+                background: "Statsministeren kan godt udpege ministre, der ikke sidder i Folketinget. Det er ikke et lovkrav, at ministre skal være folketingsmedlemmer, selvom det er mest almindeligt.",
+                extraInfo: "Grundloven stiller ikke krav om, at ministre skal være medlemmer af Folketinget. Dog er det praksis, at langt de fleste ministre også er folkevalgte. Når en minister ikke er medlem af Folketinget, kaldes vedkommende 'kabinetssekretær' eller 'teknisk minister'. Sådanne ministre har ikke stemmeret i Folketinget, men kan deltage i debatterne. Denne mulighed giver statsministeren fleksibilitet til at udpege eksperter eller personer udefra til ministerposter."
+            },
+            {
+                id: 3,
+                question: "Hvilken rettighed er sikret i grundloven?",
+                options: ["Retten til at danne en forening", "Retten til at bære et våben", "Retten til at holde ferie"],
+                correct: 0,
+                category: "læremateriale",
+                background: "Forsamlingsfriheden og foreningsfriheden er grundlæggende rettigheder, der er sikret i Danmarks Riges Grundlov. Dette giver borgerne ret til at danne og være medlem af foreninger.",
+                extraInfo: "Grundlovens § 78 sikrer borgernes ret til at danne foreninger uden forudgående tilladelse. Dette er en central demokratisk rettighed, der giver mulighed for politiske partier, fagforeninger, idrætsforeninger og andre typer af sammenslutninger. Retten til at bære våben er ikke en grundlovsikret rettighed i Danmark, i modsætning til f.eks. USA. Retten til ferie er reguleret i arbejdsmarkedslovgivningen, ikke i grundloven. Andre grundlovssikrede rettigheder inkluderer ytringsfrihed, religionsfrihed og ejendomsret."
+            },
+            {
+                id: 4,
+                question: "Hvem har den dømmende magt?",
+                options: ["Folketinget", "Regeringen", "Domstolene"],
+                correct: 2,
+                category: "læremateriale",
+                background: "Den dømmende magt ligger hos domstolene, som er uafhængige af Folketinget og regeringen. Dette er en del af magtens tredeling, som sikrer demokratisk balance.",
+                extraInfo: "Danmark bygger på princippet om magtens tredeling (trias politica), hvor den lovgivende magt (Folketinget), den udøvende magt (regeringen) og den dømmende magt (domstolene) er adskilt. Domstolene er uafhængige og kan ikke instrueres af politikere i deres dømmende virksomhed. Det danske retssystem består af tre niveauer: byretter, landsretter og Højesteret. Domstolenes uafhængighed er sikret i grundloven og er fundamental for retssikkerheden. Dommere kan ikke afsættes af politiske grunde."
+            },
+            {
+                id: 5,
+                question: "Kan man være statsminister i mere end to valgperioder?",
+                options: ["Ja", "Nej"],
+                correct: 0,
+                category: "læremateriale",
+                background: "Der er ingen begrænsning på, hvor mange valgperioder man kan være statsminister i Danmark. En statsminister kan fortsætte, så længe vedkommende har Folketingets tillid.",
+                extraInfo: "I modsætning til f.eks. USA, hvor præsidenten maksimalt kan sidde i to perioder, har Danmark ingen tidsbegrænsning for, hvor længe man kan være statsminister. Statsministeren sidder, så længe vedkommende har flertal bag sig i Folketinget eller i hvert fald ikke har et flertal imod sig. Danmarks længst siddende statsminister er Thorvald Stauning, der var statsminister i sammenlagt over 15 år (1924-1926 og 1929-1942). Andre langvarige statsministre inkluderer Poul Nyrup Rasmussen og Anders Fogh Rasmussen."
+            },
+            {
+                id: 6,
+                question: "Kan en regering bestå af et eller flere partier, der ikke tilsammen har flertal i Folketinget?",
+                options: ["Ja", "Nej"],
+                correct: 0,
+                category: "læremateriale",
+                background: "Danmark har ofte mindretal regeringer, hvor regeringspartierne ikke tilsammen har flertal i Folketinget. Dette kræver, at regeringen søger opbakning fra andre partier til sine forslag.",
+                extraInfo: "Mindretalsregeringer er meget almindelige i Danmark og har været normen siden 1970'erne. En mindretalsregering kan dannes, så længe den ikke har et flertal imod sig i Folketinget. Regeringen skal finde støttepartier for at gennemføre lovforslag. Dette system fremmer forhandling og kompromis på tværs af partierne. Mindretalsregeringer betragtes ofte som en styrke ved det danske demokrati, fordi det tvinger til bred politisk enighed. Alternativet ville være flertalsregeringer eller regeringer med parlamentarisk flertal gennem koalitioner."
+            },
+            {
+                id: 7,
+                question: "Hvilken konge fik skrevet på den ene af Jellingstenene, at han gjorde danskerne (danerne) kristne?",
+                options: ["Svend Tveskæg", "Harald Blåtand", "Valdemar Sejr"],
+                correct: 1,
+                category: "læremateriale",
+                background: "Harald Blåtand lod rejse den store Jellingssten omkring år 965 med indskriften om, at han kristnede danskerne. Jellingstenene ved Jelling i Jylland er Danmarks dåbsattest.",
+                extraInfo: "Kong Harald Blåtands store Jellingssten fra ca. 965 e.Kr. bærer runeindskriften: 'Harald konge bød gøre disse kumler efter Gorm, sin fader, og efter Thyra, sin moder; den Harald, som vandt sig hele Danmark og Norge og gjorde danskerne kristne'. Stenen markerer overgangen fra nordisk hedenskab til kristendom og er et centralt monument i dansk historie. Jellingstenene står ved Jelling Kirke og er optaget på UNESCO's verdensarvsliste. Bluetooth-teknologiens logo og navn er inspireret af Harald Blåtand, der forenede Danmark, ligesom teknologien forener enheder."
+            },
+            {
+                id: 8,
+                question: "Hvornår opstod andelsbevægelsen i Danmark med oprettelsen af de første brugsforeninger og andelsmejerier?",
+                options: ["I 1700-tallet", "I 1800-tallet", "I 1900-tallet"],
+                correct: 1,
+                category: "læremateriale",
+                background: "Andelsbevægelsen opstod i Danmark i 1800-tallet som en fælles økonomisk organisering af primært landmænd og forbrugere. De første andelsmejerier blev grundlagt i 1880'erne.",
+                extraInfo: "Andelsbevægelsen blev en central del af Danmarks modernisering i slutningen af 1800-tallet. Det første andelsmejeri blev grundlagt i Hjedding ved Varde i 1882. Bevægelsen spredte sig hurtigt og omfattede også slagterier, brugsforeninger og andre områder. Andelsformen byggede på princippet om demokratisk kontrol (én stemme per medlem) og økonomisk fordeling efter brug. Andelsbevægelsen hjalp danske landmænd med at konkurrere internationalt og bidrog til dansk velstand. I dag fortsætter andelstanken i virksomheder som Arla Foods og mange brugsforeninger."
+            },
+            {
+                id: 9,
+                question: "Ved hvilken grundlovsændring fik kvinder valgret til Folketinget?",
+                options: ["Grundlovsændringen i 1866", "Grundlovsændringen i 1915", "Grundlovsændringen i 1953"],
+                correct: 1,
+                category: "læremateriale",
+                background: "Kvinder fik valgret ved grundlovsændringen i 1915, som også indførte et mere demokratisk Landsting. Dette var et vigtigt skridt mod ligestilling i Danmark.",
+                extraInfo: "Den 5. juni 1915 blev grundloven ændret, så kvinder over 25 år fik valgret på lige fod med mænd. Dette skete efter årelang kamp fra kvindesagsforkæmpere. Samme grundlovsændring ændrede også valgsystemet til Landstinget og gjorde det mere demokratisk. Ved det første valg med kvindelig valgret i 1918 blev fire kvinder valgt ind i Folketinget. Danmarks første kvindelige minister, Nina Bang, blev udnævnt i 1924. Grundlovsændringen i 1915 var et resultat af internationale påvirkninger og dansk kvindebevægelses ihærdige arbejde."
+            },
+            {
+                id: 10,
+                question: "Hvornår fik Danmark sin første kvindelige minister?",
+                options: ["1924", "1947", "1975"],
+                correct: 0,
+                category: "læremateriale",
+                background: "Nina Bang blev Danmarks første kvindelige minister i 1924, kun seks år efter kvinder fik stemmeret. Hun var undervisningsminister i Socialdemokratisk regering.",
+                extraInfo: "Nina Bang (Socialdemokratiet) blev udnævnt som undervisningsminister i Thorvald Staunings regering den 23. april 1924 og var dermed Danmarks første kvindelige minister. Dette var bemærkelsesværdigt tidligt set i internationalt perspektiv. Nina Bang var uddannet historiker og havde været medlem af Folketinget siden 1918. Hun sad som minister indtil 1926. Det skulle dog vare mange år, før der igen blev kvindelige ministre i Danmark. I dag er kønsfordelingen blandt ministre betydeligt mere ligeligt."
+            },
+            {
+                id: 11,
+                question: "Hvor mange kommuner er der i Danmark?",
+                options: ["275", "179", "98"],
+                correct: 2,
+                category: "læremateriale",
+                background: "Danmark har 98 kommuner efter kommunalreformen i 2007. Før reformen var der 271 kommuner, men disse blev slået sammen til færre og større enheder.",
+                extraInfo: "Kommunalreformen, der trådte i kraft den 1. januar 2007, reducerede antallet af kommuner fra 271 til 98. Samtidig blev de 13 amter nedlagt og erstattet af fem regioner. Formålet var at skabe større og mere økonomisk robuste kommuner, der kunne løfte flere opgaver. De nye kommuner overtog flere opgaver fra de gamle amter, herunder folkeskoler, ældrepleje, socialområdet og miljøområdet. Reformen var en af de største strukturændringer i dansk offentlig forvaltning nogensinde. Bornholm er både kommune og region."
+            },
+            {
+                id: 12,
+                question: "Hvilket af følgende områder har kommunerne ansvaret for driften af?",
+                options: ["Politi", "Ældrepleje", "Universiteter"],
+                correct: 1,
+                category: "læremateriale",
+                background: "Kommunerne har ansvaret for ældrepleje, herunder plejehjem og hjemmepleje. Dette er en af kommunernes største opgaver og en central velfærdsydelse.",
+                extraInfo: "Ældrepleje er et kommunalt ansvarsområde og udgør en stor del af kommunernes budgetter. Kommunerne driver plejehjem, plejecentre, hjemmepleje og hjemmesygepleje. Ældre borgere har ret til at vælge mellem forskellige leverandører af ældrepleje. Politi er et statsligt ansvarsområde under Justitsministeriet, ikke kommunalt. Universiteter er også statslige institutioner under Uddannelses- og Forskningsministeriet. Andre vigtige kommunale områder omfatter folkeskoler, børnehaver, socialområdet, jobcentre og kultur- og fritidstilbud."
+            },
+            {
+                id: 13,
+                question: "Inden for hvilket af følgende områder har Danmark et forbehold i forhold til samarbejdet i EU?",
+                options: ["Forsvar", "Miljø", "Landbrug"],
+                correct: 0,
+                category: "læremateriale",
+                background: "Danmark har et forsvarsforbehold over for EU, som betyder, at Danmark ikke deltager i EU's fælles forsvars- og sikkerhedspolitik. Dette forbehold blev indført efter Maastricht-traktaten.",
+                extraInfo: "Efter danskernes nej til Maastricht-traktaten i 1992 fik Danmark fire forbehold: forsvarsforbehold, retsforbehold, unionsborgerforbehold og euroen. Forsvarsforbeholdet betyder, at Danmark ikke deltager i militære EU-missioner eller EU's forsvarssamarbejde. Danmark deltog i stedet i NATO-samarbejdet. Den 1. juni 2022 afskaffede danskerne forsvarsforbeholdet ved en folkeafstemning, hvor 66,9% stemte ja til at afskaffe forbeholdet. Dette skete efter Ruslands invasion af Ukraine. Danmark har intet forbehold på miljø- eller landbrugsområdet, som er fuldt integreret i EU-samarbejdet."
+            },
+            {
+                id: 14,
+                question: "Hvornår blev regionerne oprettet?",
+                options: ["2007", "1968", "1929"],
+                correct: 0,
+                category: "læremateriale",
+                background: "De fem regioner blev oprettet i 2007 som led i kommunalreformen og erstattede de tidligere 13 amter. Regionerne har primært ansvar for sundhedsområdet.",
+                extraInfo: "Den 1. januar 2007 trådte kommunalreformen i kraft, hvor de 13 amter blev afskaffet og erstattet af fem regioner: Region Hovedstaden, Region Sjælland, Region Syddanmark, Region Midtjylland og Region Nordjylland. Regionerne fik primært ansvar for sygehusvæsenet og sundhedsområdet. De overtog også opgaver inden for regional udvikling og kollektiv trafik. I modsætning til amterne kan regionerne ikke opkræve skat, men finansieres gennem bloktilskud fra staten og kommunerne. Regionerne ledes af direkte valgte regionsråd."
+            },
+            {
+                id: 15,
+                question: "Hvornår fik Danmark sin første socialdemokratiske statsminister?",
+                options: ["1871", "1924", "1966"],
+                correct: 1,
+                category: "læremateriale",
+                background: "Thorvald Stauning blev Danmarks første socialdemokratiske statsminister i 1924. Han kom til at præge dansk politik i mellemkrigstiden og under Anden Verdenskrig.",
+                extraInfo: "Thorvald Stauning dannede sin første regering den 23. april 1924 som Danmarks første socialdemokratiske statsminister. Stauning var statsminister i to omgange: 1924-1926 og 1929-1942. Han er den dansk statsminister, der har siddet længst sammenlagt – over 15 år. Staunings regeringer gennemførte vigtige socialreformer, herunder Kanslergadeforliget i 1933, der bekæmpede arbejdsløsheden under Den Store Depression. Stauning ledede Danmark under den tyske besættelse indtil sin død i 1942. Hans tid markerede Socialdemokratiets gennembrud som ledende parti i dansk politik."
+            },
+            {
+                id: 16,
+                question: "Hvad arbejdede rødstrømpebevægelsen blandt andet for?",
+                options: ["Ligestilling mellem mænd og kvinder", "Indførelse af 12 års grundskole", "Folkepension til alle"],
+                correct: 0,
+                category: "læremateriale",
+                background: "Rødstrømpebevægelsen var en feministisk bevægelse i 1970'erne, der kæmpede for ligestilling mellem kønnene. Bevægelsen satte fokus på kvinders ret til lige løn, fri abort og lige muligheder.",
+                extraInfo: "Rødstrømpebevægelsen opstod i slutningen af 1960'erne og blomstrede i 1970'erne som en del af den internationale kvindebevægelse. Navnet kom fra en negativ betegnelse for feminister som 'blåstrømper', som bevægelsen vendte til 'rødstrømper' med reference til venstrefløjspolitik. Bevægelsen kæmpede for lige løn for lige arbejde, fri abort, bedre børnepasning, bekæmpelse af vold mod kvinder og ligestilling i hjemmet. Fri abort blev indført i 1973, delvist som resultat af deres arbejde. Rødstrømperne påvirkede dansk samfund dybtgående og lagde grundlaget for moderne ligestillingspolitik."
+            },
+            {
+                id: 17,
+                question: "Hvilken gruppe borgere blev i tusindtal hjulpet med at flygte fra Danmark til Sverige i oktober 1943?",
+                options: ["Danske kommunister", "Danske soldater", "Danske jøder"],
+                correct: 2,
+                category: "læremateriale",
+                background: "I oktober 1943 blev næsten alle danske jøder reddet til Sverige i en massiv redningsaktion. Omkring 7.000 jøder blev sejlet over Øresund før nazisterne kunne deportere dem.",
+                extraInfo: "I oktober 1943 planlagde tyskerne at arrestere alle danske jøder. Men efter et tip fra en tysk embedsmand organiserede den danske modstandsbevægelse og almindelige danskere en massiv redningsaktion. Over to uger blev cirka 7.200 jøder og 680 ikke-jødiske familiemedlemmer sejlet over Øresund til det neutrale Sverige i fiskerbåde og andre småfartøjer. Kun omkring 500 danske jøder blev fanget og sendt til Theresienstadt. Denne handling betragtes som et af de mest succesrige eksempler på civil modstand under Anden Verdenskrig. De fleste danske jøder vendte tilbage efter krigens afslutning."
+            },
+            {
+                id: 18,
+                question: "Hvem skrev i 1950'erne romanen Den kroniske uskyld?",
+                options: ["Ludvig Holberg", "Klaus Rifbjerg", "Peter Høeg"],
+                correct: 1,
+                category: "læremateriale",
+                background: "Klaus Rifbjerg skrev romanen 'Den kroniske uskyld' i 1958. Det er en af de mest kendte danske romaner fra 1950'erne og skildrer opvækst og seksualitet.",
+                extraInfo: "'Den kroniske uskyld' udkom i 1958 og blev Klaus Rifbjergs gennembrud som romanforfatter. Bogen handler om unge menneskers seksuelle opvågnen og var provokerende for sin tid. Rifbjerg (1931-2015) var en af Danmarks mest produktive og indflydelsesrige forfattere gennem mange årtier og skrev romaner, digte, skuespil og essays. Ludvig Holberg levede i 1700-tallet og skrev klassiske komedier. Peter Høeg er en moderne forfatter, kendt for 'Frøken Smillas fornemmelse for sne' (1992). Rifbjergs værk har haft stor betydning for dansk litteratur."
+            },
+            {
+                id: 19,
+                question: "Hvornår blev der indført fri abort?",
+                options: ["1935", "1951", "1973"],
+                correct: 2,
+                category: "læremateriale",
+                background: "Fri abort blev indført i Danmark i 1973, hvilket gav kvinder ret til selv at bestemme over abort inden udgangen af 12. uge. Dette var et resultat af kvindefrigørelsens kamp.",
+                extraInfo: "Den 1. oktober 1973 trådte loven om fri abort i kraft i Danmark, hvilket betød, at kvinder selv kunne bestemme, om de ville have abort inden 12. graviditetsugen. Før 1973 krævede abort godkendelse fra et abortankenævn baseret på medicinske, etiske eller sociale grunde. Indførelsen af fri abort var et resultat af flere års politisk kamp, især fra rødstrømpebevægelsen. I dag er abort gratis i Danmark og udføres på offentlige hospitaler. Efter 12. uge kræves særlig tilladelse. Danmark var et af de første lande i verden til at indføre fri abort."
+            },
+            {
+                id: 20,
+                question: "Har et homoseksuelt par ret til at indgå ægteskab?",
+                options: ["Ja", "Nej"],
+                correct: 0,
+                category: "læremateriale",
+                background: "Siden 2012 har homoseksuelle par ret til at indgå ægteskab i Danmark på lige fod med heteroseksuelle par. Danmark var verdens første land med registreret partnerskab i 1989.",
+                extraInfo: "Danmark var banebrydende på LGBT-rettigheder ved at indføre registreret partnerskab i 1989 som det første land i verden. Dette gav homoseksuelle par mange af de samme rettigheder som ægteskab, men ikke alle. Den 7. juni 2012 blev loven om ægteskab for alle vedtaget, så homoseksuelle par fik ret til at indgå ægteskab på lige fod med heteroseksuelle par, også i folkekirken (dog med præsters ret til at sige nej). Danmark har også siden 2010 tilladt homoseksuelle par at adoptere børn. Danmark betragtes internationalt som et foregangsland på LGBT-rettigheder."
+            },
+            {
+                id: 21,
+                question: "Hvem har som udgangspunkt forældremyndigheden, når en mor og far, der bor sammen, har et fælles barn?",
+                options: ["Faren og moren i fællesskab", "Moren", "Faren"],
+                correct: 0,
+                category: "læremateriale",
+                background: "Når forældre bor sammen, har de automatisk fælles forældremyndighed over deres fælles børn. Dette sikrer, at begge forældre har ret til at træffe beslutninger om barnet.",
+                extraInfo: "Ifølge dansk lov har forældre, der bor sammen, automatisk fælles forældremyndighed over deres fælles børn. Dette gælder både gifte og ugifte par. Fælles forældremyndighed betyder, at begge forældre har ret og pligt til at træffe beslutninger om barnets forhold, herunder skolegang, sundhed og bopæl. Hvis forældrene flytter fra hinanden, fortsætter de med fælles forældremyndighed, medmindre de aftaler noget andet eller retten træffer anden afgørelse. Historisk set havde kun moderen automatisk forældremyndighed, men lovgivningen har udviklet sig mod ligestilling mellem forældrene."
+            },
+            {
+                id: 22,
+                question: "Hvilken mærkedag fejres den 5. juni?",
+                options: ["Dronningens fødselsdag", "Danmarks befrielse", "Grundlovsdag"],
+                correct: 2,
+                category: "læremateriale",
+                background: "Grundlovsdag fejres den 5. juni til minde om Danmarks Riges Grundlov af 1849. Det er en halv fridag for mange danskere, og dagen markeres med politiske taler.",
+                extraInfo: "Grundlovsdag den 5. juni markerer underskrivelsen af Danmarks første grundlov i 1849, hvor Danmark gik fra enevælde til demokrati. Dagen er en halv fridag for mange lønmodtagere, og der holdes traditionen tro politiske møder og taler i parker og på torve rundt om i landet. Grundlovsdagen blev først fejret i 1891 og blev halv fridag i 1948. Dagen fejrer også grundlovsændringen i 1953, der blev vedtaget den 5. juni. Dronning Margrethe II's fødselsdag er 16. april, og Danmarks befrielse fejres 5. maj."
+            },
+            {
+                id: 23,
+                question: "Hvilke tre lande dannede Kalmarunionen i 1397?",
+                options: ["Danmark, Sverige og England", "Danmark, Norge og Sverige", "Danmark, England og Norge"],
+                correct: 1,
+                category: "læremateriale",
+                background: "Kalmarunionen fra 1397 forenede Danmark, Norge og Sverige under én monark. Unionen varede i over 100 år og var domineret af Danmark.",
+                extraInfo: "Kalmarunionen blev indgået i den svenske by Kalmar i 1397 og forenede de tre skandinaviske kongeriger under dronning Margrete I. Formålet var at skabe en modvægt til Hanseforbundet og at styrke de nordiske landes position. Danmark var den dominerende part i unionen. Sverige forlod unionen i 1523 under Gustav Vasa, mens Norge forblev i union med Danmark indtil 1814. Kalmarunionen var et forsøg på skandinavisk samling, men blev præget af konflikter, især mellem Danmark og Sverige. Unionens flag var Dannebrog med tre kroner."
+            },
+            {
+                id: 24,
+                question: "Hvilken international organisation blev Danmark medlem af i 1945?",
+                options: ["EU", "WTO", "FN"],
+                correct: 2,
+                category: "læremateriale",
+                background: "Danmark blev medlem af FN (De Forenede Nationer) ved organisationens grundlæggelse i 1945. FN blev oprettet efter Anden Verdenskrig for at fremme fred og internationalt samarbejde.",
+                extraInfo: "Danmark underskrev FN-pagten den 26. juni 1945 i San Francisco og var blandt de 50 oprindelige medlemslande, da FN blev grundlagt. FN blev oprettet efter Anden Verdenskrig med det formål at forhindre nye verdenskrige og fremme fred, menneskerettigheder og international udvikling. Danmark har deltaget aktivt i FN-arbejdet, herunder i fredsbevarende operationer. Danmark blev medlem af EU's forgænger EF (EØF) i 1973, ikke 1945. WTO (Verdenshandelsorganisationen) blev først oprettet i 1995. Danmark har sæde i New York og er aktiv i FN's forskellige organer."
+            },
+            {
+                id: 25,
+                question: "Hvornår trådte loven om hjemmestyre i Grønland i kraft?",
+                options: ["1949", "1979", "2009"],
+                correct: 1,
+                category: "læremateriale",
+                background: "Grønlands hjemmestyre trådte i kraft den 1. maj 1979, hvilket gav Grønland selvstyre på en række områder. I 2009 blev dette udvidet med selvstyreloven.",
+                extraInfo: "Hjemmestyreloven fra 1979 gav Grønland selvstyre inden for en række områder som skole, kultur, miljø og råstoffer, mens forsvar, udenrigspolitik og pengepolitik forblev under dansk ansvar. Grønland fik sit eget landsting (nu Inatsisartut) og landsstyre (nu Naalakkersuisut). Den 21. juni 2009 trådte selvstyreloven i kraft, som udvidede Grønlands selvstyre betydeligt, herunder ret til udbyttet af råstoffer og mulighed for gradvis at overtage flere ansvarsområder. I 1949 ophørte Grønlands kolonistatus, og øen blev en del af Danmark. Grønland forlod EF i 1985 efter en folkeafstemning."
+            },
+            {
+                id: 26,
+                question: "I hvilket årti ophørte Danmarks Radios monopol og dermed eneretten til at sende dansk tv?",
+                options: ["1940'erne", "1960'erne", "1980'erne"],
+                correct: 2,
+                category: "læremateriale",
+                background: "Danmarks Radios monopol på tv-sendinger ophørte i 1980'erne med etableringen af TV2 i 1988. Dette åbnede for kommerciel tv-produktion i Danmark.",
+                extraInfo: "Danmarks Radio (DR) havde monopol på tv-sendinger i Danmark fra starten af dansk fjernsyn i 1951 og frem til 1980'erne. I 1988 startede TV2 som Danmarks anden landsdækkende tv-kanal med reklameindtægter som finansiering. Dette brød DR's mangeårige monopol. I 1990'erne kom yderligere kanaler til med satellit- og kabeltv. TV2 blev etableret som en offentlig virksomhed med kommerciel finansiering. Siden har medielandskabet udviklet sig eksplosivt med streaming-tjenester og sociale medier. DR finansieres i dag gennem public service-licens (nu medielicens)."
+            },
+            {
+                id: 27,
+                question: "Hvilken bevægelse fik Grundtvig i særlig grad betydning for i 1800-tallet?",
+                options: ["Højskolebevægelsen", "Arbejderbevægelsen", "Modstandsbevægelsen"],
+                correct: 0,
+                category: "læremateriale",
+                background: "N.F.S. Grundtvig var inspirator for højskolebevægelsen, der etablerede folkeoplysende højskoler i Danmark fra 1840'erne. Den første folkehøjskole blev grundlagt i Rødding i 1844.",
+                extraInfo: "N.F.S. Grundtvig (1783-1872) var præst, forfatter, historiker og politiker, hvis tanker om 'livet i skolen' og folkelig dannelse inspirerede til oprettelsen af folkehøjskoler. Den første højskole blev grundlagt i Rødding i 1844. Grundtvigs vision var en skole for livet, hvor unge kunne modtage almen dannelse uden eksaminer. Højskolerne blev vigtige for oplysning på landet og styrkede dansk national identitet. I dag findes der over 70 folkehøjskoler i Danmark med forskellige profiler. Grundtvigs salmer synges stadig i Folkekirken, og han betragtes som en af Danmarks vigtigste åndelige skikkelser."
+            },
+            {
+                id: 28,
+                question: "Hvad hedder Danmarks nationalsang med tekst af Adam Oehlenschläger?",
+                options: ["I Danmark er jeg født", "Vi elsker vort land", "Der er et yndigt land"],
+                correct: 2,
+                category: "læremateriale",
+                background: "Danmarks nationalsang 'Der er et yndigt land' blev skrevet af Adam Oehlenschläger i 1819 og er en hyldest til Danmark og dansk natur.",
+                extraInfo: "'Der er et yndigt land' blev skrevet af digteren Adam Oehlenschläger i 1819, og melodien blev komponeret af H.E. Krøyer i 1835. Sangen priser Danmarks natur med bøgeskove og salte østerstrand. Danmark har faktisk to nationalsange: 'Der er et yndigt land' bruges ved civile begivenheder, mens 'Kong Christian stod ved højen mast' bruges ved kongelige og militære lejligheder. 'I Danmark er jeg født' er en kendt sang af H.C. Andersen, men ikke nationalsang. 'Vi elsker vort land' er Norges nationalsang. 'Der er et yndigt land' synges ofte ved sportsbegivenheder og nationale højtideligheder."
+            },
+            {
+                id: 29,
+                question: "Hvem modtog i 1922 Nobelprisen i fysik?",
+                options: ["Niels Bohr", "Jens Christian Skou", "Johannes V. Jensen"],
+                correct: 0,
+                category: "læremateriale",
+                background: "Niels Bohr modtog Nobelprisen i fysik i 1922 for sin forskning i atomers struktur. Han er en af Danmarks mest berømte videnskabsmænd og grundlægger af Niels Bohr Institutet.",
+                extraInfo: "Niels Bohr (1885-1962) fik Nobelprisen i fysik i 1922 for sine banebrydende arbejder om atomers struktur og stråling. Hans atommodel fra 1913 var revolutionerende for moderne fysik. Bohr grundlagde Teoretisk Fysik Institut i København i 1921 (nu Niels Bohr Institutet) og skabte et internationalt centrum for kvantemekanik. Under Anden Verdenskrig flygtede Bohr til Sverige og senere USA, hvor han bidrog til atombombeprojektet. Jens Christian Skou fik Nobelprisen i kemi i 1997. Johannes V. Jensen fik Nobelprisen i litteratur i 1944. Bohrs søn, Aage Bohr, fik også Nobelprisen i fysik i 1975."
+            },
+            {
+                id: 30,
+                question: "Hvornår blev det ved en folkeafstemning i Island besluttet at oprette en selvstændig republik uafhængig af Danmark?",
+                options: ["1901", "1918", "1944"],
+                correct: 2,
+                category: "læremateriale",
+                background: "Island blev selvstændig republik i 1944 efter en folkeafstemning, hvor et stort flertal stemte for uafhængighed fra Danmark. Dette skete under Anden Verdenskrig, mens Danmark var besat.",
+                extraInfo: "Island havde været i union med Danmark siden 1380 og fik hjemmestyre i 1874 og senere større selvstyre i 1918. Den 17. juni 1944 erklærede Island sig som selvstændig republik efter en folkeafstemning, hvor 97% stemte for uafhængighed. Dette skete under Anden Verdenskrig, mens Danmark var besat af Tyskland og ikke kunne protestere. Danmarks regering accepterede senere Islands selvstændighed. Island var blevet besat af Storbritannien og senere USA under krigen. Den danske konge var formelt statsoverhoved for Island fra 1918-1944. Islands nationaldag er 17. juni til minde om uafhængigheden."
+            },
+            {
+                id: 31,
+                question: "Fra hvilket af følgende lande kom der flest indvandrere til Danmark i 1960'erne?",
+                options: ["Ungarn", "Tyrkiet", "Vietnam"],
+                correct: 1,
+                category: "læremateriale",
+                background: "I 1960'erne kom der mange 'gæstearbejdere' fra Tyrkiet til Danmark for at arbejde i industrien. Dette var starten på betydelig indvandring fra ikke-vestlige lande.",
+                extraInfo: "I 1960'erne og begyndelsen af 1970'erne kom der mange såkaldte 'gæstearbejdere' til Danmark, primært fra Tyrkiet, men også fra Pakistan og Jugoslavien. De blev rekrutteret til at arbejde i industrien, hvor der var mangel på arbejdskraft under den økonomiske højkonjunktur. Tanken var oprindeligt, at de skulle vende tilbage til deres hjemlande, men mange blev i Danmark og fik efterfølgende familiesammenført. Dette blev starten på Danmarks moderne multietniske samfund. Ungarske flygtninge kom primært i 1956 efter opstanden mod Sovjetunionen. Vietnamesiske flygtninge kom i større tal i 1970'erne og 1980'erne efter Vietnamkrigen."
+            },
+            {
+                id: 32,
+                question: "Hvilket af følgende politiske partier er ældst?",
+                options: ["Det Konservative Folkeparti", "Socialistisk Folkeparti", "Dansk Folkeparti"],
+                correct: 0,
+                category: "læremateriale",
+                background: "Det Konservative Folkeparti er Danmarks ældste eksisterende politiske parti, grundlagt i 1915. Partiet har rødder tilbage til Højre, der blev grundlagt i 1848.",
+                extraInfo: "Det Konservative Folkeparti blev formelt grundlagt i 1915 som en fortsættelse af partiet Højre fra 1848, hvilket gør det til Danmarks ældste parti med kontinuerlig eksistens. Venstre blev også grundlagt i 1870'erne. Socialistisk Folkeparti (SF) blev grundlagt i 1959 af tidligere kommunister, der brød med Danmarks Kommunistiske Parti. Dansk Folkeparti blev grundlagt så sent som i 1995 efter en udbrydelse fra Fremskridtspartiet. Det Konservative Folkeparti har haft flere statsministre, herunder Poul Schlüter (1982-1993), der var Danmarks første konservative statsminister siden 1901."
+            },
+            {
+                id: 33,
+                question: "Hvad er Karen Blixen kendt for?",
+                options: ["Hun var balletdanser", "Hun var skuespiller", "Hun var forfatter"],
+                correct: 2,
+                category: "læremateriale",
+                background: "Karen Blixen var en verdensberømt dansk forfatter, kendt for værker som 'Babettes gæstebud' og 'Den afrikanske farm'. Hun levede i Afrika i mange år og skrev på både dansk og engelsk.",
+                extraInfo: "Karen Blixen (1885-1962), med kunstnernavnet Isak Dinesen, er en af Danmarks mest internationalt anerkendte forfattere. Hun boede i Kenya 1914-1931 og drev en kaffeplantage, hvilket hun beskrev i 'Den afrikanske farm' (1937). Hendes mest kendte værk er 'Babettes gæstebud' (1958), som blev filmatiseret og vandt en Oscar i 1988. Blixen skrev på både dansk og engelsk og blev flere gange nomineret til Nobelprisen i litteratur. Hun boede på Rungstedlund nord for København, som i dag er museum. Hendes fortællinger kombinerer eventyrlige elementer med eksistentielle temaer."
+            },
+            {
+                id: 34,
+                question: "I hvilket år blev Øresundsbroen åbnet?",
+                options: ["I 1970", "I 1985", "I 2000"],
+                correct: 2,
+                category: "læremateriale",
+                background: "Øresundsbroen blev åbnet den 1. juli 2000 og forbinder Danmark og Sverige over Øresund. Broen er et kombineret motorvejs- og jernbaneprojekt.",
+                extraInfo: "Øresundsbroen blev officielt indviet af dronning Margrethe II og Sveriges konge Carl XVI Gustaf den 1. juli 2000. Forbindelsen består af en 7,8 km lang bro, en kunstig ø (Peberholm) og en 4 km lang tunnel under sejlrenden. Den samlede forbindelse er 16 km lang og forbinder København med Malmø. Broen har haft stor betydning for Øresundsregionen og har skabt tættere integration mellem Danmark og Sverige. Titusinder af mennesker pendler dagligt mellem landene. Byggeriet varede fra 1995 til 2000 og kostede omkring 30 milliarder kroner. Broen er også kendt fra den svensk-danske tv-serie 'Broen/Bron'."
+            },
+            {
+                id: 35,
+                question: "Hvilket af følgende partier stemte arbejdere typisk på i midten af 1900-tallet?",
+                options: ["Dansk Folkeparti", "Socialdemokratiet", "Venstresocialisterne"],
+                correct: 1,
+                category: "læremateriale",
+                background: "Socialdemokratiet var arbejdernes parti i midten af 1900-tallet og repræsenterede fagbevægelsen og arbejderklassen. Partiet dominerede dansk politik i store dele af århundredet.",
+                extraInfo: "Socialdemokratiet blev grundlagt i 1871 og blev arbejderbevægelsens politiske arm. I midten af 1900-tallet havde partiet tæt tilknytning til fagbevægelsen (LO), og langt de fleste industriarbejdere og lønmodtagere stemte socialdemokratisk. Partiet sad i regering det meste af perioden fra 1924 til 1982 og opbyggede den danske velfærdsstat. Dansk Folkeparti blev først grundlagt i 1995 og var derfor ikke til stede i midten af 1900-tallet. Venstresocialisterne eksisterede kun fra 1967-1968 og blev derefter til Socialistisk Folkeparti. Socialdemokratiet var længe Danmarks største parti med over 40% af stemmerne."
+            },
+            {
+                id: 36,
+                question: "Hvilket ministerium udsteder de officielle rejsevejledninger i forbindelse med COVID-19?",
+                options: ["Udenrigsministeriet", "Sundheds- og Ældreministeriet", "Statsministeriet"],
+                correct: 0,
+                category: "aktuel",
+                background: "Udenrigsministeriet udsteder rejsevejledninger, der informerer danske borgere om sikkerhedsforhold og sundhedsrisici i forskellige lande, herunder under COVID-19-pandemien.",
+                extraInfo: "Udenrigsministeriet har ansvaret for at udstede officielle rejsevejledninger for alle lande i verden. Under COVID-19-pandemien fra 2020 blev disse vejledninger opdateret hyppigt baseret på smittesituationen i forskellige lande. Rejsevejledningerne kategoriserede lande efter farve (grøn, gul, orange, rød) afhængigt af smitterisiko. Sundheds- og Ældreministeriet håndterede de sundhedsfaglige aspekter af pandemien i Danmark, mens Udenrigsministeriet fokuserede på internationale rejser. Vejledningerne var afgørende for danskeres mulighed for at rejse under pandemien. I november 2020 var mange lande stadig markeret som 'frarådes ikke-nødvendige rejser' på grund af høje smittetal."
+            },
+            {
+                id: 37,
+                question: "Hvad hedder Radikale Venstres politiske leder?",
+                options: ["Pernille Skipper", "Pia Olsen Dyhr", "Sofie Carsten Nielsen"],
+                correct: 2,
+                category: "aktuel",
+                background: "Sofie Carsten Nielsen blev formand for Radikale Venstre i 2020 og var partiets politiske leder ved testtidspunktet i november 2020.",
+                extraInfo: "Sofie Carsten Nielsen blev valgt som politisk leder for Radikale Venstre den 25. oktober 2020 og afløste Morten Østergaard, der trådte tilbage efter beskyldninger om sexchikane. Hun var tidligere været næstformand i partiet. Radikale Venstre er et socialliberalt centrum-venstre parti grundlagt i 1905. Pernille Skipper var på daværende tidspunkt politisk ordfører for Enhedslisten, ikke Radikale Venstre. Pia Olsen Dyhr var politisk leder for Socialistisk Folkeparti. Sofie Carsten Nielsen har en baggrund som forskningschef og har været medlem af Folketinget siden 2011."
+            },
+            {
+                id: 38,
+                question: "Hvilken meget omtalt aftale indgik regeringen med en række partier i efteråret 2020?",
+                options: ["En aftale om en folkeskolereform", "En aftale om ret til tidlig pension", "En aftale om afskaffelse af værnepligten"],
+                correct: 1,
+                category: "aktuel",
+                background: "I oktober 2020 indgik regeringen sammen med flere partier en aftale om ret til tidlig pension for nedslidte personer. Aftalen kom efter politisk pres og valgløfter fra Socialdemokratiet.",
+                extraInfo: "Aftalen om ret til tidlig pension blev indgået den 10. oktober 2020 mellem regeringen (Socialdemokratiet), Radikale Venstre, SF, Enhedslisten og Alternativet. Aftalen gav særligt nedslidte borgere mulighed for at trække sig tidligere tilbage fra arbejdsmarkedet med en folkepension. Dette var et centralt valgløfte fra Socialdemokratiet ved folketingsvalget i 2019. Aftalen blev også kaldt 'Arne-pensionen' efter LO-formand Lizette Risgaard brugte navnet Arne som eksempel på en nedslidt arbejder. Ordningen skulle træde i kraft fra 1. januar 2021 og gælder for personer, der har været mindst 42-44 år på arbejdsmarkedet."
+            },
+            {
+                id: 39,
+                question: "Hvilket af følgende emner satte tv-vært Sofie Linde fokus på i et tv-show i august 2020?",
+                options: ["Terrorisme", "Racisme", "Sexisme"],
+                correct: 2,
+                category: "aktuel",
+                background: "Sofie Linde holdt en tale ved Zulu Comedy Galla i august 2020, hvor hun delte sine oplevelser med sexisme og krænkende adfærd i tv-branchen. Dette startede en #MeToo-bølge i Danmark.",
+                extraInfo: "Den 27. august 2020 holdt tv-vært Sofie Linde en stærkt personlig tale ved Zulu Comedy Galla, hvor hun fortalte om seksuel chikane og magtmisbrug i tv-branchen. Hun beskrev, hvordan en 'magtfuld mand' havde truet hendes karriere, hvis hun ikke gjorde seksuelle tjenester. Talen udløste en massiv #MeToo-bølge i Danmark, især i medie- og underholdningsbranchen. Hundredvis af kvinder stod frem med lignende historier. Talen førte til politiske tiltag mod sexisme og seksuel chikane, herunder bedre beskyttelse af ofre. Sofie Lindes tale blev et vendepunkt i debatten om magtmisbrug og sexisme i Danmark."
+            },
+            {
+                id: 40,
+                question: "Hvilken af følgende borgmestre gik af i oktober 2020?",
+                options: ["Borgmester i Aarhus Jacob Bundsgaard", "Overborgmester i København Frank Jensen", "Borgmester i Odense Peter Rahbæk Juel"],
+                correct: 1,
+                category: "aktuel",
+                background: "Frank Jensen trådte tilbage som overborgmester i København i oktober 2020 efter beskyldninger om grænseoverskridende adfærd over for kvinder. Han havde været overborgmester siden 2010.",
+                extraInfo: "Frank Jensen (Socialdemokratiet) meddelte sin afgang som overborgmester i København den 19. oktober 2020 efter flere kvinder havde beskyldt ham for grænseoverskridende og sexistisk adfærd. Beskyldningerne kom i kølvandet på #MeToo-bølgen efter Sofie Lindes tale. Jensen havde været overborgmester siden 2010 og var en af Danmarks mest magtfulde politikere. Han erkendte, at hans adfærd havde været upassende. Sophie Hæstorp Andersen (S) overtog posten som overborgmester. Sagen understregede behovet for kulturændringer i dansk politik og ledelse. Jacob Bundsgaard fortsatte som borgmester i Aarhus, og Peter Rahbæk Juel fortsatte i Odense."
+            }
+        ];
+
+        function App() {
+            const [answers, setAnswers] = useState({});
+            const [submitted, setSubmitted] = useState(false);
+            const [expandedInfo, setExpandedInfo] = useState({});
+
+            const handleAnswer = (questionId, optionIndex) => {
+                if (!submitted) {
+                    setAnswers({ ...answers, [questionId]: optionIndex });
+                }
+            };
+
+            const handleSubmit = () => {
+                if (Object.keys(answers).length === questions.length) {
+                    setSubmitted(true);
+                }
+            };
+
+            const handleReset = () => {
+                setAnswers({});
+                setSubmitted(false);
+                setExpandedInfo({});
+                window.scrollTo(0, 0);
+            };
+
+            const toggleExtraInfo = (questionId) => {
+                setExpandedInfo(prev => ({
+                    ...prev,
+                    [questionId]: !prev[questionId]
+                }));
+            };
+
+            const correctCount = submitted
+                ? questions.reduce((count, q) => count + (answers[q.id] === q.correct ? 1 : 0), 0)
+                : 0;
+
+            const passed = correctCount >= 32;
+            const allAnswered = Object.keys(answers).length === questions.length;
+
+            return (
+                <div className="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100 py-8 px-4">
+                    <div className="max-w-4xl mx-auto">
+                        <div className="bg-white rounded-lg shadow-xl p-8 mb-8">
+                            <h1 className="text-4xl font-bold text-center mb-2 text-indigo-900">
+                                Indfødsretsprøven af 2015
+                            </h1>
+                            <p className="text-center text-gray-600 mb-6">
+                                Onsdag den 25. november 2020
+                            </p>
+
+                            {!submitted ? (
+                                <>
+                                    <div className="bg-blue-50 border-l-4 border-blue-500 p-4 mb-6">
+                                        <p className="text-sm text-gray-700">
+                                            <strong>Om prøven:</strong> Indfødsretsprøven består af 40 spørgsmål om danske samfundsforhold, dansk kultur og historie.
+                                            For at bestå skal du svare rigtigt på mindst 32 ud af 40 spørgsmål.
+                                        </p>
+                                        <p className="text-sm text-gray-700 mt-2">
+                                            <strong>Tid:</strong> 45 minutter (ikke håndhævet i denne digital version)
+                                        </p>
+                                    </div>
+
+                                    <div className="mb-6 bg-indigo-50 p-4 rounded-lg">
+                                        <div className="flex justify-between items-center">
+                                            <span className="text-lg font-semibold text-indigo-900">
+                                                Fremskridt: {Object.keys(answers).length} / {questions.length}
+                                            </span>
+                                            <span className="text-sm text-gray-600">
+                                                {allAnswered ? '✓ Alle spørgsmål besvaret' : `${questions.length - Object.keys(answers).length} tilbage`}
+                                            </span>
+                                        </div>
+                                        <div className="w-full bg-gray-200 rounded-full h-2 mt-2">
+                                            <div
+                                                className="bg-indigo-600 h-2 rounded-full transition-all duration-300"
+                                                style={{ width: `${(Object.keys(answers).length / questions.length) * 100}%` }}
+                                            ></div>
+                                        </div>
+                                    </div>
+                                </>
+                            ) : (
+                                <div className={`mb-6 p-6 rounded-lg ${passed ? 'bg-green-50 border-2 border-green-500' : 'bg-red-50 border-2 border-red-500'}`}>
+                                    <h2 className={`text-2xl font-bold mb-2 ${passed ? 'text-green-900' : 'text-red-900'}`}>
+                                        {passed ? '✓ Bestået!' : '✗ Ikke bestået'}
+                                    </h2>
+                                    <p className="text-lg mb-2">
+                                        Du svarede rigtigt på <strong>{correctCount} ud af {questions.length}</strong> spørgsmål.
+                                    </p>
+                                    <p className="text-sm text-gray-700">
+                                        {passed
+                                            ? 'Tillykke! Du har bestået Indfødsretsprøven.'
+                                            : `Du skal have mindst 32 rigtige svar for at bestå. Du manglede ${32 - correctCount} rigtige svar.`
+                                        }
+                                    </p>
+                                </div>
+                            )}
+                        </div>
+
+                        <div className="space-y-6">
+                            {questions.map((q, index) => (
+                                <div key={q.id} className="bg-white rounded-lg shadow-md p-6">
+                                    <div className="flex items-start mb-4">
+                                        <span className="bg-indigo-600 text-white rounded-full w-8 h-8 flex items-center justify-center font-bold mr-3 flex-shrink-0">
+                                            {index + 1}
+                                        </span>
+                                        <div className="flex-1">
+                                            <h3 className="text-lg font-semibold text-gray-800 mb-3">{q.question}</h3>
+                                            <div className="space-y-2">
+                                                {q.options.map((option, optIndex) => {
+                                                    const isSelected = answers[q.id] === optIndex;
+                                                    const isCorrect = optIndex === q.correct;
+                                                    const showResult = submitted;
+
+                                                    let bgColor = 'bg-gray-50 hover:bg-gray-100';
+                                                    let borderColor = 'border-gray-300';
+                                                    let textColor = 'text-gray-800';
+
+                                                    if (showResult && isCorrect) {
+                                                        bgColor = 'bg-green-100';
+                                                        borderColor = 'border-green-500';
+                                                        textColor = 'text-green-900';
+                                                    } else if (showResult && isSelected && !isCorrect) {
+                                                        bgColor = 'bg-red-100';
+                                                        borderColor = 'border-red-500';
+                                                        textColor = 'text-red-900';
+                                                    } else if (isSelected) {
+                                                        bgColor = 'bg-blue-100';
+                                                        borderColor = 'border-blue-500';
+                                                    }
+
+                                                    return (
+                                                        <button
+                                                            key={optIndex}
+                                                            onClick={() => handleAnswer(q.id, optIndex)}
+                                                            disabled={submitted}
+                                                            className={`w-full text-left p-3 rounded-lg border-2 transition-all ${bgColor} ${borderColor} ${textColor} ${!submitted ? 'cursor-pointer' : 'cursor-default'}`}
+                                                        >
+                                                            <span className="font-semibold">{String.fromCharCode(65 + optIndex)}:</span> {option}
+                                                            {showResult && isCorrect && <span className="ml-2">✓</span>}
+                                                            {showResult && isSelected && !isCorrect && <span className="ml-2">✗</span>}
+                                                        </button>
+                                                    );
+                                                })}
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    {submitted && (
+                                        <div className="mt-4 pt-4 border-t border-gray-200">
+                                            <div className="bg-blue-50 p-4 rounded-lg mb-3">
+                                                <p className="text-sm text-gray-800 leading-relaxed">
+                                                    <strong>Baggrund:</strong> {q.background}
+                                                </p>
+                                            </div>
+
+                                            <button
+                                                onClick={() => toggleExtraInfo(q.id)}
+                                                className="w-full bg-indigo-100 hover:bg-indigo-200 text-indigo-900 py-2 px-4 rounded-lg transition-colors flex items-center justify-between"
+                                            >
+                                                <span className="font-medium">
+                                                    {expandedInfo[q.id] ? 'Skjul yderligere information' : 'Vis yderligere information'}
+                                                </span>
+                                                <span className="text-xl">
+                                                    {expandedInfo[q.id] ? '▲' : '▼'}
+                                                </span>
+                                            </button>
+
+                                            {expandedInfo[q.id] && (
+                                                <div className="mt-3 bg-indigo-50 p-4 rounded-lg">
+                                                    <p className="text-sm text-gray-800 leading-relaxed whitespace-pre-line">
+                                                        {q.extraInfo}
+                                                    </p>
+                                                </div>
+                                            )}
+
+                                            <div className="mt-3">
+                                                <span className={`inline-block px-3 py-1 rounded-full text-xs font-semibold ${
+                                                    q.category === 'aktuel' ? 'bg-purple-100 text-purple-800' : 'bg-gray-100 text-gray-800'
+                                                }`}>
+                                                    {q.category === 'aktuel' ? 'Aktuelt spørgsmål' : 'Læremateriale'}
+                                                </span>
+                                            </div>
+                                        </div>
+                                    )}
+                                </div>
+                            ))}
+                        </div>
+
+                        <div className="mt-8 bg-white rounded-lg shadow-xl p-6">
+                            {!submitted ? (
+                                <button
+                                    onClick={handleSubmit}
+                                    disabled={!allAnswered}
+                                    className={`w-full py-4 px-6 rounded-lg font-bold text-lg transition-all ${
+                                        allAnswered
+                                            ? 'bg-indigo-600 hover:bg-indigo-700 text-white cursor-pointer'
+                                            : 'bg-gray-300 text-gray-500 cursor-not-allowed'
+                                    }`}
+                                >
+                                    {allAnswered ? 'Indsend besvarelse' : `Besvar alle spørgsmål (${Object.keys(answers).length}/${questions.length})`}
+                                </button>
+                            ) : (
+                                <button
+                                    onClick={handleReset}
+                                    className="w-full bg-indigo-600 hover:bg-indigo-700 text-white py-4 px-6 rounded-lg font-bold text-lg transition-all"
+                                >
+                                    Tag testen igen
+                                </button>
+                            )}
+                        </div>
+
+                        <div className="mt-6 text-center text-sm text-gray-600">
+                            <p>Indfødsretsprøven af 2015 · 25. november 2020</p>
+                            <p className="mt-1">40 spørgsmål · Krav: Mindst 32 rigtige svar</p>
+                        </div>
+                    </div>
+                </div>
+            );
+        }
+
+        ReactDOM.render(<App />, document.getElementById('root'));
+    </script>
+</body>
+</html>

@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Indfødsretsprøven - 3. juni 2020</title>
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body>
+    <div id="root"></div>
+
+    <script type="text/babel">
+        const { useState } = React;
+
+        const questions = [
+            {
+                id: 1,
+                question: "Må en dommer bære religiøse symboler i en retssal i Danmark?",
+                options: ["Ja", "Nej"],
+                correct: 1,
+                category: "læremateriale",
+                background: "I Danmark må dommere ikke bære religiøse symboler i retssalen. Dette er en del af retsvæsenets neutralitet og skal sikre, at dommere fremstår upartiske.",
+                extraInfo: "Domstolsstyrelsen har fastslået, at dommere ikke må bære synlige religiøse symboler som f.eks. tørklæde, turban, kippa eller store kors i retssalen. Dette er begrundet i hensynet til retsvæsenets neutralitet og offentlighedens tillid til, at dommere er upartiske. Reglen gælder kun i retssalen under retsmøder, ikke i dommerens øvrige arbejde. Andre offentligt ansatte har derimod som udgangspunkt ret til at bære religiøse symboler. Debatten om religiøse symboler i det offentlige rum har været genstand for megen diskussion i Danmark."
+            },
+            {
+                id: 2,
+                question: "Hvor gammel skal man ifølge dansk lov være for at blive gift uden nogen særlig tilladelse?",
+                options: ["Mindst 14 år", "Mindst 16 år", "Mindst 18 år"],
+                correct: 2,
+                category: "læremateriale",
+                background: "I Danmark skal man være mindst 18 år for at indgå ægteskab uden særlig tilladelse. Dette sikrer, at begge parter er myndige og kan træffe beslutningen selvstændigt.",
+                extraInfo: "Siden 2017 har Danmark haft en lovgivning, der kræver, at begge parter skal være fyldt 18 år for at kunne indgå ægteskab. Tidligere var det muligt at blive gift som 15-17-årig med særlig tilladelse fra familieretshuset eller Ankestyrelsen, men denne mulighed blev fjernet for at bekæmpe tvangsægteskaber. Loven blev strammet efter internationale anbefalinger og for at beskytte unge mod at blive tvunget til ægteskab. Danmark var et af de sidste nordiske lande til at indføre 18-års grænsen uden undtagelser. Overtrædelse kan medføre straf."
+            },
+            {
+                id: 3,
+                question: "Hvor længe kan politiet tilbageholde en anholdt person, der har lovligt ophold i Danmark, før personen skal stilles for en dommer?",
+                options: ["I op til 1 døgn", "I op til 3 døgn", "I op til 1 uge"],
+                correct: 0,
+                category: "læremateriale",
+                background: "Politiet kan tilbageholde en anholdt person i op til 24 timer (1 døgn), hvorefter personen skal stilles for en dommer. Dette er en vigtig retssikkerhedsgaranti.",
+                extraInfo: "Ifølge retsplejeloven skal en anholdt person fremstilles i grundlovsforhør ved en dommer senest 24 timer efter anholdelsen (op til 1 døgn). Dette er en grundlæggende retssikkerhedsgaranti, der sikrer, at ingen kan tilbageholdes af politiet i længere tid uden domstolskontrol. Ved grundlovsforhøret afgør dommeren, om der er grundlag for at varetægtsfængsle personen. Kun i helt særlige tilfælde kan fristen forlænges til 72 timer. Denne regel gælder for alle med lovligt ophold i Danmark. Retssikkerhedsprincippet er centralt i dansk retsstat."
+            },
+            {
+                id: 4,
+                question: "Hvad har regionerne ansvaret for at drive?",
+                options: ["Politi", "Sygehuse", "Børnehaver"],
+                correct: 1,
+                category: "læremateriale",
+                background: "Regionerne har ansvar for at drive sygehusene i Danmark. Dette er deres primære opgave siden kommunalreformen i 2007.",
+                extraInfo: "De fem danske regioner (Hovedstaden, Sjælland, Syddanmark, Midtjylland og Nordjylland) blev oprettet i 2007 og har primært ansvar for sundhedsområdet, herunder drift af alle offentlige sygehuse. Regionerne står også for den regionale udvikling, visse sociale institutioner og dele af den kollektive trafik. Politi er et statsligt ansvar under Justitsministeriet, organiseret i 12 politikredse. Børnehaver er et kommunalt ansvarsområde. Regionerne har ikke ret til at opkræve skat, men finansieres gennem bloktilskud fra staten og kommunerne samt aktivitetsbaserede bidrag."
+            },
+            {
+                id: 5,
+                question: "Hvornår blev grundloven sidst ændret?",
+                options: ["1849", "1920", "1953"],
+                correct: 2,
+                category: "læremateriale",
+                background: "Grundloven blev sidst ændret i 1953. Denne ændring indførte bl.a. ettkammersystemet (afskaffelse af Landstinget) og ændrede tronfølgeloven til at tillade kvindelig tronfølge.",
+                extraInfo: "Den nuværende grundlov fra 1953 er Danmarks fjerde grundlov. Ændringen i 1953 var omfattende: Landstinget blev afskaffet, så Danmark fik et etkammersystem (kun Folketinget), tronfølgeloven blev ændret til at tillade kvindelig tronfølge, og der blev indført mulighed for delegation af suverænitetsbeføjelser til internationale organisationer som f.eks. EU. Grundloven fra 1849 var den første demokratiske grundlov. Grundlovsændringen i 1915 gav kvinder valgret. Grundloven fra 1920 blev vedtaget efter Genforeningen. En grundlovsændring kræver to folketingsvalg og en folkeafstemning med særlige majoritetskrav."
+            },
+            {
+                id: 6,
+                question: "Hvilket land kom mange af landbrugets sæsonarbejdere fra i slutningen af 1800-tallet?",
+                options: ["Polen", "Tyrkiet", "USA"],
+                correct: 0,
+                category: "læremateriale",
+                background: "I slutningen af 1800-tallet kom mange polske sæsonarbejdere til Danmark for at arbejde i landbruget, især under høsten af sukkerroer. Dette var en af de første større bølger af arbejdskraftmigration til Danmark.",
+                extraInfo: "Fra omkring 1890'erne og frem kom der tusindvis af polske landarbejdere til Danmark som sæsonarbejdere, primært til roeharvest. Polen var dengang delt mellem Rusland, Tyskland og Østrig-Ungarn, og mange polakker søgte arbejde i udlandet. De arbejdede typisk fra foråret til efteråret og vendte så hjem. Denne migration fortsatte indtil 1. Verdenskrig. Polakkerne mødte ofte diskrimination og dårlige arbejdsforhold, men var vigtige for dansk landbrugs modernisering. Senere i 1960-70'erne kom gæstearbejdere primært fra Tyrkiet, Pakistan og Jugoslavien til industrien. Polske arbejdere er igen meget talrige i Danmark efter Polens EU-medlemskab i 2004."
+            },
+            {
+                id: 7,
+                question: "Kan alle under normale omstændigheder overvære møder i folketingssalen?",
+                options: ["Ja", "Nej"],
+                correct: 0,
+                category: "læremateriale",
+                background: "Ja, Folketingets møder er som udgangspunkt offentlige, og alle kan under normale omstændigheder overvære debatterne fra tilhørergalleriet. Dette er en vigtig del af demokratiets gennemsigtighed.",
+                extraInfo: "Grundlovens § 52 fastslår, at Folketingets møder er offentlige. Enhver borger kan derfor deltage som tilhører fra publikumsgalleriet på Christiansborg efter først-til-mølle-princippet. Dette er en vigtig demokratisk rettighed, der sikrer gennemsigtighed i den politiske proces. Møder kan dog lukkes i særlige tilfælde, hvis et flertal i Folketinget stemmer for det, f.eks. ved behandling af følsomme sikkerhedsspørgsmål. Udvalgsmøderne er derimod som udgangspunkt lukkede. Folketingets møder transmitteres også live på tv og internet, så alle kan følge med hjemmefra. Offentlighedsprincippet er fundamentalt for demokratiet."
+            },
+            {
+                id: 8,
+                question: "Hvilken instans har som sin primære opgave at kontrollere, om der er sket forsømmelser eller fejl i offentlige myndigheders sagsbehandling?",
+                options: ["Etisk Råd", "Folketingets Ombudsmand", "Pressenævnet"],
+                correct: 1,
+                category: "læremateriale",
+                background: "Folketingets Ombudsmand har til opgave at kontrollere den offentlige forvaltning og sikre, at borgernes rettigheder overholdes. Ombudsmanden kan undersøge klager over offentlige myndigheder.",
+                extraInfo: "Folketingets Ombudsmand blev oprettet i 1955 og er en uafhængig institution, der fører tilsyn med al offentlig forvaltning i Danmark. Ombudsmanden kan behandle klager fra borgere over offentlige myndigheders sagsbehandling og kan tage sager op af egen drift. Ombudsmanden kan udtale kritik og komme med henstillinger, men kan ikke træffe bindende afgørelser eller ændre myndighedernes beslutninger. Institutionen er vigtig for borgernes retssikkerhed. Det Etiske Råd rådgiver om bio- og genteknologiske spørgsmål. Pressenævnet behandler klager over medierne. Folketingets Ombudsmand er en central kontrolinstans i retssamfundet."
+            },
+            {
+                id: 9,
+                question: "Hvad hedder Kronprins Frederik og Kronprinsesse Marys ældste søn?",
+                options: ["Gorm", "Harald", "Christian"],
+                correct: 2,
+                category: "læremateriale",
+                background: "Prins Christian er Kronprins Frederik og Kronprinsesse Marys ældste søn, født den 15. oktober 2005. Han er nummer to i tronfølgen efter sin far.",
+                extraInfo: "Prins Christian blev født den 15. oktober 2005 på Rigshospitalet i København. Hans fulde navn er Christian Valdemar Henri John. Han blev døbt i Christiansborg Slotskirke den 21. januar 2006. Som den ældste søn af kronprinsen er han nummer to i den danske tronfølge efter sin far, Kronprins Frederik. Prins Christian har tre søskende: Prinsesse Isabella (født 2007) og tvillingerne Prins Vincent og Prinsesse Josephine (født 2011). Han konfirmerede i 2021 i Fredensborg Slotskirke. Prins Christian går i skole og repræsenterer gradvist den kongelige familie ved officielle arrangementer."
+            },
+            {
+                id: 10,
+                question: "Hvilket af følgende politiske partier er ældst?",
+                options: ["Liberal Alliance", "Radikale Venstre", "Socialistisk Folkeparti"],
+                correct: 1,
+                category: "læremateriale",
+                background: "Radikale Venstre er det ældste af de tre partier, grundlagt i 1905 som en udbrydelse fra Venstre. Partiet har været centralt i dansk politik i over 100 år.",
+                extraInfo: "Radikale Venstre blev grundlagt i 1905, da en gruppe Venstre-politikere brød ud og dannede et nyt parti med fokus på fredspolitik, demokratisering og social retfærdighed. Partiet blev stiftet af bl.a. C.Th. Zahle og Ove Rode. Socialistisk Folkeparti (SF) blev grundlagt meget senere i 1959 af tidligere kommunister, der brød med Danmarks Kommunistiske Parti efter ungarersk opstand. Liberal Alliance blev først grundlagt i 2007 (oprindeligt som Ny Alliance af Naser Khader) og skiftede senere navn. Radikale Venstre har deltaget i mange regeringer og været tungen på vægtskålen i dansk politik."
+            },
+            {
+                id: 11,
+                question: "Hvorfor kaldes folketingsvalget i 1973 for jordskredsvalget?",
+                options: ["Fordi der blev valgt flere kvinder end mænd til Folketinget", "Fordi der var mange vælgere, der stemte på nye partier", "Fordi Socialdemokratiet opnåede absolut flertal"],
+                correct: 1,
+                category: "læremateriale",
+                background: "Jordskredsvalget i 1973 betegnes sådan, fordi vælgerne i massivt omfang stemte på nye partier. Fem nye partier kom ind i Folketinget, og det etablerede partisystem blev kraftigt omrokeret.",
+                extraInfo: "Folketingsvalget den 4. december 1973 kaldes jordskredsvalget, fordi det revolutionerede dansk politik. Socialdemokratiet gik fra 37% til 26% af stemmerne. Fem nye partier kom i Folketinget: Fremskridtspartiet (Mogens Glistrup), Centrum-Demokraterne, Kristeligt Folkeparti, Retsforbundet og Danmarks Kommunistiske Parti. Fremskridtspartiet blev næststørste parti med 16%. I alt var der 10 partier i Folketinget efter valget. Vælgerne vendte ryggen til de gamle partier i protest mod høje skatter og stor offentlig sektor. Valget markerede begyndelsen på en ny periode i dansk politik med mange partier og mindretalsregeringer."
+            },
+            {
+                id: 12,
+                question: "Hvem kan være medlem af et udvalg i Folketinget?",
+                options: ["Politikere, der er medlemmer af Folketinget", "Embedsmænd, der er ansat i et ministerium"],
+                correct: 0,
+                category: "læremateriale",
+                background: "Kun folkevalgte politikere, der er medlemmer af Folketinget, kan være medlemmer af folketingsudvalgene. Embedsmænd kan ikke være medlemmer, selvom de kan deltage som rådgivere.",
+                extraInfo: "Folketingets udvalg består udelukkende af folketingsmedlemmer, der er fordelt efter partiernes styrke. Der er omkring 25 stående udvalg, som behandler lovforslag og forslag til folketingsbeslutninger inden for deres områder (f.eks. Finansudvalget, Uddannelsesudvalget). Embedsmænd fra ministerierne kan deltage i udvalgsmøderne som rådgivere og for at besvare spørgsmål, men de er ikke medlemmer og har ikke stemmeret. Udvalgsmøderne er som udgangspunkt lukkede, i modsætning til møderne i folketingssalen. Udvalgene er en vigtig del af det parlamentariske arbejde, hvor det detaljerede lovgivningsarbejde foregår."
+            },
+            {
+                id: 13,
+                question: "Hvilken dansk forfatter fik i 1944 Nobelprisen i litteratur?",
+                options: ["Klaus Rifbjerg", "Steen Steensen Blicher", "Johannes V. Jensen"],
+                correct: 2,
+                category: "læremateriale",
+                background: "Johannes V. Jensen modtog Nobelprisen i litteratur i 1944 for sin kraftfulde og fantasifulde lyrik samt hans forfatterskab generelt. Han er en af Danmarks mest betydningsfulde forfattere.",
+                extraInfo: "Johannes V. Jensen (1873-1950) fik Nobelprisen i litteratur i 1944 'for den sjældne styrke og frugtbarhed i hans poetiske fantasi, kombineret med intellektuel nysgerrighed og dristig, fornyende stil'. Han er kendt for sine myter, noveller og digte samt den store roman 'Den lange rejse' om menneskeslægtens vandring. Jensen skrev også mange essays og var fascineret af evolution og naturvidenskab. Klaus Rifbjerg (1931-2015) var en moderne dansk forfatter fra efterkrigstiden. Steen Steensen Blicher (1782-1848) var en af de store danske romantiske forfattere. Danmark har haft fire litterære nobelpristagere: Karl Gjellerup og Henrik Pontoppidan (begge 1917) samt Johannes V. Jensen (1944)."
+            },
+            {
+                id: 14,
+                question: "Hvilken dansk videnskabsmand er kendt for opdagelsen af elektromagnetismen?",
+                options: ["Niels Bohr", "Ole Rømer", "H.C. Ørsted"],
+                correct: 2,
+                category: "læremateriale",
+                background: "H.C. Ørsted opdagede i 1820 elektromagnetismen - at elektrisk strøm kan påvirke et magnetfelt. Denne opdagelse blev grundlaget for moderne elektroteknologi.",
+                extraInfo: "Hans Christian Ørsted (1777-1851) opdagede i 1820 elektromagnetismen under et forelæsningseksperiment, hvor han påviste, at en elektrisk strøm kan påvirke en magnetnål. Denne banebrydende opdagelse forbandt elektricitet og magnetisme og blev fundamentet for udviklingen af elektromotorer, generatorer og moderne elektroteknologi. Ørsted grundlagde også Den Polytekniske Læreanstalt (nu DTU) i 1829. Niels Bohr (1885-1962) var atomfysiker og fik Nobelprisen i fysik i 1922. Ole Rømer (1644-1710) var astronom og beregnede lysets hastighed. Ørsted anses for en af Danmarks største videnskabsmænd."
+            },
+            {
+                id: 15,
+                question: "Hvilket parti var Poul Nyrup Rasmussen formand for, da han blev statsminister i 1993?",
+                options: ["Venstre", "Socialdemokratiet", "Det Konservative Folkeparti"],
+                correct: 1,
+                category: "læremateriale",
+                background: "Poul Nyrup Rasmussen var formand for Socialdemokratiet, da han blev statsminister i 1993. Han sad som statsminister frem til 2001.",
+                extraInfo: "Poul Nyrup Rasmussen blev statsminister i januar 1993 efter Poul Schlüters afgang i Tamil-sagen. Han var formand for Socialdemokratiet fra 1992 til 2002. Nyrup dannede en koalitionsregering bestående af Socialdemokratiet, Det Radikale Venstre, Centrum-Demokraterne og Kristeligt Folkeparti. Han sad som statsminister i tre regeringsperioder frem til 2001, hvor han tabte til Anders Fogh Rasmussen (Venstre). Under Nyrups regeringstid blev der gennemført reformer som førtidspensionsreformen og Pinsepakken. Efter sin afgang blev han formand for det europæiske socialdemokrati (PES). Nyrup var en markant skikkelse i dansk politik i 1990'erne."
+            },
+            {
+                id: 16,
+                question: "Hvad er den kriminelle lavalder i Danmark?",
+                options: ["12 år", "15 år", "18 år"],
+                correct: 1,
+                category: "læremateriale",
+                background: "Den kriminelle lavalder i Danmark er 15 år, hvilket betyder, at man først kan straffes for kriminalitet fra denne alder. Børn under 15 år kan ikke dømmes for lovovertrædelser.",
+                extraInfo: "I Danmark er den kriminelle lavalder 15 år, hvilket betyder, at personer under 15 år ikke kan straffes efter straffeloven, selv om de begår kriminalitet. Dette princip bygger på tanken om, at børn ikke har den fornødne modenhed til at kunne holdes strafferetligt ansvarlige. Børn under 15 år, der begår kriminalitet, håndteres i stedet af de sociale myndigheder, der kan iværksætte støtteforanstaltninger. Unge mellem 15 og 18 år kan straffes, men får ofte mildere straffe end voksne og er underlagt særlige ungdomsregler. Der har været debat om at sænke den kriminelle lavalder, men den har været 15 år siden 2010 (tidligere 14 år)."
+            },
+            {
+                id: 17,
+                question: "Hvem er den lovgivende, den udøvende og den dømmende magt fordelt mellem?",
+                options: ["Folketinget, regeringen og domstolene", "Folketinget, regionerne og domstolene", "Regeringen, regionerne og kommunerne"],
+                correct: 0,
+                category: "læremateriale",
+                background: "I Danmark er magten delt mellem Folketinget (lovgivende), regeringen (udøvende) og domstolene (dømmende). Dette er magtens tredeling, som er fundamentet for demokrati og retssikkerhed.",
+                extraInfo: "Magtens tredeling (trias politica) er et grundprincip i demokratiske samfund, hvor magten er fordelt mellem tre uafhængige instanser for at forhindre magtmisbrug. I Danmark er den lovgivende magt hos Folketinget, der vedtager love. Den udøvende magt ligger hos regeringen, der implementerer lovene og administrerer staten. Den dømmende magt er hos domstolene (byretter, landsretter, Højesteret), der fortolker lovene og dømmer i retssager. Domstolene er uafhængige og kan ikke instrueres af politikere. Dette system sikrer checks and balances mellem magtcentrene. Princippet stammer fra den franske filosof Montesquieu og er fundamentalt for retsstaten."
+            },
+            {
+                id: 18,
+                question: "Hvem kan uafhængigt af andre udskrive folketingsvalg inden udløbet af den 4-årige valgperiode?",
+                options: ["Folketingets formand", "Statsministeren"],
+                correct: 1,
+                category: "læremateriale",
+                background: "Statsministeren kan bede dronningen om at udskrive nyvalg når som helst inden udløbet af den 4-årige valgperiode. Dette er en vigtig magtbeføjelse for statsministeren.",
+                extraInfo: "Ifølge grundloven kan statsministeren når som helst inden for den 4-årige valgperiode bede monarken (dronningen/kongen) om at udskrive nyvalg. Dette er en betydelig magtbeføjelse, som statsministeren kan bruge strategisk, f.eks. når meningsmålinger er gunstige, eller hvis regeringen har mistet sin parlamentariske basis. Dronningen er forpligtet til at følge statsministerens anmodning. Folketingets formand har ikke denne beføjelse. Hvis statsministeren ikke udskriver valg tidligere, skal der automatisk være valg senest 4 år efter sidste valg. De fleste folketingsvalg bliver udskrevet før udløbet af den fulde valgperiode."
+            },
+            {
+                id: 19,
+                question: "Hvem er aftaleparter, når der skal indgås overenskomster om fx løn, pension og arbejdsforhold på det private arbejdsmarked?",
+                options: ["Stat og kommuner", "Regering og embedsmænd", "Fagforeninger og arbejdsgiverorganisationer"],
+                correct: 2,
+                category: "læremateriale",
+                background: "På det private arbejdsmarked indgås overenskomster mellem fagforeninger (som repræsenterer arbejderne) og arbejdsgiverorganisationer. Dette kaldes den danske model med arbejdsmarkedets parter.",
+                extraInfo: "Den danske model bygger på, at løn og arbejdsforhold på det private arbejdsmarked primært reguleres gennem overenskomster mellem arbejdsmarkedets parter - ikke gennem lovgivning. Fagforeninger som 3F, HK, Dansk Metal forhandler med arbejdsgiverorganisationer som Dansk Industri (DI), Dansk Erhverv. Disse forhandlinger finder sted hvert andet til fjerde år og kan ende med forlig eller konflikt (strejke/lockout). Systemet giver fleksibilitet og tilpasning til forskellige brancher. Staten blander sig normalt ikke, men kan i yderste tilfælde gribe ind med lovindgreb. På det offentlige arbejdsmarked forhandler fagforeninger med stat, regioner og kommuner."
+            },
+            {
+                id: 20,
+                question: "Hvor stor en andel af vælgerne stemmer normalt ved valg til Folketinget?",
+                options: ["60-69 %", "70-79 %", "80-89 %"],
+                correct: 2,
+                category: "læremateriale",
+                background: "Valgdeltagelsen ved folketingsvalg i Danmark ligger normalt mellem 80-89%. Danmark har en af verdens højeste valgdeltagelser, hvilket viser et stærkt demokratisk engagement.",
+                extraInfo: "Danmark har traditionelt en meget høj valgdeltagelse sammenlignet med mange andre lande. Ved folketingsvalg har valgdeltagelsen siden 1960'erne typisk ligget mellem 80-90%. Ved valget i 2019 var valgdeltagelsen 84,6%. Den høje deltagelse afspejler danskernes demokratiske engagement og tillid til det politiske system. Den laveste valgdeltagelse nogensinde var ved valget i 1990 med 82,8%. Den højeste var i 1960'erne med over 88%. Til sammenligning har mange andre demokratier betydeligt lavere valgdeltagelse - i USA ligger den ofte under 60% ved præsidentvalg. Den høje danske valgdeltagelse skyldes også, at det er let at stemme."
+            },
+            {
+                id: 21,
+                question: "Hvilket af følgende landområder mistede Danmark til Sverige i midten af 1600-tallet?",
+                options: ["Halland", "Småland", "Värmland"],
+                correct: 0,
+                category: "læremateriale",
+                background: "Danmark mistede Halland, Skåne og Blekinge til Sverige i midten af 1600-tallet efter nederlaget i krigene mod Sverige. Freden i Roskilde 1658 var et vendepunkt i dansk historie.",
+                extraInfo: "Efter de katastrofale nederlag i krigene mod Sverige måtte Danmark ved freden i Roskilde i 1658 afstå Skåne, Halland, Blekinge og Bornholm samt norske områder til Sverige. Dette var den største territoriale tabsrunde i dansk historie. Bornholm blev dog generobret samme år. Før dette havde de skånske landsdele været danske i århundreder. Tabet betød, at Øresund ikke længere var en indre dansk farvand. Småland og Värmland har aldrig været danske. Tabene i 1600-tallet gjorde Sverige til stormagt og reducerede Danmarks territorium markant. De tidligere danske områder har siden været svenske, men der er stadig danske stednavne og kulturspor."
+            },
+            {
+                id: 22,
+                question: "I hvilket år blev motorvejsforbindelsen over Storebælt indviet?",
+                options: ["I 1986", "I 1998", "I 2010"],
+                correct: 1,
+                category: "læremateriale",
+                background: "Storebæltsforbindelsen blev indviet i 1998 og forbinder Sjælland og Fyn. Den består af en højbro, en togbro og en tunnel og er et af Danmarks største byggeprojekter nogensinde.",
+                extraInfo: "Storebæltsforbindelsen blev officielt åbnet den 14. juni 1998 af dronning Margrethe II. Projektet omfatter en 6,8 km lang højbro for biler (Østbroen), en togbro (Vestbroen) og en tunnel under Storebælts østlige del. Forbindelsen erstattede færgefarten og gjorde det muligt at køre og tage toget direkte mellem Sjælland og Fyn. Byggeriet startede i 1988 og var Danmarks hidtil største anlægsprojekt. Højbroen er en af verdens længste hængebroer. Forbindelsen har haft stor betydning for Danmarks infrastruktur og økonomiske udvikling ved at binde landet sammen. Togforbindelsen åbnede allerede i 1997."
+            },
+            {
+                id: 23,
+                question: "Hvilket område har kommunerne ansvaret for at drive?",
+                options: ["Folkebibliotekerne", "Universiteterne", "Retsvæsnet"],
+                correct: 0,
+                category: "læremateriale",
+                background: "Kommunerne har ansvar for folkebibliotekerne i Danmark. Bibliotekerne er gratis for alle borgere og er en vigtig del af den kommunale service.",
+                extraInfo: "Folkebibliotekerne drives af de danske kommuner og er gratis at bruge for alle borgere. Bibliotekerne tilbyder ikke kun bøger, men også digitale medier, arrangementer, studieplatser og samfundsinformation. Bibliotekerne er vigtige kulturelle mødesteder og demokratiske institutioner. Kommunerne har også ansvar for folkeskoler, børnehaver, ældrepleje, socialområdet og mange andre velfærdsopgaver. Universiteter er derimod statslige institutioner under Uddannelses- og Forskningsministeriet. Retsvæsnet (domstolene og anklagemyndigheden) er også en statslig opgave under Justitsministeriet. Kommunerne er den del af det offentlige, der står tættest på borgerne i dagligdagen."
+            },
+            {
+                id: 24,
+                question: "Hvilket parti stemte landmænd typisk på i midten af 1900-tallet?",
+                options: ["Dansk Folkeparti", "De grønne", "Venstre"],
+                correct: 2,
+                category: "læremateriale",
+                background: "Venstre har historisk været landmændenes parti og havde i midten af 1900-tallet sin stærkeste opbakning på landet. Partiet blev grundlagt i 1870 som bondepartiet.",
+                extraInfo: "Venstre blev grundlagt omkring 1870 som bondepartiet og har traditionelt repræsenteret landbrugets interesser. I midten af 1900-tallet var der en klar sammenhæng mellem landbrugserhvervet og stemmer på Venstre. Partiet kæmpede oprindeligt for bondestandens rettigheder mod den konservative overklasse. I byerne stemte arbejdere primært på Socialdemokratiet. Dansk Folkeparti blev først grundlagt i 1995 og eksisterede ikke i midten af 1900-tallet. De grønne har aldrig været repræsenteret i Folketinget. I dag er Venstres vælgerbase mere spredt, men partiet har stadig stærk opbakning i landområder. Partiet definerer sig i dag som liberalt."
+            },
+            {
+                id: 25,
+                question: "Hvilken arkitekt har sammen med Erik Møller tegnet rådhuset i Aarhus?",
+                options: ["Bjarke Ingels", "Arne Jacobsen", "Vilhelm Dahlerup"],
+                correct: 1,
+                category: "læremateriale",
+                background: "Arne Jacobsen tegnede sammen med Erik Møller Aarhus Rådhus, der blev indviet i 1941. Bygningen er et hovedværk i dansk funktionalisme og modernisme.",
+                extraInfo: "Aarhus Rådhus blev tegnet af arkitekterne Arne Jacobsen og Erik Møller og stod færdigt i 1941. Bygningen er et ikonisk eksempel på dansk funktionalisme og modernisme med sine rene linjer, karakteristiske tårn og innovative brug af materialer. Rådhuset er dækket med norske marmorplader og har et 60 meter højt tårn. Arne Jacobsen (1902-1971) er en af Danmarks mest berømte arkitekter og designere, også kendt for Ægget-stolen og SAS Royal Hotel. Bjarke Ingels er en moderne arkitekt født i 1974. Vilhelm Dahlerup (1836-1907) tegnede bl.a. Det Kongelige Teater. Aarhus Rådhus anses for et mesterværk."
+            },
+            {
+                id: 26,
+                question: "Hvilket af følgende områder stillede en del unge sig kritisk over for i 1960'erne?",
+                options: ["Kernefamilien", "Efterlønnen", "De sociale medier"],
+                correct: 0,
+                category: "læremateriale",
+                background: "I 1960'erne stillede ungdomsoprøret sig kritisk over for kernefamilien og traditionelle familiestrukturer. Unge eksperimenterede med kollektiver og alternative samlivsformer.",
+                extraInfo: "Ungdomsoprøret i 1960'erne var en kulturel og politisk bevægelse, hvor unge vendte op og ned på traditionelle værdier. Mange stillede sig kritisk over for kernefamilien (mor, far, børn) som den eneste acceptable familieform. Der blev eksperimenteret med kollektivbeboelser, frie forhold og alternative livsstile. Bevægelsen kritiserede også autoriteter, Vietnam-krigen, materialisme og forbrugersamfundet. I Danmark manifesterede det sig bl.a. i Christianias grundlæggelse i 1971. Efterløn blev først indført i 1979 og var ikke et tema i 1960'erne. Sociale medier eksisterede ikke i 1960'erne - internettet kom først senere. 1960'ernes oprør havde varig indflydelse på samfundet."
+            },
+            {
+                id: 27,
+                question: "Hvilket af følgende slotte er en af Dronning Margrethes residenser udenfor København?",
+                options: ["Egeskov Slot", "Fredensborg Slot", "Kronborg Slot"],
+                correct: 1,
+                category: "læremateriale",
+                background: "Fredensborg Slot er en af den danske kongefamilies officielle residenser. Dronningen bruger slottet særligt i foråret og efteråret.",
+                extraInfo: "Fredensborg Slot i Nordsjælland er den danske kongefamilies foretrukne residens og bruges især som forårs- og efterårsresidens. Slottet blev bygget i 1720'erne for Frederik IV. Dronning Margrethes andre residenser omfatter Amalienborg i København (vinterresidens) og Marselisborg Slot i Aarhus (sommerresidens). Gråsten Slot blev tidligere også brugt, men ikke længere. Egeskov Slot på Fyn er privatligt ejet og ikke en kongelig residens. Kronborg Slot ved Helsingør er et verdensarvs-slot kendt fra Shakespeares Hamlet, men ikke en residens. Kongefamilien modtager også udenlandske statsbesøg på Fredensborg Slot."
+            },
+            {
+                id: 28,
+                question: "Hvad stemte et flertal af de danske vælgere ja til ved en folkeafstemning i 1972?",
+                options: ["En ændring af tronfølgeloven", "Indførelsen af en nordisk pasunion", "Medlemskab af Det Europæiske Fællesskab"],
+                correct: 2,
+                category: "læremateriale",
+                background: "Ved folkeafstemningen i oktober 1972 stemte 63,3% af danskerne ja til at Danmark skulle være medlem af Det Europæiske Fællesskab (EF), nu EU.",
+                extraInfo: "Den 2. oktober 1972 stemte danskerne om Danmarks medlemskab af Det Europæiske Fællesskab (EF), forgængeren for EU. 63,3% stemte ja til medlemskab, mens 36,7% stemte nej. Danmark blev medlem den 1. januar 1973 sammen med Storbritannien og Irland. Folkeafstemningen var kulminationen på en længere debat om Danmarks europæiske engagement. Nej-siden var bekymret for tab af suverænitet og dansk identitet, mens ja-siden fremhævede økonomiske fordele. Siden har danskerne været til flere EU-folkeafstemninger om Maastricht-traktaten, euroen og retsforbeholdet. Tronfølgeloven blev ændret ved grundlovsændringen i 1953. Nordisk Pasunion blev indført allerede i 1952."
+            },
+            {
+                id: 29,
+                question: "Hvad er C.W. Eckersberg kendt for?",
+                options: ["Han var kunstmaler", "Han var komponist", "Han var balletkoreograf"],
+                correct: 0,
+                category: "læremateriale",
+                background: "C.W. Eckersberg var en af Danmarks største malere fra den danske guldalder i 1800-tallet. Han kaldes ofte 'dansk malerkunsts fader' og var lærer for mange kendte malere.",
+                extraInfo: "Christoffer Wilhelm Eckersberg (1783-1853) var en af Danmarks mest betydningsfulde malere og betragtes som grundlæggeren af den danske malerkunsts guldalaer. Han var professor på Kunstakademiet og underviste en hel generation af danske malere, herunder Christen Købke og Wilhelm Marstrand. Eckersberg malede portrætter, landskaber og marinemalerier med stor præcision og lysfølsomhed. Hans kunst var præget af klassicisme og naturtroskab. Nogle af hans mest kendte værker er 'Morgen ved Kattegatkysten' og portrætter af samtidige personer. Han studerede i Paris hos Jacques-Louis David og blev inspireret af antikken. Eckersberg revolutionerede dansk kunst."
+            },
+            {
+                id: 30,
+                question: "Hvilken gruppe unge var der flest af på højskolerne i 1800-tallet?",
+                options: ["Godsejernes børn", "Arbejdernes børn", "Bøndernes børn"],
+                correct: 2,
+                category: "læremateriale",
+                background: "Folkehøjskolerne i 1800-tallet var primært for unge fra bondestanden. Højskolerne skulle give almen dannelse til bondeungdom og styrke dansk nationalfølelse.",
+                extraInfo: "Folkehøjskolerne blev grundlagt fra 1840'erne inspireret af N.F.S. Grundtvigs tanker om folkelig oplysning. Den første højskole blev oprettet i Rødding i 1844. Skolerne rettede sig primært mod unge fra landbruget - bønders sønner og døtre - som gennem højskoleophold kunne få almen dannelse uden eksaminer. Dette skulle styrke bondestandens selvbevidsthed og nationale identitet. Godsejernes børn havde andre uddannelsesmuligheder, og arbejdernes børn fik først senere adgang til folkehøjskoler. Højskolerne blev vigtige for oplysning på landet og bidrog til moderniseringen af dansk landbrug og demokrati. I dag har højskolerne en bredere elevgruppe."
+            },
+            {
+                id: 31,
+                question: "Hvilket af følgende temaer havde stor politisk opmærksomhed i 1990'erne?",
+                options: ["Integration af indvandrere", "Danmarks rolle i Arktis", "Dansk deltagelse i krigen i Afghanistan"],
+                correct: 0,
+                category: "læremateriale",
+                background: "Integration af indvandrere fik stor politisk opmærksomhed i 1990'erne, da Danmark oplevede øget debat om multikulturelt samfund og integrationspolitik.",
+                extraInfo: "I 1990'erne blev integration et centralt politisk tema i Danmark. Efter gæstearbejdere og flygtninge i 1960-80'erne var der nu en større andel af befolkningen med ikke-vestlig baggrund. Debatten handlede om, hvordan disse grupper skulle integreres i dansk samfund, herunder spørgsmål om sprog, arbejde, værdier og kultur. Flere partier skærpede deres udlændingepolitik. I 1999 blev integrationsministeriet oprettet. Danmarks rolle i Arktis blev først et større tema i 2000'erne med klimaændringer og Grønlands stigende selvstændighed. Krigen i Afghanistan startede i 2001, ikke i 1990'erne. Integration har fortsat været et centralt politisk emne siden 1990'erne."
+            },
+            {
+                id: 32,
+                question: "Hvornår levede filosoffen Søren Kierkegaard?",
+                options: ["I 1700-tallet", "I 1800-tallet", "I 1900-tallet"],
+                correct: 1,
+                category: "læremateriale",
+                background: "Søren Kierkegaard levede i 1800-tallet (1813-1855) og er en af verdens mest betydningsfulde filosoffer. Han regnes som eksistentialismens fader.",
+                extraInfo: "Søren Kierkegaard (1813-1855) var en dansk filosof og teolog, der regnes som grundlæggeren af eksistentialismen. Han levede hele sit liv i København og skrev på dansk, men hans værker er blevet oversat til utallige sprog. Kierkegaard beskæftigede sig med eksistentielle spørgsmål som angst, valg, tro og det enkelte menneskes forhold til Gud. Hans mest kendte værker inkluderer 'Enten-Eller', 'Frygt og Bæven' og 'Begrebet Angest'. Han var kritisk over for både den rationalistiske filosofi og den etablerede kirke. Kierkegaard havde et kompliceret forhold til Regine Olsen, som han var forlovet med men brød med. Hans filosofi fik stor indflydelse på 1900-tallets eksistentialisme."
+            },
+            {
+                id: 33,
+                question: "Hvor stor en del af de beskæftigede arbejder i den offentlige sektor?",
+                options: ["Ca. en tredjedel", "Ca. to tredjedele"],
+                correct: 0,
+                category: "læremateriale",
+                background: "Omkring en tredjedel af alle beskæftigede i Danmark arbejder i den offentlige sektor. Dette inkluderer ansatte i stat, regioner og kommuner.",
+                extraInfo: "Den offentlige sektor i Danmark beskæftiger omkring 30-33% af arbejdsstyrken, hvilket svarer til cirka 800.000 personer. Dette omfatter ansatte i staten (ministerier, universiteter, politi), regionerne (sygehuse) og kommunerne (skoler, børnehaver, ældrepleje, socialområdet). Danmark har en relativt stor offentlig sektor sammenlignet med mange andre lande, hvilket afspejler den omfattende velfærdsmodel. Resten af arbejdsstyrken (cirka to tredjedele) arbejder i den private sektor. Den store offentlige sektor sikrer, at velfærdsydelser leveres direkte af det offentlige frem for private virksomheder. Dette er kendetegnende for den skandinaviske velfærdsmodel."
+            },
+            {
+                id: 34,
+                question: "Hvilken af følgende øgrupper er en del af det danske rigsfællesskab?",
+                options: ["Shetlandsøerne", "Orkneyøerne", "Færøerne"],
+                correct: 2,
+                category: "læremateriale",
+                background: "Færøerne er sammen med Grønland en del af det danske rigsfællesskab. Færøerne har vidtgående hjemmestyre, men er stadig forbundet med Danmark.",
+                extraInfo: "Det danske rigsfællesskab består af Danmark, Færøerne og Grønland. Færøerne er en øgruppe i Nordatlanten med cirka 53.000 indbyggere og har haft hjemmestyre siden 1948. Færøerne har eget flag, sprog (færøsk) og styrer de fleste interne anliggender selv, men Danmark varetager bl.a. udenrigs- og forsvarspolitik. Færøerne er ikke medlem af EU. Shetlandsøerne og Orkneyøerne ligger nord for Skotland og hører til Storbritannien, ikke Danmark. Grønland har selvstyreloven fra 2009 med endnu mere selvbestemmelse. Rigsfællesskabet bygger på frivillighed, og både Færøerne og Grønland kan udtræde, hvis de ønsker det."
+            },
+            {
+                id: 35,
+                question: "Hvem skrev omkring år 1900 romanen Lykke-Per?",
+                options: ["Carl Nielsen", "Christen Købke", "Henrik Pontoppidan"],
+                correct: 2,
+                category: "læremateriale",
+                background: "Henrik Pontoppidan skrev 'Lykke-Per', der udkom 1898-1904. Det er en af de store danske dannelsesromaner og skildrer en ung mands søgen efter mening og lykke.",
+                extraInfo: "Henrik Pontoppidan (1857-1943) skrev romanen 'Lykke-Per' i otte bind udgivet fra 1898 til 1904. Værket er en dannelsesroman om ingeniøren Per Sidenius, der forsøger at finde sin plads i livet mellem idealisme og materialisme, mellem tro og fornuft. Romanen er et hovedværk i dansk litteratur og skildrer samtidens Danmark med social realisme. Pontoppidan fik Nobelprisen i litteratur i 1917 sammen med Karl Gjellerup. Carl Nielsen (1865-1931) var komponist, ikke forfatter. Christen Købke (1810-1848) var maler fra den danske guldalder. Pontoppidan er en af Danmarks vigtigste realistiske forfattere."
+            },
+            {
+                id: 36,
+                question: "Hvilket forbud blev i forbindelse med COVID-19-krisen indført i Danmark i marts 2020?",
+                options: ["Et forbud mod større forsamlinger", "Et forbud mod at rejse mellem landsdelene", "Et udgangsforbud"],
+                correct: 0,
+                category: "aktuel",
+                background: "I marts 2020 indførte Danmark forbud mod forsamlinger på over 10 personer for at bremse COVID-19-pandemien. Dette var en del af den omfattende nedlukning af samfundet.",
+                extraInfo: "Den 11. marts 2020 lukkede Danmark ned som reaktion på COVID-19-pandemien. Regeringen indførte forbud mod forsamlinger over 10 personer (senere justeret), lukkede skoler, daginstitutioner, restauranter, fitnesscentre og meget andet. Målet var at 'flade kurven' og undgå overbelastning af sundhedsvæsenet. Danmark indførte aldrig et egentligt udgangsforbud, hvor borgere ikke måtte forlade deres hjem. Der var heller ikke forbud mod at rejse mellem landsdelene, selvom det blev frarådet. Nedlukningen varede fra marts til maj 2020 med gradvis genåbning. Pandemien havde enorm indvirkning på dansk økonomi, uddannelse og samfundsliv gennem 2020 og 2021."
+            },
+            {
+                id: 37,
+                question: "Hvilken verdenskendt dansk tennisspiller sluttede sin tenniskarriere i januar 2020?",
+                options: ["Caroline Wozniacki", "Anja Andersen", "Viktor Axelsen"],
+                correct: 0,
+                category: "aktuel",
+                background: "Caroline Wozniacki stoppede sin professionelle tenniskarriere i januar 2020 efter Australian Open. Hun var tidligere nummer 1 i verden og vandt Australian Open i 2018.",
+                extraInfo: "Caroline Wozniacki (født 1990) sluttede sin tenniskarriere ved Australian Open i januar 2020 i en alder af 29 år. Hun var Danmarks mest succesrige tennisspiller nogensinde og nåede at være nummer 1 i verden i 71 uger fra 2010-2011. Hun vandt Australian Open i 2018 og i alt 30 WTA-turneringer. Wozniacki var kendt for sin kæmpementalitet og utrolige defensiv. Hun stoppede delvist på grund af reumatoid artrit. Anja Andersen er håndboldspiller og træner, ikke tennisspiller. Viktor Axelsen er badmintonspiller, der vandt OL-guld i 2021. Wozniacki blev et forbillede for dansk tennis."
+            },
+            {
+                id: 38,
+                question: "Hvilket politisk parti er i regering?",
+                options: ["Venstre", "Socialdemokratiet", "Dansk Folkeparti"],
+                correct: 1,
+                category: "aktuel",
+                background: "Socialdemokratiet dannede regering efter folketingsvalget i juni 2019 med Mette Frederiksen som statsminister. Ved testtidspunktet i juni 2020 sad partiet i en enpartregering.",
+                extraInfo: "Efter folketingsvalget den 5. juni 2019 dannede Mette Frederiksen (Socialdemokratiet) regering. Det var en socialdemokratisk enpartiregering - den første i Danmark siden 1993. Regeringen var en mindretalsregering støttet af Radikale Venstre, SF, Enhedslisten og Alternativet. Socialdemokratiet fik 25,9% af stemmerne ved valget og afløste Lars Løkke Rasmussens VLÅ-regering. Mette Frederiksen blev Danmarks yngste statsminister i nyere tid. Dansk Folkeparti led et markant nederlag ved valget og gik fra 21,1% til 8,7%. I juni 2020 - testtidspunktet - var Danmark midt i COVID-19-pandemien, hvor regeringen havde ekstraordinære beføjelser."
+            },
+            {
+                id: 39,
+                question: "Hvor gammel blev Dronning Margrethe den 16. april 2020?",
+                options: ["80 år", "70 år", "60 år"],
+                correct: 0,
+                category: "aktuel",
+                background: "Dronning Margrethe II fyldte 80 år den 16. april 2020. Fejringen blev påvirket af COVID-19-pandemien, så de planlagte offentlige arrangementer blev aflyst.",
+                extraInfo: "Dronning Margrethe II fyldte 80 år den 16. april 2020, men fejringen blev kraftigt begrænset på grund af COVID-19-nedlukningen. De planlagte offentlige festligheder, herunder kørsel i guldkaret gennem København, blev aflyst. I stedet blev der afholdt en privat fejring på Fredensborg Slot med den nærmeste familie. Dronningen holdt en kort tale til danskerne fra Fredensborg, hvor hun takkede for tillykke og udtrykte håb om bedre tider. Mange danskere markerede dagen ved at sætte flag og lys i vinduerne. Dronningen har været regent siden 1972 og er en af verdens længst regerende monarker. Hun fyldte 80 år midt i en historisk krise."
+            },
+            {
+                id: 40,
+                question: "Hvilken historisk begivenhed har 100 års jubilæum i 2020?",
+                options: ["Optagelsen af Danmark i Forenede Nationer (FN)", "Indlemmelsen af Grønland i rigsfællesskabet", "Sønderjyllands genforening med Danmark"],
+                correct: 2,
+                category: "aktuel",
+                background: "2020 var 100-året for Genforeningen i 1920, hvor Sønderjylland blev genforenet med Danmark efter folkeafstemning. Dette var en milepæl i dansk historie efter tabet i 1864.",
+                extraInfo: "Den 15. juni 1920 blev Sønderjylland (Nordslesvig) genforenet med Danmark efter en folkeafstemning den 10. februar 1920, hvor 75% stemte for at vende tilbage til Danmark. Området havde været tysk siden nederlaget i 1864. Genforeningen var kulminationen på årtiers nationalt arbejde og blev fejret med store festiviteter. Kong Christian X red over grænsen ved Christiansfeld i en symbolsk handling. I 2020 skulle 100-året fejres storslået, men COVID-19-pandemien betød aflyste eller reducerede arrangementer. Danmark blev medlem af FN i 1945, ikke 1920. Grønland blev en del af det danske rige i 1814 (Kielerfreden). Genforeningen er en central begivenhed i dansk nationalhistorie."
+            }
+        ];
+
+        function App() {
+            const [answers, setAnswers] = useState({});
+            const [submitted, setSubmitted] = useState(false);
+            const [expandedInfo, setExpandedInfo] = useState({});
+
+            const handleAnswer = (questionId, optionIndex) => {
+                if (!submitted) {
+                    setAnswers({ ...answers, [questionId]: optionIndex });
+                }
+            };
+
+            const handleSubmit = () => {
+                if (Object.keys(answers).length === questions.length) {
+                    setSubmitted(true);
+                }
+            };
+
+            const handleReset = () => {
+                setAnswers({});
+                setSubmitted(false);
+                setExpandedInfo({});
+                window.scrollTo(0, 0);
+            };
+
+            const toggleExtraInfo = (questionId) => {
+                setExpandedInfo(prev => ({
+                    ...prev,
+                    [questionId]: !prev[questionId]
+                }));
+            };
+
+            const correctCount = submitted
+                ? questions.reduce((count, q) => count + (answers[q.id] === q.correct ? 1 : 0), 0)
+                : 0;
+
+            const passed = correctCount >= 32;
+            const allAnswered = Object.keys(answers).length === questions.length;
+
+            return (
+                <div className="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100 py-8 px-4">
+                    <div className="max-w-4xl mx-auto">
+                        <div className="bg-white rounded-lg shadow-xl p-8 mb-8">
+                            <h1 className="text-4xl font-bold text-center mb-2 text-indigo-900">
+                                Indfødsretsprøven af 2015
+                            </h1>
+                            <p className="text-center text-gray-600 mb-6">
+                                Onsdag den 3. juni 2020
+                            </p>
+
+                            {!submitted ? (
+                                <>
+                                    <div className="bg-blue-50 border-l-4 border-blue-500 p-4 mb-6">
+                                        <p className="text-sm text-gray-700">
+                                            <strong>Om prøven:</strong> Indfødsretsprøven består af 40 spørgsmål om danske samfundsforhold, dansk kultur og historie.
+                                            For at bestå skal du svare rigtigt på mindst 32 ud af 40 spørgsmål.
+                                        </p>
+                                        <p className="text-sm text-gray-700 mt-2">
+                                            <strong>Tid:</strong> 45 minutter (ikke håndhævet i denne digitale version)
+                                        </p>
+                                    </div>
+
+                                    <div className="mb-6 bg-indigo-50 p-4 rounded-lg">
+                                        <div className="flex justify-between items-center">
+                                            <span className="text-lg font-semibold text-indigo-900">
+                                                Fremskridt: {Object.keys(answers).length} / {questions.length}
+                                            </span>
+                                            <span className="text-sm text-gray-600">
+                                                {allAnswered ? '✓ Alle spørgsmål besvaret' : `${questions.length - Object.keys(answers).length} tilbage`}
+                                            </span>
+                                        </div>
+                                        <div className="w-full bg-gray-200 rounded-full h-2 mt-2">
+                                            <div
+                                                className="bg-indigo-600 h-2 rounded-full transition-all duration-300"
+                                                style={{ width: `${(Object.keys(answers).length / questions.length) * 100}%` }}
+                                            ></div>
+                                        </div>
+                                    </div>
+                                </>
+                            ) : (
+                                <div className={`mb-6 p-6 rounded-lg ${passed ? 'bg-green-50 border-2 border-green-500' : 'bg-red-50 border-2 border-red-500'}`}>
+                                    <h2 className={`text-2xl font-bold mb-2 ${passed ? 'text-green-900' : 'text-red-900'}`}>
+                                        {passed ? '✓ Bestået!' : '✗ Ikke bestået'}
+                                    </h2>
+                                    <p className="text-lg mb-2">
+                                        Du svarede rigtigt på <strong>{correctCount} ud af {questions.length}</strong> spørgsmål.
+                                    </p>
+                                    <p className="text-sm text-gray-700">
+                                        {passed
+                                            ? 'Tillykke! Du har bestået Indfødsretsprøven.'
+                                            : `Du skal have mindst 32 rigtige svar for at bestå. Du manglede ${32 - correctCount} rigtige svar.`
+                                        }
+                                    </p>
+                                </div>
+                            )}
+                        </div>
+
+                        <div className="space-y-6">
+                            {questions.map((q, index) => (
+                                <div key={q.id} className="bg-white rounded-lg shadow-md p-6">
+                                    <div className="flex items-start mb-4">
+                                        <span className="bg-indigo-600 text-white rounded-full w-8 h-8 flex items-center justify-center font-bold mr-3 flex-shrink-0">
+                                            {index + 1}
+                                        </span>
+                                        <div className="flex-1">
+                                            <h3 className="text-lg font-semibold text-gray-800 mb-3">{q.question}</h3>
+                                            <div className="space-y-2">
+                                                {q.options.map((option, optIndex) => {
+                                                    const isSelected = answers[q.id] === optIndex;
+                                                    const isCorrect = optIndex === q.correct;
+                                                    const showResult = submitted;
+
+                                                    let bgColor = 'bg-gray-50 hover:bg-gray-100';
+                                                    let borderColor = 'border-gray-300';
+                                                    let textColor = 'text-gray-800';
+
+                                                    if (showResult && isCorrect) {
+                                                        bgColor = 'bg-green-100';
+                                                        borderColor = 'border-green-500';
+                                                        textColor = 'text-green-900';
+                                                    } else if (showResult && isSelected && !isCorrect) {
+                                                        bgColor = 'bg-red-100';
+                                                        borderColor = 'border-red-500';
+                                                        textColor = 'text-red-900';
+                                                    } else if (isSelected) {
+                                                        bgColor = 'bg-blue-100';
+                                                        borderColor = 'border-blue-500';
+                                                    }
+
+                                                    return (
+                                                        <button
+                                                            key={optIndex}
+                                                            onClick={() => handleAnswer(q.id, optIndex)}
+                                                            disabled={submitted}
+                                                            className={`w-full text-left p-3 rounded-lg border-2 transition-all ${bgColor} ${borderColor} ${textColor} ${!submitted ? 'cursor-pointer' : 'cursor-default'}`}
+                                                        >
+                                                            <span className="font-semibold">{String.fromCharCode(65 + optIndex)}:</span> {option}
+                                                            {showResult && isCorrect && <span className="ml-2">✓</span>}
+                                                            {showResult && isSelected && !isCorrect && <span className="ml-2">✗</span>}
+                                                        </button>
+                                                    );
+                                                })}
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    {submitted && (
+                                        <div className="mt-4 pt-4 border-t border-gray-200">
+                                            <div className="bg-blue-50 p-4 rounded-lg mb-3">
+                                                <p className="text-sm text-gray-800 leading-relaxed">
+                                                    <strong>Baggrund:</strong> {q.background}
+                                                </p>
+                                            </div>
+
+                                            <button
+                                                onClick={() => toggleExtraInfo(q.id)}
+                                                className="w-full bg-indigo-100 hover:bg-indigo-200 text-indigo-900 py-2 px-4 rounded-lg transition-colors flex items-center justify-between"
+                                            >
+                                                <span className="font-medium">
+                                                    {expandedInfo[q.id] ? 'Skjul yderligere information' : 'Vis yderligere information'}
+                                                </span>
+                                                <span className="text-xl">
+                                                    {expandedInfo[q.id] ? '▲' : '▼'}
+                                                </span>
+                                            </button>
+
+                                            {expandedInfo[q.id] && (
+                                                <div className="mt-3 bg-indigo-50 p-4 rounded-lg">
+                                                    <p className="text-sm text-gray-800 leading-relaxed whitespace-pre-line">
+                                                        {q.extraInfo}
+                                                    </p>
+                                                </div>
+                                            )}
+
+                                            <div className="mt-3">
+                                                <span className={`inline-block px-3 py-1 rounded-full text-xs font-semibold ${
+                                                    q.category === 'aktuel' ? 'bg-purple-100 text-purple-800' : 'bg-gray-100 text-gray-800'
+                                                }`}>
+                                                    {q.category === 'aktuel' ? 'Aktuelt spørgsmål' : 'Læremateriale'}
+                                                </span>
+                                            </div>
+                                        </div>
+                                    )}
+                                </div>
+                            ))}
+                        </div>
+
+                        <div className="mt-8 bg-white rounded-lg shadow-xl p-6">
+                            {!submitted ? (
+                                <button
+                                    onClick={handleSubmit}
+                                    disabled={!allAnswered}
+                                    className={`w-full py-4 px-6 rounded-lg font-bold text-lg transition-all ${
+                                        allAnswered
+                                            ? 'bg-indigo-600 hover:bg-indigo-700 text-white cursor-pointer'
+                                            : 'bg-gray-300 text-gray-500 cursor-not-allowed'
+                                    }`}
+                                >
+                                    {allAnswered ? 'Indsend besvarelse' : `Besvar alle spørgsmål (${Object.keys(answers).length}/${questions.length})`}
+                                </button>
+                            ) : (
+                                <button
+                                    onClick={handleReset}
+                                    className="w-full bg-indigo-600 hover:bg-indigo-700 text-white py-4 px-6 rounded-lg font-bold text-lg transition-all"
+                                >
+                                    Tag testen igen
+                                </button>
+                            )}
+                        </div>
+
+                        <div className="mt-6 text-center text-sm text-gray-600">
+                            <p>Indfødsretsprøven af 2015 · 3. juni 2020</p>
+                            <p className="mt-1">40 spørgsmål · Krav: Mindst 32 rigtige svar</p>
+                        </div>
+                    </div>
+                </div>
+            );
+        }
+
+        ReactDOM.render(<App />, document.getElementById('root'));
+    </script>
+</body>
+</html>
